@@ -37,7 +37,9 @@ namespace WindowsFormsApp1
         {
             nome1.Text = contato1.Nome;
             nome2.Text = contato2.Nome;
-            contato1.MinhaTelaRecebimentos = textoRecebido2;
+
+            // Arrumar Tela de Recebimento
+            contato1.MinhaTelaRecebimentos = textoRecebido1;
             contato2.MinhaTelaRecebimentos = textoRecebido1;
         }
 

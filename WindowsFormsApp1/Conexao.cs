@@ -25,17 +25,13 @@ namespace WindowsFormsApp1
             if (int.TryParse(mensagem.ToString(), out intValor))
             {
                 destinatario.MinhaTelaRecebimentos.Text +=
-                String.Format("{0: - 10} recebe mensagem de {1: - 10} :", destinatario.Nome,
-                remetente.Nome)
-                + String.Format(" \n- {0} \n", (intValor / Conexao<int>.chaveCriptografia).ToString());
+                String.Format($"{remetente.Nome}: ") + String.Format($"{(intValor / Conexao<int>.chaveCriptografia).ToString()} \n");
 
             }
             else
             {
                 destinatario.MinhaTelaRecebimentos.Text +=
-                String.Format("{0: - 10} recebe mensagem de {1: - 10} :", destinatario.Nome,
-                remetente.Nome)
-                + String.Format(" \n- {0} \n", mensagem.ToString());
+                String.Format($"{remetente.Nome}: ") + String.Format($"{mensagem.ToString()} \n");
             }
         }
     }

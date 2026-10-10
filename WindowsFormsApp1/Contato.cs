@@ -19,6 +19,5 @@ namespace WindowsFormsApp1
         }
 
         public RichTextBox MinhaTelaRecebimentos;
-
     }
 }

@@ -28,213 +28,222 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.textoEnviado2 = new System.Windows.Forms.TextBox();
-            this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.textoEnviado1 = new System.Windows.Forms.TextBox();
-            this.textoRecebido2 = new System.Windows.Forms.RichTextBox();
-            this.textoRecebido1 = new System.Windows.Forms.RichTextBox();
-            this.button1 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.nome1 = new System.Windows.Forms.Label();
-            this.nome2 = new System.Windows.Forms.Label();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.listBox2 = new System.Windows.Forms.ListBox();
-            this.listBox1 = new System.Windows.Forms.ListBox();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.panel4 = new System.Windows.Forms.Panel();
-            this.panel3 = new System.Windows.Forms.Panel();
-            this.panel1.SuspendLayout();
-            this.panel2.SuspendLayout();
-            this.panel4.SuspendLayout();
-            this.panel3.SuspendLayout();
-            this.SuspendLayout();
+            components = new System.ComponentModel.Container();
+            textoEnviado2 = new TextBox();
+            contextMenuStrip1 = new ContextMenuStrip(components);
+            textoEnviado1 = new TextBox();
+            textoRecebido2 = new RichTextBox();
+            textoRecebido1 = new RichTextBox();
+            button1 = new Button();
+            button2 = new Button();
+            nome1 = new Label();
+            nome2 = new Label();
+            panel1 = new Panel();
+            groupBox2 = new GroupBox();
+            groupBox1 = new GroupBox();
+            listBox2 = new ListBox();
+            listBox1 = new ListBox();
+            panel2 = new Panel();
+            panel4 = new Panel();
+            panel1.SuspendLayout();
+            groupBox1.SuspendLayout();
+            panel2.SuspendLayout();
+            panel4.SuspendLayout();
+            SuspendLayout();
             // 
             // textoEnviado2
             // 
-            this.textoEnviado2.Location = new System.Drawing.Point(36, 30);
-            this.textoEnviado2.Name = "textoEnviado2";
-            this.textoEnviado2.Size = new System.Drawing.Size(100, 20);
-            this.textoEnviado2.TabIndex = 0;
+            textoEnviado2.Location = new Point(42, 328);
+            textoEnviado2.Margin = new Padding(4, 3, 4, 3);
+            textoEnviado2.Name = "textoEnviado2";
+            textoEnviado2.Size = new Size(317, 23);
+            textoEnviado2.TabIndex = 0;
             // 
             // contextMenuStrip1
             // 
-            this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(61, 4);
+            contextMenuStrip1.Name = "contextMenuStrip1";
+            contextMenuStrip1.Size = new Size(61, 4);
             // 
             // textoEnviado1
             // 
-            this.textoEnviado1.Location = new System.Drawing.Point(278, 30);
-            this.textoEnviado1.Name = "textoEnviado1";
-            this.textoEnviado1.Size = new System.Drawing.Size(100, 20);
-            this.textoEnviado1.TabIndex = 2;
+            textoEnviado1.Location = new Point(42, 405);
+            textoEnviado1.Margin = new Padding(4, 3, 4, 3);
+            textoEnviado1.Name = "textoEnviado1";
+            textoEnviado1.Size = new Size(116, 23);
+            textoEnviado1.TabIndex = 2;
             // 
             // textoRecebido2
             // 
-            this.textoRecebido2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.textoRecebido2.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.textoRecebido2.Location = new System.Drawing.Point(-1, -1);
-            this.textoRecebido2.Name = "textoRecebido2";
-            this.textoRecebido2.ReadOnly = true;
-            this.textoRecebido2.Size = new System.Drawing.Size(200, 100);
-            this.textoRecebido2.TabIndex = 4;
-            this.textoRecebido2.Text = "";
-            this.textoRecebido2.TextChanged += new System.EventHandler(this.richTextBox1_TextChanged);
+            textoRecebido2.BackColor = Color.FromArgb(224, 224, 224);
+            textoRecebido2.BorderStyle = BorderStyle.None;
+            textoRecebido2.Location = new Point(179, 230);
+            textoRecebido2.Margin = new Padding(4, 3, 4, 3);
+            textoRecebido2.Name = "textoRecebido2";
+            textoRecebido2.ReadOnly = true;
+            textoRecebido2.Size = new Size(43, 32);
+            textoRecebido2.TabIndex = 4;
+            textoRecebido2.Text = "";
+            textoRecebido2.Visible = false;
+            textoRecebido2.TextChanged += richTextBox1_TextChanged;
             // 
             // textoRecebido1
             // 
-            this.textoRecebido1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.textoRecebido1.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.textoRecebido1.Location = new System.Drawing.Point(-1, -1);
-            this.textoRecebido1.Name = "textoRecebido1";
-            this.textoRecebido1.ReadOnly = true;
-            this.textoRecebido1.Size = new System.Drawing.Size(200, 100);
-            this.textoRecebido1.TabIndex = 6;
-            this.textoRecebido1.Text = "";
+            textoRecebido1.BackColor = Color.FromArgb(224, 224, 224);
+            textoRecebido1.BorderStyle = BorderStyle.None;
+            textoRecebido1.Location = new Point(-1, -1);
+            textoRecebido1.Margin = new Padding(4, 3, 4, 3);
+            textoRecebido1.Name = "textoRecebido1";
+            textoRecebido1.ReadOnly = true;
+            textoRecebido1.Size = new Size(550, 275);
+            textoRecebido1.TabIndex = 6;
+            textoRecebido1.Text = "";
             // 
             // button1
             // 
-            this.button1.Location = new System.Drawing.Point(161, 162);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(75, 23);
-            this.button1.TabIndex = 1;
-            this.button1.Text = "Enviar 1";
-            this.button1.UseVisualStyleBackColor = true;
-            this.button1.Click += new System.EventHandler(this.button1_Click);
+            button1.Location = new Point(535, 327);
+            button1.Margin = new Padding(4, 3, 4, 3);
+            button1.Name = "button1";
+            button1.Size = new Size(57, 23);
+            button1.TabIndex = 1;
+            button1.Text = "Enviar 1";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
             // 
             // button2
             // 
-            this.button2.Location = new System.Drawing.Point(403, 162);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(75, 23);
-            this.button2.TabIndex = 3;
-            this.button2.Text = "Enviar 2";
-            this.button2.UseVisualStyleBackColor = true;
-            this.button2.Click += new System.EventHandler(this.button2_Click);
+            button2.Location = new Point(166, 405);
+            button2.Margin = new Padding(4, 3, 4, 3);
+            button2.Name = "button2";
+            button2.Size = new Size(57, 25);
+            button2.TabIndex = 3;
+            button2.Text = "Enviar 2";
+            button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click;
             // 
             // nome1
             // 
-            this.nome1.AutoSize = true;
-            this.nome1.Location = new System.Drawing.Point(33, 14);
-            this.nome1.Name = "nome1";
-            this.nome1.Size = new System.Drawing.Size(35, 13);
-            this.nome1.TabIndex = 5;
-            this.nome1.Text = "label1";
+            nome1.AutoSize = true;
+            nome1.Location = new Point(42, 310);
+            nome1.Margin = new Padding(4, 0, 4, 0);
+            nome1.Name = "nome1";
+            nome1.Size = new Size(38, 15);
+            nome1.TabIndex = 5;
+            nome1.Text = "label1";
             // 
             // nome2
             // 
-            this.nome2.AutoSize = true;
-            this.nome2.Location = new System.Drawing.Point(275, 14);
-            this.nome2.Name = "nome2";
-            this.nome2.Size = new System.Drawing.Size(35, 13);
-            this.nome2.TabIndex = 7;
-            this.nome2.Text = "label2";
+            nome2.AutoSize = true;
+            nome2.Location = new Point(39, 386);
+            nome2.Margin = new Padding(4, 0, 4, 0);
+            nome2.Name = "nome2";
+            nome2.Size = new Size(38, 15);
+            nome2.TabIndex = 7;
+            nome2.Text = "label2";
             // 
             // panel1
             // 
-            this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel1.Controls.Add(this.groupBox2);
-            this.panel1.Controls.Add(this.groupBox1);
-            this.panel1.Controls.Add(this.listBox2);
-            this.panel1.Controls.Add(this.listBox1);
-            this.panel1.Location = new System.Drawing.Point(12, 12);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(226, 426);
-            this.panel1.TabIndex = 9;
+            panel1.BorderStyle = BorderStyle.FixedSingle;
+            panel1.Controls.Add(groupBox2);
+            panel1.Controls.Add(groupBox1);
+            panel1.Controls.Add(listBox2);
+            panel1.Controls.Add(listBox1);
+            panel1.Location = new Point(14, 14);
+            panel1.Margin = new Padding(4, 3, 4, 3);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(263, 491);
+            panel1.TabIndex = 9;
             // 
             // groupBox2
             // 
-            this.groupBox2.Location = new System.Drawing.Point(14, 274);
-            this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(197, 134);
-            this.groupBox2.TabIndex = 9;
-            this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "On-Line";
+            groupBox2.Location = new Point(16, 316);
+            groupBox2.Margin = new Padding(4, 3, 4, 3);
+            groupBox2.Name = "groupBox2";
+            groupBox2.Padding = new Padding(4, 3, 4, 3);
+            groupBox2.Size = new Size(230, 155);
+            groupBox2.TabIndex = 9;
+            groupBox2.TabStop = false;
+            groupBox2.Text = "On-Line";
             // 
             // groupBox1
             // 
-            this.groupBox1.Location = new System.Drawing.Point(14, 12);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(197, 232);
-            this.groupBox1.TabIndex = 8;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Conversas";
+            groupBox1.Controls.Add(textoRecebido2);
+            groupBox1.Location = new Point(16, 14);
+            groupBox1.Margin = new Padding(4, 3, 4, 3);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Padding = new Padding(4, 3, 4, 3);
+            groupBox1.Size = new Size(230, 268);
+            groupBox1.TabIndex = 8;
+            groupBox1.TabStop = false;
+            groupBox1.Text = "Conversas";
             // 
             // listBox2
             // 
-            this.listBox2.BackColor = System.Drawing.SystemColors.Control;
-            this.listBox2.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.listBox2.FormattingEnabled = true;
-            this.listBox2.Location = new System.Drawing.Point(-1, 267);
-            this.listBox2.Name = "listBox2";
-            this.listBox2.Size = new System.Drawing.Size(226, 156);
-            this.listBox2.TabIndex = 1;
+            listBox2.BackColor = SystemColors.Control;
+            listBox2.BorderStyle = BorderStyle.None;
+            listBox2.FormattingEnabled = true;
+            listBox2.Location = new Point(-1, 308);
+            listBox2.Margin = new Padding(4, 3, 4, 3);
+            listBox2.Name = "listBox2";
+            listBox2.Size = new Size(264, 180);
+            listBox2.TabIndex = 1;
             // 
             // listBox1
             // 
-            this.listBox1.BackColor = System.Drawing.SystemColors.Control;
-            this.listBox1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.listBox1.FormattingEnabled = true;
-            this.listBox1.Location = new System.Drawing.Point(-1, -1);
-            this.listBox1.Name = "listBox1";
-            this.listBox1.Size = new System.Drawing.Size(226, 262);
-            this.listBox1.TabIndex = 0;
+            listBox1.BackColor = SystemColors.Control;
+            listBox1.BorderStyle = BorderStyle.FixedSingle;
+            listBox1.FormattingEnabled = true;
+            listBox1.Location = new Point(-1, -1);
+            listBox1.Margin = new Padding(4, 3, 4, 3);
+            listBox1.Name = "listBox1";
+            listBox1.Size = new Size(263, 302);
+            listBox1.TabIndex = 0;
             // 
             // panel2
             // 
-            this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel2.Controls.Add(this.button2);
-            this.panel2.Controls.Add(this.nome2);
-            this.panel2.Controls.Add(this.textoEnviado1);
-            this.panel2.Controls.Add(this.textoEnviado2);
-            this.panel2.Controls.Add(this.panel4);
-            this.panel2.Controls.Add(this.nome1);
-            this.panel2.Controls.Add(this.panel3);
-            this.panel2.Controls.Add(this.button1);
-            this.panel2.Location = new System.Drawing.Point(244, 12);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(544, 426);
-            this.panel2.TabIndex = 10;
+            panel2.BorderStyle = BorderStyle.FixedSingle;
+            panel2.Controls.Add(button2);
+            panel2.Controls.Add(textoEnviado2);
+            panel2.Controls.Add(panel4);
+            panel2.Controls.Add(nome2);
+            panel2.Controls.Add(nome1);
+            panel2.Controls.Add(textoEnviado1);
+            panel2.Controls.Add(button1);
+            panel2.Location = new Point(285, 14);
+            panel2.Margin = new Padding(4, 3, 4, 3);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(634, 491);
+            panel2.TabIndex = 10;
             // 
             // panel4
             // 
-            this.panel4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel4.Controls.Add(this.textoRecebido1);
-            this.panel4.Location = new System.Drawing.Point(278, 56);
-            this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(200, 100);
-            this.panel4.TabIndex = 1;
-            // 
-            // panel3
-            // 
-            this.panel3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel3.Controls.Add(this.textoRecebido2);
-            this.panel3.Location = new System.Drawing.Point(36, 56);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(200, 100);
-            this.panel3.TabIndex = 0;
+            panel4.BorderStyle = BorderStyle.FixedSingle;
+            panel4.Controls.Add(textoRecebido1);
+            panel4.Location = new Point(42, 32);
+            panel4.Margin = new Padding(4, 3, 4, 3);
+            panel4.Name = "panel4";
+            panel4.Size = new Size(550, 275);
+            panel4.TabIndex = 1;
             // 
             // PrincipalForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Controls.Add(this.panel2);
-            this.Controls.Add(this.panel1);
-            this.MaximizeBox = false;
-            this.MaximumSize = new System.Drawing.Size(816, 489);
-            this.MinimumSize = new System.Drawing.Size(816, 489);
-            this.Name = "PrincipalForm";
-            this.Text = "Form1";
-            this.Load += new System.EventHandler(this.Form1_Load_1);
-            this.panel1.ResumeLayout(false);
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
-            this.panel4.ResumeLayout(false);
-            this.panel3.ResumeLayout(false);
-            this.ResumeLayout(false);
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(933, 519);
+            Controls.Add(panel2);
+            Controls.Add(panel1);
+            Margin = new Padding(4, 3, 4, 3);
+            MaximizeBox = false;
+            MaximumSize = new Size(949, 558);
+            MinimumSize = new Size(949, 558);
+            Name = "PrincipalForm";
+            Text = "Form1";
+            Load += Form1_Load_1;
+            panel1.ResumeLayout(false);
+            groupBox1.ResumeLayout(false);
+            panel2.ResumeLayout(false);
+            panel2.PerformLayout();
+            panel4.ResumeLayout(false);
+            ResumeLayout(false);
 
         }
 
@@ -251,7 +260,6 @@
         private System.Windows.Forms.Label nome2;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.ListBox listBox1;
         private System.Windows.Forms.ListBox listBox2;

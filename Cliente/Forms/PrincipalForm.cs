@@ -8,9 +8,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace WindowsFormsApp1
+namespace Cliente
 {
-    public partial class Form1 : Form
+    public partial class PrincipalForm : Form
     {
         Conexao<string> sessaoStr1;
         Conexao<string> sessaoStr2;
@@ -20,7 +20,7 @@ namespace WindowsFormsApp1
         Contato contato1;
         Contato contato2;
 
-        public Form1()
+        public PrincipalForm()
         {
             contato1 = new Contato("Um nome", "192.168.0.1");
             contato2 = new Contato("Outro nome", "192.168.0.2");

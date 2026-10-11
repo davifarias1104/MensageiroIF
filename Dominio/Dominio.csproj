@@ -44,7 +44,6 @@
     <Compile Include="Entidades\MensagemInvalidaException.cs" />
     <Compile Include="Entidades\MensagemTexto.cs" />
     <Compile Include="Entidades\RegistradorDeLog.cs" />
-    <Compile Include="Entidades\RepositorioEmMemoria.cs" />
     <Compile Include="Entidades\ServicoDeHistorico.cs" />
     <Compile Include="Entidades\Usuario.cs" />
   </ItemGroup>

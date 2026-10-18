@@ -38,13 +38,11 @@
   <ItemGroup />
   <ItemGroup>
     <Compile Include="Entidades\Conversa.cs" />
+    <Compile Include="Entidades\MensagemSistema.cs" />
     <Compile Include="Interfaces\IRepositorioDeMensagens.cs" />
     <Compile Include="Entidades\Mensagem.cs" />
     <Compile Include="Entidades\MensagemArquivo.cs" />
-    <Compile Include="Entidades\MensagemInvalidaException.cs" />
     <Compile Include="Entidades\MensagemTexto.cs" />
-    <Compile Include="Entidades\RegistradorDeLog.cs" />
-    <Compile Include="Entidades\ServicoDeHistorico.cs" />
     <Compile Include="Entidades\Usuario.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

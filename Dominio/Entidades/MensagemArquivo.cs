@@ -4,13 +4,18 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Dominio
+namespace Dominio.Entidades
 {
     public class MensagemArquivo : Mensagem
     {
         public string NomeArquivo { get; }
 
-        public MensagemArquivo(Usuario remetente, string nomeArquivo, string texto) : base(remetente, texto)
+        public MensagemArquivo(
+            string remetente,
+            string destinatario,
+            DateTime dataHora,
+            string conteudo,
+            string nomeArquivo) : base(remetente, destinatario, dataHora, conteudo)
         {
             NomeArquivo = nomeArquivo;
         }

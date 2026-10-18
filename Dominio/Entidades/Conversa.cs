@@ -4,38 +4,24 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Dominio
+namespace Dominio.Entidades
 {
     public class Conversa
     {
-        public Usuario Usuario1 { get; }
-        public Usuario Usuario2 { get; }
+        public string Usuario1 { get; }
+        public string Usuario2 { get; }
 
-        private List<Mensagem> mensagens;
+        public List<Mensagem> Mensagens { get; } = new List<Mensagem>();
 
-        public Conversa(Usuario usuario1, Usuario usuario2)
+        public Conversa(string usuario1, string usuario2)
         {
             Usuario1 = usuario1;
             Usuario2 = usuario2;
-            mensagens = new List<Mensagem>();
         }
 
-        public void Enviar(Usuario remetente, string texto)
+        public void AdicionarMensagem(Mensagem mensagem)
         {
-            mensagens.Add(new MensagemTexto(remetente, texto));
-        }
-
-        public void MostrarMensagens()
-        {
-            foreach (Mensagem mensagem in mensagens)
-            {
-                if (mensagem is MensagemTexto texto)
-                {
-                    Console.WriteLine(
-                        $"{texto.DataHora:HH:mm} - {texto.Remetente.Apelido}: {texto.Texto}"
-                    );
-                }
-            }
+            Mensagens.Add(mensagem);
         }
     }
 }

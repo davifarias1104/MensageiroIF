@@ -4,19 +4,27 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Dominio
+namespace Dominio.Entidades
 {
-    public class Mensagem
+    public abstract class Mensagem
     {
-        public Usuario Remetente { get; }
-        public string Texto { get; }
+        // Trocado de atributos para usar sistema de protocolo
+        public string Remetente { get; }
+        public string Destinatario { get; }
         public DateTime DataHora { get; }
+        public string Conteudo { get; }
+        
 
-        public Mensagem(Usuario remetente, string texto)
+        protected Mensagem(
+            string remetente,
+            string destinatario,
+            DateTime dataHora,
+            string conteudo)
         {
             Remetente = remetente;
+            Destinatario = destinatario;
             DataHora = DateTime.Now;
-            Texto = texto;
+            Conteudo = conteudo;
         }
     }
 }

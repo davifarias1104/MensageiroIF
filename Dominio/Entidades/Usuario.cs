@@ -4,40 +4,30 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Dominio
+namespace Dominio.Entidades
 {
     public class Usuario
     {
-        public string Apelido { get; set; }
-        public int Id { get; set; }
-
-        public List<Usuario> Contatos { get; }
+        public string Apelido { get; private set; }
+        public bool Online { get; private set; }
 
         public Usuario(string apelido, int id)
         {
+            if (string.IsNullOrWhiteSpace(apelido))
+                throw new ArgumentException("Apelido inválido.");
+
             Apelido = apelido;
-            Id = id;
-            Contatos = new List<Usuario>();
+            Online = false;
         }
 
-        public override bool Equals(object obj)
+        public void Entrar()
         {
-            if (obj is Usuario outro)
-            {
-                return Apelido == outro.Apelido;
-            }
-
-            return false;
+            Online = true;
         }
 
-        public override int GetHashCode()
+        public void Sair()
         {
-            return Apelido.GetHashCode();
-        }
-
-        public override string ToString()
-        {
-            return Apelido;
+            Online = false;
         }
     }
 }

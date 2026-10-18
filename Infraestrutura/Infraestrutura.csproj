@@ -36,10 +36,9 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Comunicacao\ICanalDeComunicacao.cs" />
     <Compile Include="Persistencia\RepositorioEmMemoria.cs" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Comunicacao\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Dominio.Entidades;
 
 namespace Dominio.Interfaces
 {
     public interface IRepositorioDeMensagens
     {
-        void Guardar(Mensagem m);
-        List<Mensagem> Listar();
+        void Salvar(Mensagem mensagem);
+        IReadOnlyList<Mensagem> ObterHistorico(
+            string usuario1,
+            string usuario2);
     }
 }

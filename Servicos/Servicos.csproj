@@ -35,5 +35,20 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AutenticacaoService.cs" />
+    <Compile Include="AvisoService.cs" />
+    <Compile Include="comandos\ContaComando.cs" />
+    <Compile Include="comandos\DespachanteDeComandos.cs" />
+    <Compile Include="comandos\EntrarComando.cs" />
+    <Compile Include="comandos\EnviarComando.cs" />
+    <Compile Include="comandos\HistoricoComando.cs" />
+    <Compile Include="comandos\IManipuladorComando.cs" />
+    <Compile Include="comandos\SairComando.cs" />
+    <Compile Include="ConversaService.cs" />
+    <Compile Include="MensageService.cs" />
+    <Compile Include="Roteador.cs" />
+    <Compile Include="SessaoService.cs" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

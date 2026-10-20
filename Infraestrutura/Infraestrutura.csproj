@@ -36,8 +36,13 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Comunicacao\ICanalDeComunicacao.cs" />
-    <Compile Include="Persistencia\RepositorioEmMemoria.cs" />
+    <Compile Include="comunicacao\CanalClienteArquivo.cs" />
+    <Compile Include="comunicacao\CanalServidorArquivo.cs" />
+    <Compile Include="comunicacao\EscritorAtomico.cs" />
+    <Compile Include="comunicacao\tcp\CanalClienteTcp.cs" />
+    <Compile Include="comunicacao\tcp\CanalServidorTcp.cs" />
+    <Compile Include="persistencia\RepositorioEmArquivo.cs" />
+    <Compile Include="persistencia\RepositorioEmMemoria.cs" />
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

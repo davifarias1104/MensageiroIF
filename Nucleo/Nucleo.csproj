@@ -4,10 +4,10 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{A086D0D3-A2A1-4277-9016-735A5B3286FA}</ProjectGuid>
+    <ProjectGuid>{027BD3FF-3FF0-4411-951E-1AE3BCBCF71C}</ProjectGuid>
     <OutputType>Exe</OutputType>
-    <RootNamespace>Dominio</RootNamespace>
-    <AssemblyName>Dominio</AssemblyName>
+    <RootNamespace>Nucleo</RootNamespace>
+    <AssemblyName>Nucleo</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
@@ -35,15 +35,26 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup />
   <ItemGroup>
-    <Compile Include="Entidades\Conversa.cs" />
-    <Compile Include="Entidades\MensagemSistema.cs" />
-    <Compile Include="Interfaces\IRepositorioDeMensagens.cs" />
-    <Compile Include="Entidades\Mensagem.cs" />
-    <Compile Include="Entidades\MensagemArquivo.cs" />
-    <Compile Include="Entidades\MensagemTexto.cs" />
-    <Compile Include="Entidades\Usuario.cs" />
+    <Compile Include="entidades\Conversa.cs" />
+    <Compile Include="entidades\Mensagem.cs" />
+    <Compile Include="entidades\MensagemArquivo.cs" />
+    <Compile Include="entidades\MensagemSistema.cs" />
+    <Compile Include="entidades\MensagemTexto.cs" />
+    <Compile Include="entidades\Usuario.cs" />
+    <Compile Include="excecoes\ApelidoEmUsoException.cs" />
+    <Compile Include="excecoes\FormatoInvalidoException.cs" />
+    <Compile Include="excecoes\NaoAutenticadoException.cs" />
+    <Compile Include="excecoes\UsuarioInexistenteException.cs" />
+    <Compile Include="interfaces\ICanalCliente.cs" />
+    <Compile Include="interfaces\ICanalServidor.cs" />
+    <Compile Include="interfaces\IRepositorioDeConversas.cs" />
+    <Compile Include="interfaces\IRepositorioDeMensagens.cs" />
+    <Compile Include="interfaces\IRepositorioDeUsuarios.cs" />
+    <Compile Include="protocolo\CodigosErro.cs" />
+    <Compile Include="protocolo\Comando.cs" />
+    <Compile Include="protocolo\ProtocoloParser.cs" />
+    <Compile Include="protocolo\ProtocoloSerializador.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

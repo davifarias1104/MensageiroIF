@@ -4,20 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Dominio
+namespace Infraestrutura.persistencia
 {
-    public class RepositorioEmMemoria : IRepositorioDeMensagens
+    internal class RepositorioEmMemoria
     {
-        private List<Mensagem> mensagens = new List<Mensagem>();
-
-        public void Guardar(Mensagem m)
-        {
-            mensagens.Add(m);
-        }
-
-        public List<Mensagem> Listar()
-        {
-            return mensagens;
-        }
     }
 }

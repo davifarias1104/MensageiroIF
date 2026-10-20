@@ -50,5 +50,11 @@
     <Compile Include="Roteador.cs" />
     <Compile Include="SessaoService.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nucleo\Nucleo.csproj">
+      <Project>{027bd3ff-3ff0-4411-951e-1ae3bcbcf71c}</Project>
+      <Name>Nucleo</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

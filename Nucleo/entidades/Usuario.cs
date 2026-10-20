@@ -1,29 +1,24 @@
 ﻿using System;
+using System.Text.RegularExpressions;
 
-namespace Dominio.Entidades
+namespace Nucleo.entidades
 {
-    public class Usuario
+    public sealed class Usuario
     {
-        public string Apelido { get; private set; }
-        public bool Online { get; private set; }
+        private static readonly Regex Padrao = new Regex(@"^[A-Za-z0-9_]{3,20}$", RegexOptions.Compiled);
 
-        public Usuario(string apelido, int id)
+        public string Apelido { get; }
+
+        public Usuario(string apelido)
         {
-            if (string.IsNullOrWhiteSpace(apelido))
-                throw new ArgumentException("Apelido inválido.");
-
+            if (!EhValido(apelido))
+                throw new ArgumentException("Apelido deve ter 3 a 20 letras, números ou _.", nameof(apelido));
             Apelido = apelido;
-            Online = false;
         }
 
-        public void Entrar()
+        public static bool EhValido(string apelido)
         {
-            Online = true;
-        }
-
-        public void Sair()
-        {
-            Online = false;
+            return apelido != null && Padrao.IsMatch(apelido);
         }
     }
 }

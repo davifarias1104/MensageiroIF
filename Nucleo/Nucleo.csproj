@@ -42,15 +42,12 @@
     <Compile Include="entidades\MensagemSistema.cs" />
     <Compile Include="entidades\MensagemTexto.cs" />
     <Compile Include="entidades\Usuario.cs" />
-    <Compile Include="excecoes\ApelidoEmUsoException.cs" />
-    <Compile Include="excecoes\FormatoInvalidoException.cs" />
-    <Compile Include="excecoes\NaoAutenticadoException.cs" />
-    <Compile Include="excecoes\UsuarioInexistenteException.cs" />
     <Compile Include="interfaces\ICanalCliente.cs" />
     <Compile Include="interfaces\ICanalServidor.cs" />
     <Compile Include="interfaces\IRepositorioDeConversas.cs" />
     <Compile Include="interfaces\IRepositorioDeMensagens.cs" />
     <Compile Include="interfaces\IRepositorioDeUsuarios.cs" />
+    <Compile Include="MensageiroException.cs" />
     <Compile Include="protocolo\CodigosErro.cs" />
     <Compile Include="protocolo\Comando.cs" />
     <Compile Include="protocolo\ProtocoloParser.cs" />

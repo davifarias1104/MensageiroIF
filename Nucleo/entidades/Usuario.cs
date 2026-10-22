@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 
 namespace Nucleo.entidades
 {
-    public sealed class Usuario
+    public class Usuario
     {
         private static readonly Regex Padrao = new Regex(@"^[A-Za-z0-9_]{3,20}$", RegexOptions.Compiled);
 

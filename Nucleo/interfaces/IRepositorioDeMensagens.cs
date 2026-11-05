@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using Dominio.Entidades;
+using Nucleo.Entidades;
 
-namespace Dominio.Interfaces
+namespace Nucleo.Interfaces
 {
     public interface IRepositorioDeMensagens
     {

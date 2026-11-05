@@ -1,3 +1,6 @@
+using Nucleo.entidades;
+using Nucleo.Entidades;
+
 namespace Cliente;
 
 public partial class FormPrincipal : Form
@@ -7,18 +10,32 @@ public partial class FormPrincipal : Form
     Conexao<int> sessaoInt1;
     Conexao<int> sessaoInt2;
 
+    /*
     Contato contato1;
     Contato contato2;
+    */
+
+    Usuario usuario1;
+    Usuario usuario2;
 
     public FormPrincipal()
     {
+        usuario1 = 
+
+        /*
         contato1 = new Contato("Um nome", "192.168.0.1");
         contato2 = new Contato("Outro nome", "192.168.0.2");
-
+        
         sessaoStr1 = new Conexao<string>(contato1, contato2);
         sessaoStr2 = new Conexao<string>(contato2, contato1);
         sessaoInt1 = new Conexao<int>(contato1, contato2);
         sessaoInt2 = new Conexao<int>(contato2, contato1);
+        */
+
+        sessaoStr1 = new Conversa<string>(contato1, contato2);
+        sessaoStr2 = new Conversa<string>(contato2, contato1);
+        sessaoInt1 = new Conversa<int>(contato1, contato2);
+        sessaoInt2 = new Conversa<int>(contato2, contato1);
 
         InitializeComponent();
     }

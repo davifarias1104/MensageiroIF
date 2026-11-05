@@ -1,10 +1,12 @@
-﻿using System;
+﻿using Nucleo.entidades;
+using System;
 using System.Collections.Generic;
 
-namespace Dominio.Entidades
+namespace Nucleo.Entidades
 {
-    public class Conversa
+    public class Conversa<T>
     {
+        /*
         public string Usuario1 { get; }
         public string Usuario2 { get; }
 
@@ -19,6 +21,32 @@ namespace Dominio.Entidades
         public void AdicionarMensagem(Mensagem mensagem)
         {
             Mensagens.Add(mensagem);
+        }
+        */
+
+        public Usuario remetente;
+        public Usuario destinatario;
+        T mensagem;
+        public static int chaveCriptografia = 137;
+
+        public Conversa(Usuario usuario1, Usuario usuario2)
+        {
+            remetente = usuario1;
+            destinatario = usuario2;
+        }
+
+        public String Enviar(T mensagem, Usuario destinatario, Usuario remetente)
+        {
+            int intValor = 0;
+            if (int.TryParse(mensagem.ToString(), out intValor))
+            {
+                return String.Format($"{remetente.Apelido}: ") + String.Format($"{(intValor / Conversa<int>.chaveCriptografia).ToString()} \n");
+
+            }
+            else
+            {
+                return String.Format($"{remetente.Apelido}: ") + String.Format($"{mensagem.ToString()} \n");
+            }
         }
     }
 }

@@ -1,18 +1,19 @@
 using Nucleo.entidades;
 using Nucleo.Entidades;
+using System.Net.Http.Headers;
 
 namespace Cliente;
 
 public partial class FormPrincipal : Form
 {
-    Conexao<string> sessaoStr1;
-    Conexao<string> sessaoStr2;
-    Conexao<int> sessaoInt1;
-    Conexao<int> sessaoInt2;
+    Conversa<string> sessaoStr1;
+    Conversa<string> sessaoStr2;
+    Conversa<int> sessaoInt1;
+    Conversa<int> sessaoInt2;
 
     /*
-    Contato contato1;
-    Contato contato2;
+    usuario usuario1;
+    usuario usuario2;
     */
 
     Usuario usuario1;
@@ -20,34 +21,35 @@ public partial class FormPrincipal : Form
 
     public FormPrincipal()
     {
-        usuario1 = 
+        usuario1 = new Usuario("Um_nome");
+        usuario2 = new Usuario("Outro_nome");
 
         /*
-        contato1 = new Contato("Um nome", "192.168.0.1");
-        contato2 = new Contato("Outro nome", "192.168.0.2");
+        usuario1 = new usuario("Um nome", "192.168.0.1");
+        usuario2 = new usuario("Outro nome", "192.168.0.2");
         
-        sessaoStr1 = new Conexao<string>(contato1, contato2);
-        sessaoStr2 = new Conexao<string>(contato2, contato1);
-        sessaoInt1 = new Conexao<int>(contato1, contato2);
-        sessaoInt2 = new Conexao<int>(contato2, contato1);
+        sessaoStr1 = new Conexao<string>(usuario1, usuario2);
+        sessaoStr2 = new Conexao<string>(usuario2, usuario1);
+        sessaoInt1 = new Conexao<int>(usuario1, usuario2);
+        sessaoInt2 = new Conexao<int>(usuario2, usuario1);
         */
 
-        sessaoStr1 = new Conversa<string>(contato1, contato2);
-        sessaoStr2 = new Conversa<string>(contato2, contato1);
-        sessaoInt1 = new Conversa<int>(contato1, contato2);
-        sessaoInt2 = new Conversa<int>(contato2, contato1);
+        sessaoStr1 = new Conversa<string>(usuario1, usuario2);
+        sessaoStr2 = new Conversa<string>(usuario2, usuario1);
+        sessaoInt1 = new Conversa<int>(usuario1, usuario2);
+        sessaoInt2 = new Conversa<int>(usuario2, usuario1);
 
         InitializeComponent();
     }
 
     private void Form1_Load(object sender, EventArgs e)
     {
-        nome1.Text = contato1.Nome;
-        nome2.Text = contato2.Nome;
+        nome1.Text = usuario1.Apelido;
+        nome2.Text = usuario2.Apelido;
 
         // Arrumar Tela de Recebimento
-        contato1.MinhaTelaRecebimentos = textoRecebido1;
-        contato2.MinhaTelaRecebimentos = textoRecebido1;
+        //usuario1.MinhaTelaRecebimentos = textoRecebido1;
+        //usuario2.MinhaTelaRecebimentos = textoRecebido1;
     }
 
     private void button1_Click(object sender, EventArgs e)
@@ -57,14 +59,12 @@ public partial class FormPrincipal : Form
         {
             if (!int.TryParse(textoEnviado1.Text, out intValor))
             {
-                sessaoStr1.Enviar(textoEnviado1.Text, sessaoStr1.destinatario,
-                sessaoStr1.remetente);
+                textoRecebido1.Text += sessaoStr1.Enviar(textoEnviado1.Text, sessaoStr1.destinatario, sessaoStr1.remetente);
             }
             else
             {
                 int mensagemCriptografada = intValor * Conexao<int>.chaveCriptografia;
-                sessaoInt1.Enviar(mensagemCriptografada, sessaoInt1.destinatario,
-                sessaoInt1.remetente);
+                textoRecebido1.Text += sessaoInt1.Enviar(mensagemCriptografada, sessaoInt1.destinatario, sessaoInt1.remetente);
             }
         }
         textoEnviado1.Text = "";
@@ -77,14 +77,12 @@ public partial class FormPrincipal : Form
         {
             if (!int.TryParse(textoEnviado2.Text, out intValor))
             {
-                sessaoStr2.Enviar(textoEnviado2.Text, sessaoStr2.destinatario,
-                sessaoStr2.remetente);
+                textoRecebido1.Text += sessaoStr2.Enviar(textoEnviado2.Text, sessaoStr2.destinatario, sessaoStr2.remetente);
             }
             else
             {
                 int mensagemCriptografada = intValor * Conexao<int>.chaveCriptografia;
-                sessaoInt2.Enviar(mensagemCriptografada, sessaoInt2.destinatario,
-                sessaoInt2.remetente);
+                textoRecebido1.Text += sessaoInt2.Enviar(mensagemCriptografada, sessaoInt2.destinatario, sessaoInt2.remetente);
             }
         }
         textoEnviado2.Text = "";

@@ -7,12 +7,12 @@ using System.Windows.Forms;
 
 namespace Cliente
 {
-    class Contato
+    class usuario
     {
         public string Nome { get; set; }
         public string IP { get; set; }
 
-        public Contato(string N, string P)
+        public usuario(string N, string P)
         {
             Nome = N;
             IP = P;

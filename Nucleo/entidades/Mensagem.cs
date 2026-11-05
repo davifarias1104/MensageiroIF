@@ -2,7 +2,7 @@
 using System;
 using System.IO;
 
-namespace Nucleo.Entidades
+namespace Nucleo.entidades
 {
     public abstract class Mensagem
     {

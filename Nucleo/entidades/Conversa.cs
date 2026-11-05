@@ -2,7 +2,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Nucleo.Entidades
+namespace Nucleo.entidades
 {
     public class Conversa<T>
     {
@@ -40,8 +40,8 @@ namespace Nucleo.Entidades
             int intValor = 0;
             if (int.TryParse(mensagem.ToString(), out intValor))
             {
+                repos
                 return String.Format($"{remetente.Apelido}: ") + String.Format($"{(intValor / Conversa<int>.chaveCriptografia).ToString()} \n");
-
             }
             else
             {

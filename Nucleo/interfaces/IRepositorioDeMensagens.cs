@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using Nucleo.Entidades;
+using Nucleo.entidades;
 
-namespace Nucleo.Interfaces
+namespace Nucleo.interfaces
 {
     public interface IRepositorioDeMensagens
     {

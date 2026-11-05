@@ -1,5 +1,5 @@
-﻿using Nucleo.Entidades;
-using Nucleo.Interfaces;
+﻿using Nucleo.entidades;
+using Nucleo.interfaces;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Infraestrutura.persistencia
+namespace Infraestrutura.interfaces
 {
     internal class RepositorioEmArquivo : IRepositorioDeMensagens
     {

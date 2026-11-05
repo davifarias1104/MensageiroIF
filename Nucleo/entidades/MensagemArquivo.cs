@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Nucleo.Entidades
+namespace Nucleo.entidades
 {
     public class MensagemArquivo : Mensagem
     {

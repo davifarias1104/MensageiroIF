@@ -8,18 +8,18 @@ namespace Cliente
 {
     class Conexao<T>
     {
-        public Contato remetente;
-        public Contato destinatario;
+        public usuario remetente;
+        public usuario destinatario;
         T mensagem;
         public static int chaveCriptografia = 137;
 
-        public Conexao(Contato contato1, Contato contato2)
+        public Conexao(usuario usuario1, usuario usuario2)
         {
-            remetente = contato1;
-            destinatario = contato2;
+            remetente = usuario1;
+            destinatario = usuario2;
         }
 
-        public void Enviar(T mensagem, Contato destinatario, Contato remetente)
+        public void Enviar(T mensagem, usuario destinatario, usuario remetente)
         {
             int intValor = 0;
             if (int.TryParse(mensagem.ToString(), out intValor))

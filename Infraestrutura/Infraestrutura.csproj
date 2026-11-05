@@ -46,7 +46,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nucleo\Nucleo.csproj">
-      <Project>{027bd3ff-3ff0-4411-951e-1ae3bcbcf71c}</Project>
+      <Project>{36597ea3-453a-43d9-9423-027c63ca6032}</Project>
       <Name>Nucleo</Name>
     </ProjectReference>
   </ItemGroup>

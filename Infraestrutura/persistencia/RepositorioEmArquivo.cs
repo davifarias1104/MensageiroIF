@@ -7,9 +7,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Infraestrutura.interfaces
+namespace Infraestrutura.persistencia
 {
-    internal class RepositorioEmArquivo : IRepositorioDeMensagens
+    public class RepositorioEmArquivo : IRepositorioDeMensagens
     {
         private const string Arquivo = "historico.txt";
 
@@ -20,14 +20,7 @@ namespace Infraestrutura.interfaces
 
         public void Salvar(Mensagem mensagem)
         {
-            if (!File.Exists(Arquivo))
-            {
-                Stream saida = File.Open(Arquivo, FileMode.Create);
-                StreamWriter escritor = new StreamWriter(saida);
-                escritor.WriteLine("teste");
-                escritor.Close();
-                saida.Close();
-            }
+            File.AppendAllText(Arquivo, mensagem.Conteudo + Environment.NewLine);
         }
     }
 }

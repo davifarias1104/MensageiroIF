@@ -1,4 +1,6 @@
 using Nucleo.entidades;
+using Infraestrutura.persistencia;
+using Nucleo.interfaces;
 
 namespace Cliente;
 
@@ -10,6 +12,11 @@ public partial class FormPrincipal : Form
     Usuario usuario1;
     Usuario usuario2;
 
+    // teste -> mudar para comunicao protocolo
+    Mensagem mensagem;
+
+    RepositorioEmArquivo repositorio;
+
     public FormPrincipal()
     {
         usuario1 = new Usuario("Um_nome");
@@ -17,6 +24,8 @@ public partial class FormPrincipal : Form
 
         sessaoStr1 = new Conversa(usuario1, usuario2);
         sessaoStr2 = new Conversa(usuario2, usuario1);
+
+        repositorio = new RepositorioEmArquivo();
 
         InitializeComponent();
     }
@@ -29,8 +38,12 @@ public partial class FormPrincipal : Form
 
     private void button1_Click(object sender, EventArgs e)
     {
+        
         if (textoEnviado1.Text.TrimEnd() != "")
         {
+            mensagem = new MensagemTexto(usuario1.Apelido, usuario2.Apelido, DateTime.Now, textoEnviado1.Text);
+
+            repositorio.Salvar(mensagem);
             textoRecebido1.Text += sessaoStr1.Enviar(textoEnviado1.Text, sessaoStr1.Usuario2, sessaoStr1.Usuario1);
         }
         textoEnviado1.Text = "";

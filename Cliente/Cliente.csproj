@@ -15,6 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Infraestrutura\Infraestrutura.csproj" />
     <ProjectReference Include="..\Nucleo\Nucleo.csproj" />
   </ItemGroup>
 

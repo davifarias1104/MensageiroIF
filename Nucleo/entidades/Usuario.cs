@@ -20,5 +20,10 @@ namespace Nucleo.entidades
         {
             return apelido != null && Padrao.IsMatch(apelido);
         }
+
+        public override string ToString()
+        {
+            return $"{Apelido}";
+        }
     }
 }

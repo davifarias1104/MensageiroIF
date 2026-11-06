@@ -8,5 +8,6 @@ namespace Nucleo.protocolo
 {
     internal class ProtocoloParser
     {
+
     }
 }

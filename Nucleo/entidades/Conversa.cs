@@ -1,10 +1,9 @@
-﻿using Nucleo.entidades;
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 namespace Nucleo.entidades
 {
-    public class Conversa<T>
+    public class Conversa
     {
         /*
         public string Usuario1 { get; }
@@ -24,29 +23,19 @@ namespace Nucleo.entidades
         }
         */
 
-        public Usuario remetente;
-        public Usuario destinatario;
-        T mensagem;
-        public static int chaveCriptografia = 137;
+        public Usuario Usuario1;
+        public Usuario Usuario2;
 
         public Conversa(Usuario usuario1, Usuario usuario2)
         {
-            remetente = usuario1;
-            destinatario = usuario2;
+            Usuario1 = usuario1;
+            Usuario2 = usuario2;
         }
 
-        public String Enviar(T mensagem, Usuario destinatario, Usuario remetente)
+        //Arrumar
+        public String Enviar(String mensagem, Usuario destinatario, Usuario remetente)
         {
-            int intValor = 0;
-            if (int.TryParse(mensagem.ToString(), out intValor))
-            {
-                repos
-                return String.Format($"{remetente.Apelido}: ") + String.Format($"{(intValor / Conversa<int>.chaveCriptografia).ToString()} \n");
-            }
-            else
-            {
-                return String.Format($"{remetente.Apelido}: ") + String.Format($"{mensagem.ToString()} \n");
-            }
+            return String.Format($"{remetente.Apelido}: {mensagem.ToString()}\n");
         }
     }
 }

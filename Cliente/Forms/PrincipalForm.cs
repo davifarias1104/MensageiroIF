@@ -6,13 +6,13 @@ namespace Cliente.forms;
 
 public sealed record LinhaHistorico(DateTime DataHora, string Autor, string Conteudo);
 
-public partial class FormPrincipal : Form
+public partial class PrincipalForm : Form
 {
     private readonly ClienteService _cliente;
     private readonly string _apelido;
     private readonly BindingList<LinhaHistorico> _linhas = new BindingList<LinhaHistorico>();
 
-    public FormPrincipal(ClienteService cliente, string apelido)
+    public PrincipalForm(ClienteService cliente, string apelido)
     {
         InitializeComponent();
         _cliente = cliente;

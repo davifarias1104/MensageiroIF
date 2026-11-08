@@ -1,6 +1,4 @@
-﻿using Nucleo;
-using System;
-using System.IO;
+﻿using System;
 
 namespace Nucleo.entidades
 {

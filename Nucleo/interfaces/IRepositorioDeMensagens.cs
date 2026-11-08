@@ -1,14 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Nucleo.entidades;
 
 namespace Nucleo.interfaces
 {
     public interface IRepositorioDeMensagens
     {
-        void Salvar(Mensagem mensagem);
-        IReadOnlyList<Mensagem> ObterHistorico(
-            string usuario1,
-            string usuario2);
+        void Salvar(Conversa conversa, Mensagem mensagem);
+        IReadOnlyList<Mensagem> ObterHistorico(Conversa conversa);
     }
 }

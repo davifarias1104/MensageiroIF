@@ -57,7 +57,7 @@
     <Compile Include="interfaces\IRepositorioDeConversas.cs" />
     <Compile Include="interfaces\IRepositorioDeMensagens.cs" />
     <Compile Include="interfaces\IRepositorioDeUsuarios.cs" />
-    <Compile Include="MensageiroException.cs" />
+    <Compile Include="excecoes\MensageiroException.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="protocolo\CodigosErro.cs" />
     <Compile Include="protocolo\Comando.cs" />

@@ -1,60 +1,67 @@
 using Nucleo.entidades;
-using Infraestrutura.persistencia;
-using Nucleo.interfaces;
+using Cliente.servicos;
+using System.ComponentModel;
 
-namespace Cliente;
+namespace Cliente.forms;
+
+public sealed record LinhaHistorico(DateTime DataHora, string Autor, string Conteudo);
 
 public partial class FormPrincipal : Form
 {
-    Conversa sessaoStr1;
-    Conversa sessaoStr2;
+    private readonly ClienteService _cliente;
+    private readonly string _apelido;
+    private readonly BindingList<LinhaHistorico> _linhas = new BindingList<LinhaHistorico>();
 
-    Usuario usuario1;
-    Usuario usuario2;
-
-    // teste -> mudar para comunicao protocolo
-    Mensagem mensagem;
-
-    RepositorioEmArquivo repositorio;
-
-    public FormPrincipal()
+    public FormPrincipal(ClienteService cliente, string apelido)
     {
-        usuario1 = new Usuario("Um_nome");
-        usuario2 = new Usuario("Outro_nome");
-
-        sessaoStr1 = new Conversa(usuario1, usuario2);
-        sessaoStr2 = new Conversa(usuario2, usuario1);
-
-        repositorio = new RepositorioEmArquivo();
-
         InitializeComponent();
+        _cliente = cliente;
+        _apelido = apelido;
+        dgvHistorico.DataSource = _linhas;
+        _cliente.MensagemRecebida += AoReceberMensagem;
     }
 
-    private void Form1_Load(object sender, EventArgs e)
+    private void btnEnviar_Click(object sender, EventArgs e)
     {
-        nome1.Text = usuario1.Apelido;
-        nome2.Text = usuario2.Apelido;
-    }
 
-    private void button1_Click(object sender, EventArgs e)
-    {
-        
-        if (textoEnviado1.Text.TrimEnd() != "")
+        if (lstContatos.SelectedItem is not string destinatario)
         {
-            mensagem = new MensagemTexto(usuario1.Apelido, usuario2.Apelido, DateTime.Now, textoEnviado1.Text);
-
-            repositorio.Salvar(mensagem);
-            textoRecebido1.Text += sessaoStr1.Enviar(textoEnviado1.Text, sessaoStr1.Usuario2, sessaoStr1.Usuario1);
+            MessageBox.Show("Selecione um contato.");
+            return;
         }
-        textoEnviado1.Text = "";
+        var texto = textoEnviado1.Text.Trim();
+        if (texto.Length == 0)
+            return;
+
+        btnEnviar.Enabled = false;
+        try
+        {
+            DateTime dataUtc = await _cliente.EnviarAsync(destinatario, texto);
+            _linhas.Add(new LinhaHistorico(dataUtc.ToLocalTime(), _apelido, texto));
+            textoEnviado1.Clear();
+        }
+        catch (ErroDoServidorException ex)
+        {
+            MessageBox.Show(ex.Message, ex.Codigo);
+        }
+        catch (TimeoutException ex)
+        {
+            MessageBox.Show(ex.Message, "Sem resposta");
+        }
+        finally
+        {
+            btnEnviar.Enabled = true;
+        }
     }
 
-    private void button2_Click(object sender, EventArgs e)
+    private void AoReceberMensagem(Mensagem m)
     {
-        if (textoEnviado2.Text.TrimEnd() != "")
+        if (InvokeRequired)
         {
-            textoRecebido1.Text += sessaoStr2.Enviar(textoEnviado2.Text, sessaoStr1.Usuario1, sessaoStr1.Usuario2);
+            BeginInvoke(() => AoReceberMensagem(m));
+            return;
         }
-        textoEnviado2.Text = "";
+
+        _linhas.Add(new LinhaHistorico(m.DataHora.ToLocalTime(), m.Remetente, m.Conteudo));
     }
 }

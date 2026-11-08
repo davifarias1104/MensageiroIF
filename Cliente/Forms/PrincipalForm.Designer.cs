@@ -1,4 +1,4 @@
-﻿namespace Cliente;
+﻿namespace Cliente.forms;
 
 partial class FormPrincipal
 {
@@ -29,23 +29,20 @@ partial class FormPrincipal
     private void InitializeComponent()
     {
         panel2 = new Panel();
-        button2 = new Button();
-        nome2 = new Label();
-        textoEnviado2 = new TextBox();
+        lstContatos = new ListBox();
+        dgvHistorico = new DataGridView();
         textoEnviado1 = new TextBox();
-        panel4 = new Panel();
-        textoRecebido2 = new RichTextBox();
         nome1 = new Label();
         panel3 = new Panel();
         textoRecebido1 = new RichTextBox();
-        button1 = new Button();
+        btnEnviar = new Button();
         panel1 = new Panel();
         groupBox2 = new GroupBox();
         groupBox1 = new GroupBox();
         listBox2 = new ListBox();
         listBox1 = new ListBox();
         panel2.SuspendLayout();
-        panel4.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)dgvHistorico).BeginInit();
         panel3.SuspendLayout();
         panel1.SuspendLayout();
         SuspendLayout();
@@ -53,48 +50,34 @@ partial class FormPrincipal
         // panel2
         // 
         panel2.BorderStyle = BorderStyle.FixedSingle;
-        panel2.Controls.Add(button2);
-        panel2.Controls.Add(nome2);
-        panel2.Controls.Add(textoEnviado2);
+        panel2.Controls.Add(lstContatos);
+        panel2.Controls.Add(dgvHistorico);
         panel2.Controls.Add(textoEnviado1);
-        panel2.Controls.Add(panel4);
         panel2.Controls.Add(nome1);
         panel2.Controls.Add(panel3);
-        panel2.Controls.Add(button1);
+        panel2.Controls.Add(btnEnviar);
         panel2.Location = new Point(284, 9);
         panel2.Margin = new Padding(4, 3, 4, 3);
         panel2.Name = "panel2";
         panel2.Size = new Size(634, 491);
         panel2.TabIndex = 12;
         // 
-        // button2
+        // lstContatos
         // 
-        button2.Location = new Point(470, 187);
-        button2.Margin = new Padding(4, 3, 4, 3);
-        button2.Name = "button2";
-        button2.Size = new Size(88, 27);
-        button2.TabIndex = 3;
-        button2.Text = "Enviar 2";
-        button2.UseVisualStyleBackColor = true;
-        button2.Click += button2_Click;
+        lstContatos.FormattingEnabled = true;
+        lstContatos.ItemHeight = 15;
+        lstContatos.Location = new Point(402, 261);
+        lstContatos.Name = "lstContatos";
+        lstContatos.Size = new Size(120, 94);
+        lstContatos.TabIndex = 9;
         // 
-        // nome2
+        // dgvHistorico
         // 
-        nome2.AutoSize = true;
-        nome2.Location = new Point(321, 16);
-        nome2.Margin = new Padding(4, 0, 4, 0);
-        nome2.Name = "nome2";
-        nome2.Size = new Size(38, 15);
-        nome2.TabIndex = 7;
-        nome2.Text = "label2";
-        // 
-        // textoEnviado2
-        // 
-        textoEnviado2.Location = new Point(324, 35);
-        textoEnviado2.Margin = new Padding(4, 3, 4, 3);
-        textoEnviado2.Name = "textoEnviado2";
-        textoEnviado2.Size = new Size(116, 23);
-        textoEnviado2.TabIndex = 2;
+        dgvHistorico.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+        dgvHistorico.Location = new Point(99, 254);
+        dgvHistorico.Name = "dgvHistorico";
+        dgvHistorico.Size = new Size(240, 150);
+        dgvHistorico.TabIndex = 8;
         // 
         // textoEnviado1
         // 
@@ -103,28 +86,6 @@ partial class FormPrincipal
         textoEnviado1.Name = "textoEnviado1";
         textoEnviado1.Size = new Size(116, 23);
         textoEnviado1.TabIndex = 0;
-        // 
-        // panel4
-        // 
-        panel4.BorderStyle = BorderStyle.FixedSingle;
-        panel4.Controls.Add(textoRecebido2);
-        panel4.Location = new Point(324, 65);
-        panel4.Margin = new Padding(4, 3, 4, 3);
-        panel4.Name = "panel4";
-        panel4.Size = new Size(233, 115);
-        panel4.TabIndex = 1;
-        // 
-        // textoRecebido2
-        // 
-        textoRecebido2.BackColor = Color.FromArgb(224, 224, 224);
-        textoRecebido2.BorderStyle = BorderStyle.None;
-        textoRecebido2.Location = new Point(-1, -1);
-        textoRecebido2.Margin = new Padding(4, 3, 4, 3);
-        textoRecebido2.Name = "textoRecebido2";
-        textoRecebido2.ReadOnly = true;
-        textoRecebido2.Size = new Size(233, 115);
-        textoRecebido2.TabIndex = 6;
-        textoRecebido2.Text = "";
         // 
         // nome1
         // 
@@ -158,16 +119,16 @@ partial class FormPrincipal
         textoRecebido1.TabIndex = 4;
         textoRecebido1.Text = "";
         // 
-        // button1
+        // btnEnviar
         // 
-        button1.Location = new Point(188, 187);
-        button1.Margin = new Padding(4, 3, 4, 3);
-        button1.Name = "button1";
-        button1.Size = new Size(88, 27);
-        button1.TabIndex = 1;
-        button1.Text = "Enviar 1";
-        button1.UseVisualStyleBackColor = true;
-        button1.Click += button1_Click;
+        btnEnviar.Location = new Point(188, 187);
+        btnEnviar.Margin = new Padding(4, 3, 4, 3);
+        btnEnviar.Name = "btnEnviar";
+        btnEnviar.Size = new Size(88, 27);
+        btnEnviar.TabIndex = 1;
+        btnEnviar.Text = "Enviar";
+        btnEnviar.UseVisualStyleBackColor = true;
+        btnEnviar.Click += btnEnviar_Click;
         // 
         // panel1
         // 
@@ -240,10 +201,9 @@ partial class FormPrincipal
         MinimumSize = new Size(947, 547);
         Name = "FormPrincipal";
         Text = "MensageiroIF";
-        Load += Form1_Load;
         panel2.ResumeLayout(false);
         panel2.PerformLayout();
-        panel4.ResumeLayout(false);
+        ((System.ComponentModel.ISupportInitialize)dgvHistorico).EndInit();
         panel3.ResumeLayout(false);
         panel1.ResumeLayout(false);
         ResumeLayout(false);
@@ -252,19 +212,17 @@ partial class FormPrincipal
     #endregion
 
     private Panel panel2;
-    private Button button2;
-    private Label nome2;
-    private TextBox textoEnviado2;
     private TextBox textoEnviado1;
-    private Panel panel4;
     private RichTextBox textoRecebido2;
     private Label nome1;
     private Panel panel3;
     private RichTextBox textoRecebido1;
-    private Button button1;
+    private Button btnEnviar;
     private Panel panel1;
     private GroupBox groupBox2;
     private GroupBox groupBox1;
     private ListBox listBox2;
     private ListBox listBox1;
+    private DataGridView dgvHistorico;
+    private ListBox lstContatos;
 }

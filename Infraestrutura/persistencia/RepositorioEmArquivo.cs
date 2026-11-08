@@ -1,26 +1,49 @@
 ﻿using Nucleo.entidades;
 using Nucleo.interfaces;
+using Nucleo.protocolo;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace Infraestrutura.persistencia
 {
-    public class RepositorioEmArquivo : IRepositorioDeMensagens
+    public sealed class RepositorioEmArquivo : IRepositorioDeMensagens
     {
-        private const string Arquivo = "historico.txt";
+        private static readonly UTF8Encoding UTF8 = new UTF8Encoding(false);
+        private readonly string _arquivoUsuarios;
+        private readonly string _pastaConversas;
+        private readonly HashSet<string> _usuarios = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-        public IReadOnlyList<Mensagem> ObterHistorico(string usuario1, string usuario2)
+        public RepositorioEmArquivo(string pastaDados)
         {
-            throw new NotImplementedException();
+            _pastaConversas = Path.Combine(pastaDados, "conversas");
+            Directory.CreateDirectory(_pastaConversas);
+            _arquivoUsuarios = Path.Combine(pastaDados, "usuarios.txt");
+
+            if (File.Exists(_arquivoUsuarios))
+                foreach (var apelido in File.ReadAllLines(_arquivoUsuarios, UTF8))
+                    if (Usuario.EhValido(apelido))
+                        _usuarios.Add(apelido);
         }
 
-        public void Salvar(Mensagem mensagem)
+        public bool Existe(string apelido) => _usuarios.Contains(apelido);
+
+        public void Salvar(Usuario usuario)
         {
-            File.AppendAllText(Arquivo, mensagem.Conteudo + Environment.NewLine);
+            if (_usuarios.Add(usuario.Apelido))
+                File.AppendAllText(_arquivoUsuarios, usuario.Apelido + Environment.NewLine, UTF8);
+        }
+
+        public void Salvar(Conversa conversa, Mensagem mensagem)
+        {
+            var caminho = Path.Combine(_pastaConversas, conversa.Chave + ".txt");
+            File.AppendAllText(caminho, ProtocoloSerializador.SerializarMensagem(mensagem) + Environment.NewLine, UTF8);
+        }
+
+        public IReadOnlyList<Mensagem> ObterHistorico(Conversa conversa)
+        {
+            throw new NotImplementedException();
         }
     }
 }

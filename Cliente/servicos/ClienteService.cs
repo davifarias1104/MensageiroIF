@@ -18,7 +18,7 @@ namespace Cliente.servicos
         private readonly ConcurrentDictionary<string, TaskCompletionSource<Comando>> _pendentes = new();
         private int _proximoId;
 
-        public event Action<Mensagem>? MensagemRecebida;
+        public event Action<Mensagem> MensagemRecebida;
 
         public ClienteService(ICanalCliente canal)
         {
@@ -26,9 +26,9 @@ namespace Cliente.servicos
             _canal.LinhaRecebida += AoReceberLinha;
         }
 
-        public async Task<DateTime> EnviarAsync(string destinatario, string texto, string? nomeArquivo = null)
+        public async Task<DateTime> EnviarAsync(string destinatario, string texto, string nomeArquivo = null)
         {
-            var tipo = nomeArquivo is null ? "TEXTO" : "ARQUIVO";
+            var tipo = nomeArquivo == null ? "TEXTO" : "ARQUIVO";
             var resposta = await EnviarPedidoAsync("ENVIAR", destinatario, tipo, texto, nomeArquivo ?? "");
 
             return DateTime.Parse(resposta.Campos[0], CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind);
@@ -78,7 +78,7 @@ namespace Cliente.servicos
             }
             catch (FormatoInvalidoException)
             {
-                // Sla
+                
             }
         }
     }

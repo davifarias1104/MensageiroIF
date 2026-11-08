@@ -52,9 +52,17 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Infraestrutura\Infraestrutura.csproj">
+      <Project>{94244e17-5644-4fb9-8f22-6e1e1521523e}</Project>
+      <Name>Infraestrutura</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Nucleo\Nucleo.csproj">
       <Project>{36597ea3-453a-43d9-9423-027c63ca6032}</Project>
       <Name>Nucleo</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Servicos\Servicos.csproj">
+      <Project>{e0475d88-9013-4548-b21e-1e0c0161c5af}</Project>
+      <Name>Servicos</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

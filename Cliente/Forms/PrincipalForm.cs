@@ -21,9 +21,9 @@ public partial class FormPrincipal : Form
         _cliente.MensagemRecebida += AoReceberMensagem;
     }
 
-    private void btnEnviar_Click(object sender, EventArgs e)
+    // Async permite o uso do operador "await", o que impede que o programa trave enquanto espera uma resposta.
+    private async void btnEnviar_Click(object sender, EventArgs e)
     {
-
         if (lstContatos.SelectedItem is not string destinatario)
         {
             MessageBox.Show("Selecione um contato.");

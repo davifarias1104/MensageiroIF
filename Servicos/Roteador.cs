@@ -3,7 +3,7 @@ using Nucleo.interfaces;
 using Nucleo.protocolo;
 using Servicos;
 
-namespace MensageiroIF.Servicos
+namespace Servicos
 {
     public sealed class Roteador
     {
@@ -22,7 +22,7 @@ namespace MensageiroIF.Servicos
             if (sessao is null) return false;
 
             var linha = ProtocoloSerializador.Serializar(sessao, "MENSAGEM", "0", ProtocoloSerializador.Campos(mensagem));
-            _canal.Enviar(sessao, linha);                    // PASSO 12 → pasta saida/<sessaoDoDestinatario>
+            _canal.Enviar(sessao, linha);
             return true;
         }
     }

@@ -18,10 +18,10 @@ namespace Nucleo.entidades
             DateTime dataHora)
         {
             if (string.IsNullOrWhiteSpace(remetente))
-                throw new MensageiroException();
+                throw new NaoAutenticadoException();
 
             if (string.IsNullOrWhiteSpace(destinatario))
-                throw new MensageiroException();
+                throw new UsuarioInexistenteException(destinatario);
 
             Remetente = remetente;
             Destinatario = destinatario;

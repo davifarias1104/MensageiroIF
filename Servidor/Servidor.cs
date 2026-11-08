@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Servidor
 {
-    internal class Servidor
+    public class Servidor
     {
     }
 }

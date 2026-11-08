@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Servicos
 {
-    internal class MensageService
+    public class MensageService
     {
     }
 }

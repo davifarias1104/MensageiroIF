@@ -6,7 +6,15 @@ using System.Threading.Tasks;
 
 namespace Servidor
 {
-    public class Servidor
+    public class ServidorGerenciador
     {
+        public void Iniciar()
+        {
+
+        }
+        public void Parar()
+        {
+
+        }
     }
 }

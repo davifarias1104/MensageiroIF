@@ -7,8 +7,6 @@ namespace Cliente
 {
     internal class Program
     {
-        private static ICanalCliente canal;
-        private static ClienteService cliente;
 
         [STAThread]
         static void Main()
@@ -18,11 +16,7 @@ namespace Cliente
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            canal = new CanalClienteArquivo("C:\\Users\\User\\source\\repos\\davifarias1104\\MensageiroIF");
-
-            cliente = new ClienteService(canal);
-
-            Application.Run(new FormPrincipal(cliente, "Tkacz"));
+            Application.Run(new LoginForm());
         }
     }
 }

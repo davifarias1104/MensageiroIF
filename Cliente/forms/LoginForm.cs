@@ -17,7 +17,7 @@ namespace Cliente.forms
         {
             string apelido = txtApelido.Text.Trim();
 
-            if (!Usuario.EhValido(apelido)) // Validação baseada na RegEx do arquivo
+            if (!Usuario.EhValido(apelido)) // Validação de apelido
             {
                 MessageBox.Show("Apelido deve ter 3 a 20 letras, números ou _.");
                 return;
@@ -26,17 +26,31 @@ namespace Cliente.forms
             btnEntrar.Enabled = false;
             try
             {
+                
+                DirectoryInfo currentDir = new DirectoryInfo(AppContext.BaseDirectory);
+
+                // Sobe a árvore de pastas até achar a pasta raiz do projeto
+                while (currentDir != null && currentDir.GetFiles("MensageiroIF.sln").Length == 0)
+                {
+                    currentDir = currentDir.Parent;
+                }
+
                 // Instancia o canal apontando para a pasta compartilhada do servidor
-                string pastaRaiz = @"\\servidor\mensageiro\canal";
+                string pastaRaiz = Path.Combine(currentDir.ToString(), "Servidor\\mensageiro\\canal");
                 var canal = new CanalClienteArquivo(pastaRaiz);
                 var clienteService = new ClienteService(canal);
 
+
+                this.Hide();
+                var principalForm = new PrincipalForm(clienteService, apelido);
+                principalForm.ShowDialog();
+                this.Close();
+
+                /*
                 canal.Iniciar(); // Inicia o Timer para escutar as respostas do servidor
 
-                // Envia o comando de ENTRAR ao servidor
-                // Como ClienteService expõe EnviarPedidoAsync de forma privada, 
-                // idealmente ele deve expor um método específico para login semelhante ao EnviarAsync.
-                var resposta = await clienteService.EnviarPedidoAsync("ENTRAR", apelido);
+                // Envia o apelido ao servidor
+                var resposta = await clienteService.EntrarAsync(apelido);
 
                 if (resposta.Tipo == "OK")
                 {
@@ -46,6 +60,7 @@ namespace Cliente.forms
                     principalForm.ShowDialog();
                     this.Close();
                 }
+                */
             }
             catch (ErroDoServidorException ex)
             {

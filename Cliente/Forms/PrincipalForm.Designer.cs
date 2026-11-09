@@ -22,30 +22,32 @@ partial class PrincipalForm
     private void InitializeComponent()
     {
         panel2 = new Panel();
-        lstContatos = new ListBox();
         dgvHistorico = new DataGridView();
-        textoEnviado1 = new TextBox();
+        txtEnviado = new TextBox();
         nome1 = new Label();
         panel3 = new Panel();
         textoRecebido1 = new RichTextBox();
         btnEnviar = new Button();
+        lstContatos = new ListBox();
         panel1 = new Panel();
         groupBox2 = new GroupBox();
         groupBox1 = new GroupBox();
         listBox2 = new ListBox();
         listBox1 = new ListBox();
+        lstOnLine = new ListBox();
         panel2.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)dgvHistorico).BeginInit();
         panel3.SuspendLayout();
         panel1.SuspendLayout();
+        groupBox2.SuspendLayout();
+        groupBox1.SuspendLayout();
         SuspendLayout();
         // 
         // panel2
         // 
         panel2.BorderStyle = BorderStyle.FixedSingle;
-        panel2.Controls.Add(lstContatos);
         panel2.Controls.Add(dgvHistorico);
-        panel2.Controls.Add(textoEnviado1);
+        panel2.Controls.Add(txtEnviado);
         panel2.Controls.Add(nome1);
         panel2.Controls.Add(panel3);
         panel2.Controls.Add(btnEnviar);
@@ -55,35 +57,26 @@ partial class PrincipalForm
         panel2.Size = new Size(634, 491);
         panel2.TabIndex = 12;
         // 
-        // lstContatos
-        // 
-        lstContatos.FormattingEnabled = true;
-        lstContatos.ItemHeight = 15;
-        lstContatos.Location = new Point(402, 261);
-        lstContatos.Name = "lstContatos";
-        lstContatos.Size = new Size(120, 94);
-        lstContatos.TabIndex = 9;
-        // 
         // dgvHistorico
         // 
         dgvHistorico.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        dgvHistorico.Location = new Point(99, 254);
+        dgvHistorico.Location = new Point(360, 64);
         dgvHistorico.Name = "dgvHistorico";
-        dgvHistorico.Size = new Size(240, 150);
+        dgvHistorico.Size = new Size(233, 116);
         dgvHistorico.TabIndex = 8;
         // 
-        // textoEnviado1
+        // txtEnviado
         // 
-        textoEnviado1.Location = new Point(42, 35);
-        textoEnviado1.Margin = new Padding(4, 3, 4, 3);
-        textoEnviado1.Name = "textoEnviado1";
-        textoEnviado1.Size = new Size(116, 23);
-        textoEnviado1.TabIndex = 0;
+        txtEnviado.Location = new Point(42, 191);
+        txtEnviado.Margin = new Padding(4, 3, 4, 3);
+        txtEnviado.Name = "txtEnviado";
+        txtEnviado.Size = new Size(233, 23);
+        txtEnviado.TabIndex = 0;
         // 
         // nome1
         // 
         nome1.AutoSize = true;
-        nome1.Location = new Point(38, 16);
+        nome1.Location = new Point(42, 35);
         nome1.Margin = new Padding(4, 0, 4, 0);
         nome1.Name = "nome1";
         nome1.Size = new Size(38, 15);
@@ -114,7 +107,7 @@ partial class PrincipalForm
         // 
         // btnEnviar
         // 
-        btnEnviar.Location = new Point(188, 187);
+        btnEnviar.Location = new Point(187, 220);
         btnEnviar.Margin = new Padding(4, 3, 4, 3);
         btnEnviar.Name = "btnEnviar";
         btnEnviar.Size = new Size(88, 27);
@@ -122,6 +115,19 @@ partial class PrincipalForm
         btnEnviar.Text = "Enviar";
         btnEnviar.UseVisualStyleBackColor = true;
         btnEnviar.Click += btnEnviar_Click;
+        // 
+        // lstContatos
+        // 
+        lstContatos.BackColor = SystemColors.Control;
+        lstContatos.BorderStyle = BorderStyle.None;
+        lstContatos.Font = new Font("Segoe UI", 10F);
+        lstContatos.FormattingEnabled = true;
+        lstContatos.ItemHeight = 17;
+        lstContatos.Location = new Point(17, 20);
+        lstContatos.Name = "lstContatos";
+        lstContatos.Size = new Size(195, 221);
+        lstContatos.Sorted = true;
+        lstContatos.TabIndex = 9;
         // 
         // panel1
         // 
@@ -138,6 +144,8 @@ partial class PrincipalForm
         // 
         // groupBox2
         // 
+        groupBox2.Controls.Add(lstOnLine);
+        groupBox2.Font = new Font("Segoe UI", 11F);
         groupBox2.Location = new Point(16, 316);
         groupBox2.Margin = new Padding(4, 3, 4, 3);
         groupBox2.Name = "groupBox2";
@@ -149,6 +157,8 @@ partial class PrincipalForm
         // 
         // groupBox1
         // 
+        groupBox1.Controls.Add(lstContatos);
+        groupBox1.Font = new Font("Segoe UI", 11F);
         groupBox1.Location = new Point(16, 14);
         groupBox1.Margin = new Padding(4, 3, 4, 3);
         groupBox1.Name = "groupBox1";
@@ -182,7 +192,20 @@ partial class PrincipalForm
         listBox1.Size = new Size(263, 302);
         listBox1.TabIndex = 0;
         // 
-        // FormPrincipal
+        // lstOnLine
+        // 
+        lstOnLine.BackColor = SystemColors.Control;
+        lstOnLine.BorderStyle = BorderStyle.None;
+        lstOnLine.Font = new Font("Segoe UI", 10F);
+        lstOnLine.FormattingEnabled = true;
+        lstOnLine.ItemHeight = 17;
+        lstOnLine.Location = new Point(17, 20);
+        lstOnLine.Name = "lstOnLine";
+        lstOnLine.Size = new Size(195, 119);
+        lstOnLine.Sorted = true;
+        lstOnLine.TabIndex = 10;
+        // 
+        // PrincipalForm
         // 
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
@@ -192,20 +215,22 @@ partial class PrincipalForm
         MaximizeBox = false;
         MaximumSize = new Size(947, 547);
         MinimumSize = new Size(947, 547);
-        Name = "FormPrincipal";
+        Name = "PrincipalForm";
         Text = "MensageiroIF";
         panel2.ResumeLayout(false);
         panel2.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)dgvHistorico).EndInit();
         panel3.ResumeLayout(false);
         panel1.ResumeLayout(false);
+        groupBox2.ResumeLayout(false);
+        groupBox1.ResumeLayout(false);
         ResumeLayout(false);
     }
 
     #endregion
 
     private Panel panel2;
-    private TextBox textoEnviado1;
+    private TextBox txtEnviado;
     private RichTextBox textoRecebido2;
     private Label nome1;
     private Panel panel3;
@@ -218,4 +243,5 @@ partial class PrincipalForm
     private ListBox listBox1;
     private DataGridView dgvHistorico;
     private ListBox lstContatos;
+    private ListBox lstOnLine;
 }

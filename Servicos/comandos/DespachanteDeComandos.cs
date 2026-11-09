@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Cliente
+namespace Servicos.comandos
 {
-    internal class ConfigCliente
+    public class DespachanteDeComandos
     {
     }
 }

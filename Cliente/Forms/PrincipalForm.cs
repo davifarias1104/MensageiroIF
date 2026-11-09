@@ -29,7 +29,7 @@ public partial class PrincipalForm : Form
             MessageBox.Show("Selecione um contato.");
             return;
         }
-        var texto = textoEnviado1.Text.Trim();
+        var texto = txtEnviado.Text.Trim();
         if (texto.Length == 0)
             return;
 
@@ -38,7 +38,7 @@ public partial class PrincipalForm : Form
         {
             DateTime dataUtc = await _cliente.EnviarAsync(destinatario, texto);
             _linhas.Add(new LinhaHistorico(dataUtc.ToLocalTime(), _apelido, texto));
-            textoEnviado1.Clear();
+            txtEnviado.Clear();
         }
         catch (ErroDoServidorException ex)
         {

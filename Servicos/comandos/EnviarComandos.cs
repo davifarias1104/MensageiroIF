@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Servidor
+namespace Servicos.comandos
 {
-    internal class ConfigServidor
+    public class EnviarComandos : IManipuladorComando
     {
     }
 }

@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Servicos
+namespace Servicos.comandos
 {
-    public class MensageService
+    public interface IManipuladorComando
     {
     }
 }

@@ -3,7 +3,7 @@ using Infraestrutura.comunicacao;
 using Infraestrutura.persistencia;
 using Nucleo.interfaces;
 using Servicos;
-//using Servicos.comandos;
+using Servicos.comandos;
 using Servidor;
 
 namespace MensageiroIF.ServidorApp
@@ -31,7 +31,7 @@ namespace MensageiroIF.ServidorApp
                 // new EntrarComando(...), new SairComando(...), new ContatosComando(...), ...
             });
 
-            var servidor = new Servidor(canal, despachante);
+            var servidor = new ServidorGerenciador(canal, despachante);
             servidor.Iniciar();
 
             Console.WriteLine("Servidor ativo. Pressione Enter para encerrar.");

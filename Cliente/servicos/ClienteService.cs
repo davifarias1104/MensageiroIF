@@ -34,6 +34,12 @@ namespace Cliente.servicos
             return DateTime.Parse(resposta.Campos[0], CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind);
         }
 
+        public async Task<Comando> EntrarAsync(string apelido)
+        {
+            var resposta = await EnviarPedidoAsync("ENTRAR", apelido);
+            return resposta;
+        }
+
         private async Task<Comando> EnviarPedidoAsync(string tipo, params string[] campos)
         {
             var idReq = Interlocked.Increment(ref _proximoId).ToString();

@@ -43,10 +43,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="AutenticacaoService.cs" />
     <Compile Include="AvisoService.cs" />
+    <Compile Include="comandos\DespachanteDeComandos.cs" />
+    <Compile Include="comandos\EnviarComandos.cs" />
+    <Compile Include="comandos\IManipuladorComando.cs" />
     <Compile Include="ConversaService.cs" />
-    <Compile Include="MensageService.cs" />
+    <Compile Include="MensagemService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Roteador.cs" />
     <Compile Include="SessaoService.cs" />

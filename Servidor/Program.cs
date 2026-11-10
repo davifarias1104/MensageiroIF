@@ -4,13 +4,12 @@ using Infraestrutura.persistencia;
 using Nucleo.interfaces;
 using Servicos;
 using Servicos.comandos;
-using Servidor;
 
-namespace MensageiroIF.ServidorApp
+namespace Servidor
 {
-    internal class Program
+    internal sealed class Program
     {
-        static void Main(string[] args)
+        private static void Main(string[] args)
         {
             var raizCanal = args.Length > 0 ? args[0] : @"\\servidor\mensageiro\canal";
             var pastaDados = args.Length > 1 ? args[1] : "dados";

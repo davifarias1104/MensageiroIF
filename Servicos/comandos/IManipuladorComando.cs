@@ -1,12 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
+using Nucleo.protocolo;
 
 namespace Servicos.comandos
 {
     public interface IManipuladorComando
     {
+        string Tipo { get; }
+        bool AutenticacaoNecessaria { get; }
+
+        IReadOnlyList<string> Executar(Comando comando, string apelido);
     }
 }

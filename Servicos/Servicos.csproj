@@ -45,7 +45,7 @@
   <ItemGroup>
     <Compile Include="AvisoService.cs" />
     <Compile Include="comandos\DespachanteDeComandos.cs" />
-    <Compile Include="comandos\EnviarComandos.cs" />
+    <Compile Include="comandos\EnviarComando.cs" />
     <Compile Include="comandos\IManipuladorComando.cs" />
     <Compile Include="ConversaService.cs" />
     <Compile Include="MensagemService.cs" />

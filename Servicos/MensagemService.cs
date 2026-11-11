@@ -1,6 +1,8 @@
 ﻿using Nucleo.entidades;
 using Nucleo.excecoes;
 using Nucleo.interfaces;
+using System;
+using System.IO;
 
 namespace Servicos {
     public sealed class MensagemService
@@ -9,6 +11,7 @@ namespace Servicos {
         private readonly IRepositorioDeUsuarios _usuarios;
         private readonly ConversaService _conversas;
         private readonly Roteador _roteador;
+
         public MensagemService(IRepositorioDeUsuarios usuarios, ConversaService conversas, Roteador roteador)
         {
             _usuarios = usuarios;
@@ -34,8 +37,17 @@ namespace Servicos {
                 throw new UsuarioInexistenteException(destinatario);
 
             var agora = DateTime.UtcNow;
-            Mensagem mensagem = tipo == "TEXTO" ? new MensagemTexto(autor, destinatario, agora, texto) : new MensagemArquivo(autor, destinatario, agora, texto, nomeArquivo);
-            
+            Mensagem mensagem;
+
+            if (tipo == "TEXTO")
+            {
+                mensagem = new MensagemTexto(autor, destinatario, agora, texto);
+            }
+            else
+            {
+                mensagem = new MensagemArquivo(autor, destinatario, agora, texto, nomeArquivo);
+            }
+
             _conversas.Registrar(mensagem);
             _roteador.Entregar(mensagem);
 

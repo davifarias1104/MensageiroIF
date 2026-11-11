@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using Cliente.servicos;
 using Infraestrutura.comunicacao;
@@ -11,6 +12,25 @@ namespace Cliente.forms
         public LoginForm()
         {
             InitializeComponent();
+
+            this.ResizeRedraw = true;
+            this.Paint += new PaintEventHandler(LoginForm_Draw);
+        }
+
+        private void LoginForm_Draw(object sender, PaintEventArgs e)
+        {
+            // Form minimizado
+            if (this.ClientRectangle.Width == 0 || this.ClientRectangle.Height == 0)
+                return;
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                this.ClientRectangle,
+                Color.FromArgb(0, 88, 238),
+                Color.FromArgb(53, 147, 255),
+                LinearGradientMode.Vertical))
+            {
+                e.Graphics.FillRectangle(brush, this.ClientRectangle);
+            }
         }
 
         private async void btnEntrar_Click(object sender, EventArgs e)

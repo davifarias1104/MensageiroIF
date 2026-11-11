@@ -10,6 +10,6 @@ namespace Nucleo.interfaces
     public interface IRepositorioDeUsuarios
     {
         bool Existe(string apelido);
-        void Adicionar(Usuario usuario);
+        void Salvar(Usuario usuario);
     }
 }

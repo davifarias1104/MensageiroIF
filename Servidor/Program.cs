@@ -28,6 +28,7 @@ namespace Servidor
             {
                 new EnviarComando(mensagens),
                 // new EntrarComando(...), new SairComando(...), new ContatosComando(...), ...
+                // Adicionar novas classes de comando.
             });
 
             var servidor = new ServidorGerenciador(canal, despachante);

@@ -40,13 +40,13 @@ namespace Cliente.forms
                 var canal = new CanalClienteArquivo(pastaRaiz);
                 var clienteService = new ClienteService(canal);
 
-
+                /*
                 this.Hide();
                 var principalForm = new PrincipalForm(clienteService, apelido);
                 principalForm.ShowDialog();
                 this.Close();
+                */
 
-                /*
                 canal.Iniciar(); // Inicia o Timer para escutar as respostas do servidor
 
                 // Envia o apelido ao servidor
@@ -60,7 +60,6 @@ namespace Cliente.forms
                     principalForm.ShowDialog();
                     this.Close();
                 }
-                */
             }
             catch (ErroDoServidorException ex)
             {

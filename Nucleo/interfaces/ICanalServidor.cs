@@ -1,12 +1,12 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Nucleo.interfaces
 {
     public interface ICanalServidor
     {
+        event Action<string> LinhaRecebida;
+        void Iniciar();
+        void Parar();
+        void Enviar(string idSessao, string linha);
     }
 }

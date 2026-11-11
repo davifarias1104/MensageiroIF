@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Nucleo.protocolo
+﻿namespace Nucleo.protocolo
 {
-    internal class CodigosErro
+    public static class CodigosErro
     {
+        public const string FormatoInvalido = "FORMATO_INVALIDO";
+        public const string NaoAutenticado = "NAO_AUTENTICADO";
+        public const string DestinatarioInexistente = "DESTINATARIO_INEXISTENTE";
+        public const string ErroInterno = "ERRO_INTERNO";
     }
 }

@@ -8,7 +8,7 @@ using System.Text;
 
 namespace Infraestrutura.persistencia
 {
-    public sealed class RepositorioEmArquivo : IRepositorioDeMensagens
+    public sealed class RepositorioEmArquivo : IRepositorioDeUsuarios, IRepositorioDeMensagens
     {
         private static readonly UTF8Encoding UTF8 = new UTF8Encoding(false);
         private readonly string _arquivoUsuarios;

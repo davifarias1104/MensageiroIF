@@ -19,20 +19,21 @@
         {
             btnEntrar = new Button();
             txtApelido = new TextBox();
-            label1 = new Label();
             TitleBar = new Panel();
             Minimize = new PictureBox();
             Maximize = new PictureBox();
             Close = new PictureBox();
+            panel1 = new Panel();
             TitleBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)Minimize).BeginInit();
             ((System.ComponentModel.ISupportInitialize)Maximize).BeginInit();
             ((System.ComponentModel.ISupportInitialize)Close).BeginInit();
+            panel1.SuspendLayout();
             SuspendLayout();
             // 
             // btnEntrar
             // 
-            btnEntrar.Location = new Point(181, 185);
+            btnEntrar.Location = new Point(178, 164);
             btnEntrar.Margin = new Padding(4, 3, 4, 3);
             btnEntrar.Name = "btnEntrar";
             btnEntrar.Size = new Size(88, 27);
@@ -43,21 +44,11 @@
             // 
             // txtApelido
             // 
-            txtApelido.Location = new Point(13, 122);
+            txtApelido.Location = new Point(4, 135);
             txtApelido.Margin = new Padding(4, 3, 4, 3);
             txtApelido.Name = "txtApelido";
-            txtApelido.Size = new Size(249, 23);
+            txtApelido.Size = new Size(262, 23);
             txtApelido.TabIndex = 0;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 13F);
-            label1.Location = new Point(12, 94);
-            label1.Name = "label1";
-            label1.Size = new Size(65, 25);
-            label1.TabIndex = 2;
-            label1.Text = "Nome:";
             // 
             // TitleBar
             // 
@@ -72,57 +63,76 @@
             // 
             // Minimize
             // 
-            Minimize.Location = new Point(201, 3);
+            Minimize.Image = Properties.Resources.Minimize;
+            Minimize.Location = new Point(198, 3);
             Minimize.Name = "Minimize";
             Minimize.Size = new Size(22, 22);
+            Minimize.SizeMode = PictureBoxSizeMode.StretchImage;
             Minimize.TabIndex = 2;
             Minimize.TabStop = false;
             // 
             // Maximize
             // 
-            Maximize.Location = new Point(229, 3);
+            Maximize.Image = Properties.Resources.Maximize;
+            Maximize.Location = new Point(226, 3);
             Maximize.Name = "Maximize";
             Maximize.Size = new Size(22, 22);
+            Maximize.SizeMode = PictureBoxSizeMode.StretchImage;
             Maximize.TabIndex = 1;
             Maximize.TabStop = false;
             // 
             // Close
             // 
-            Close.Location = new Point(257, 3);
+            Close.BackColor = Color.Black;
+            Close.BackgroundImageLayout = ImageLayout.Center;
+            Close.Image = Properties.Resources.Exit;
+            Close.Location = new Point(254, 3);
             Close.Name = "Close";
             Close.Size = new Size(22, 22);
+            Close.SizeMode = PictureBoxSizeMode.StretchImage;
             Close.TabIndex = 0;
             Close.TabStop = false;
+            // 
+            // panel1
+            // 
+            panel1.BackColor = Color.White;
+            panel1.Controls.Add(txtApelido);
+            panel1.Controls.Add(btnEntrar);
+            panel1.Location = new Point(6, 24);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(270, 194);
+            panel1.TabIndex = 4;
             // 
             // LoginForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(0, 84, 227);
             ClientSize = new Size(282, 224);
             Controls.Add(TitleBar);
-            Controls.Add(label1);
-            Controls.Add(btnEntrar);
-            Controls.Add(txtApelido);
+            Controls.Add(panel1);
             FormBorderStyle = FormBorderStyle.None;
             MaximumSize = new Size(947, 547);
             Name = "LoginForm";
+            Padding = new Padding(3, 0, 3, 3);
             Text = "Login";
             TitleBar.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)Minimize).EndInit();
             ((System.ComponentModel.ISupportInitialize)Maximize).EndInit();
             ((System.ComponentModel.ISupportInitialize)Close).EndInit();
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
 
         private Button btnEntrar;
         private TextBox txtApelido;
-        private Label label1;
         private Panel TitleBar;
         private PictureBox Minimize;
         private PictureBox Maximize;
         private PictureBox Close;
+        private Panel panel1;
     }
 }

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Drawing.Drawing2D;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using Cliente.servicos;
 using Infraestrutura.comunicacao;
@@ -9,15 +10,34 @@ namespace Cliente.forms
 {
     public partial class LoginForm : Form
     {
+        public const int WM_NCLBUTTONDOWN = 0xA1;
+        public const int HTCAPTION = 0x2;
+
         public LoginForm()
         {
             InitializeComponent();
 
             this.ResizeRedraw = true;
-            this.Paint += new PaintEventHandler(LoginForm_Draw);
+
+            TitleBar.Paint += new PaintEventHandler(TitleBar_Draw);
         }
 
-        private void LoginForm_Draw(object sender, PaintEventArgs e)
+        [DllImport("user32.dll")]
+        public static extern bool ReleaseCapture();
+
+        [DllImport("user32.dll")]
+        public static extern int SendMessage(IntPtr hWnd, int Msg, IntPtr wParam, IntPtr lParam);
+
+        private void TitleBar_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                ReleaseCapture();
+                SendMessage(this.Handle, WM_NCLBUTTONDOWN, HTCAPTION, 0);
+            }
+        }
+
+        private void TitleBar_Draw(object sender, PaintEventArgs e)
         {
             // Form minimizado
             if (this.ClientRectangle.Width == 0 || this.ClientRectangle.Height == 0)

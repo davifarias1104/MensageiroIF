@@ -8,20 +8,20 @@ namespace Servicos
 {
     public sealed class SessaoService
     {
-        private readonly Dictionary<string, string> _sessao = new Dictionary<string, string>();
+        private readonly Dictionary<string, string> _idSessao = new Dictionary<string, string>();
         private readonly Dictionary<string, string> _apelido = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
         public void Registrar(string idSessao, string apelido)
         {
-            _sessao[idSessao] = apelido;
+            _idSessao[idSessao] = apelido;
             _apelido[apelido] = idSessao;
         }
 
         public void Remover(string idSessao)
         {
-            if (_sessao.TryGetValue(idSessao, out var apelido))
+            if (_idSessao.TryGetValue(idSessao, out var apelido))
             {
-                _sessao.Remove(idSessao);
+                _idSessao.Remove(idSessao);
                 _apelido.Remove(apelido);
             }
         }
@@ -29,7 +29,7 @@ namespace Servicos
         // null = off-line
         public string ApelidoDe(string idSessao)
         {
-            return _sessao.TryGetValue(idSessao, out var apelido) ? apelido : null;
+            return _idSessao.TryGetValue(idSessao, out var apelido) ? apelido : null;
         }
 
         public string SessaoDe(string apelido)

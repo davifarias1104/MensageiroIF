@@ -36,7 +36,7 @@ namespace Cliente.servicos
 
         public async Task<Comando> EntrarAsync(string apelido)
         {
-            var resposta = await EnviarPedidoAsync("ENTRAR", apelido);
+            var resposta = await EnviarPedidoAsync("LOGIN", apelido);
             return resposta;
         }
 
@@ -70,6 +70,7 @@ namespace Cliente.servicos
             try
             {
                 var cmd = ProtocoloParser.Interpretar(linha);
+
                 switch (cmd.Tipo)
                 {
                     case "OK":

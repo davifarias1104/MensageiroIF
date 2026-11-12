@@ -45,8 +45,7 @@ namespace Cliente.forms
 
             btnEntrar.Enabled = false;
             try
-            {
-                
+            {   
                 DirectoryInfo currentDir = new DirectoryInfo(AppContext.BaseDirectory);
 
                 // Sobe a árvore de pastas até achar a pasta raiz do projeto
@@ -59,13 +58,6 @@ namespace Cliente.forms
                 string pastaRaiz = Path.Combine(currentDir.ToString(), "Servidor\\mensageiro\\canal");
                 var canal = new CanalClienteArquivo(pastaRaiz);
                 var clienteService = new ClienteService(canal);
-
-                /*
-                this.Hide();
-                var principalForm = new PrincipalForm(clienteService, apelido);
-                principalForm.ShowDialog();
-                this.Close();
-                */
 
                 canal.Iniciar(); // Inicia o Timer para escutar as respostas do servidor
 

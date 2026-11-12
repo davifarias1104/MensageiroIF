@@ -1,5 +1,5 @@
-﻿using Nucleo;
-using Nucleo.entidades;
+﻿using Nucleo.entidades;
+using Nucleo.excecoes;
 using Nucleo.interfaces;
 using Nucleo.protocolo;
 using System.Collections.Concurrent;
@@ -15,7 +15,7 @@ namespace Cliente.servicos
     public sealed class ClienteService
     {
         private readonly ICanalCliente _canal;
-        private readonly ConcurrentDictionary<string, TaskCompletionSource<Comando>> _pendentes = new();
+        private readonly ConcurrentDictionary<string, TaskCompletionSource<Comando>> _pendentes = new ConcurrentDictionary<string, TaskCompletionSource<Comando>>();
         private int _proximoId;
 
         public event Action<Mensagem> MensagemRecebida;
@@ -50,6 +50,7 @@ namespace Cliente.servicos
             {
                 _canal.Enviar(ProtocoloSerializador.Serializar(_canal.IdSessao, tipo, idReq, campos));
                 using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+
                 using var _ = cts.Token.Register(() => tcs.TrySetException(new TimeoutException("Servidor não respondeu.")));
                
                 var resposta = await tcs.Task;

@@ -19,6 +19,7 @@ namespace Infraestrutura.persistencia
         {
             _pastaConversas = Path.Combine(pastaDados, "conversas");
             Directory.CreateDirectory(_pastaConversas);
+
             _arquivoUsuarios = Path.Combine(pastaDados, "usuarios.txt");
 
             if (File.Exists(_arquivoUsuarios))

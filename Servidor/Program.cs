@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using Infraestrutura.comunicacao;
 using Infraestrutura.persistencia;
 using Nucleo.interfaces;
@@ -11,13 +12,21 @@ namespace Servidor
     {
         private static void Main(string[] args)
         {
-            var raizCanal = args.Length > 0 ? args[0] : @"\\servidor\mensageiro\canal";
-            var pastaDados = args.Length > 1 ? args[1] : "dados";
+            DirectoryInfo currentDir = new DirectoryInfo(AppContext.BaseDirectory);
+
+            // Sobe a árvore de pastas até achar a pasta raiz do projeto
+            while (currentDir != null && currentDir.GetFiles("MensageiroIF.sln").Length == 0)
+            {
+                currentDir = currentDir.Parent;
+            }
+
+            var raizCanal = Path.Combine(currentDir.FullName.ToString(), "Servidor\\mensageiro\\canal");
+            var pastaDados = Path.Combine(currentDir.FullName.ToString(), "dados");
 
             var repositorio = new RepositorioEmArquivo(pastaDados);
             var sessoes = new SessaoService();
 
-            // ICanalServidor canal = new CanalServidorTcp(1234); // canal TCP
+            //ICanalServidor canal = new CanalServidorTcp(1234); // canal TCP
             ICanalServidor canal = new CanalServidorArquivo(raizCanal);
 
             var roteador = new Roteador(sessoes, canal);

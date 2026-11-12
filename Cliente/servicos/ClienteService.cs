@@ -74,11 +74,11 @@ namespace Cliente.servicos
                 switch (cmd.Tipo)
                 {
                     case "OK":
-                        break;
                     case "ERRO":
-                        if (_pendentes.TryGetValue(cmd.IdReq, out var tcs))
+                        if (!string.IsNullOrEmpty(cmd.IdReq) && _pendentes.TryGetValue(cmd.IdReq, out var tcs))
                             tcs.TrySetResult(cmd);
                         break;
+
                     case "MENSAGEM":
                         MensagemRecebida?.Invoke(ProtocoloParser.InterpretarMensagem(cmd.Campos));
                         break;

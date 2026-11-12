@@ -22,10 +22,12 @@ namespace Infraestrutura.persistencia
 
             _arquivoUsuarios = Path.Combine(pastaDados, "usuarios.txt");
 
-            if (File.Exists(_arquivoUsuarios))
-                foreach (var apelido in File.ReadAllLines(_arquivoUsuarios, UTF8))
-                    if (Usuario.EhValido(apelido))
-                        _usuarios.Add(apelido);
+            if (!File.Exists(_arquivoUsuarios))
+                File.WriteAllText(_arquivoUsuarios, string.Empty, UTF8);
+
+            foreach (var apelido in File.ReadAllLines(_arquivoUsuarios, UTF8))
+                if (Usuario.EhValido(apelido))
+                    _usuarios.Add(apelido);
         }
 
         public bool Existe(string apelido) => _usuarios.Contains(apelido);

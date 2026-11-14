@@ -9,7 +9,10 @@ namespace Infraestrutura.comunicacao {
         private static readonly UTF8Encoding Utf8 = new UTF8Encoding(false);
         public static void LerPendentes(string pasta, Action<string> aoLer)
         {
-            if (!Directory.Exists(pasta)) return;
+            if (!Directory.Exists(pasta))
+                return;
+
+            // eu preciso explicar isso?
             foreach (var arquivo in Directory.EnumerateFiles(pasta, "*.msg").OrderBy(Path.GetFileName, StringComparer.Ordinal))
             {
                 string linha;

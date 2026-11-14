@@ -81,7 +81,7 @@ namespace Cliente.forms
 
                 canal.Iniciar(); // Inicia o Timer para escutar as respostas do servidor
 
-                // Envia o apelido ao servidor
+                // Envia o apelido ao servidor e espera uma resposta
                 var resposta = await clienteService.EntrarAsync(apelido);
 
                 if (resposta.Tipo == "OK")

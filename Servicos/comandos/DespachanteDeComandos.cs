@@ -2,6 +2,7 @@
 using Nucleo.interfaces;
 using Nucleo.protocolo;
 using System;
+using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -38,6 +39,9 @@ namespace Servicos.comandos
 
                 if (manipulador.AutenticacaoNecessaria && apelido is null)
                      throw new NaoAutenticadoException();
+
+                // Teste de salvamento
+                File.AppendAllText("protocolo_servidor.txt", $"{cmd.Tipo}|{cmd.IdSessao}|{cmd.IdReq}|{cmd.Campos}");
 
                 var dados = manipulador.Executar(cmd, apelido);
                 Responder(idSessao, ProtocoloSerializador.Serializar(idSessao, "OK", idReq, dados.ToArray()));

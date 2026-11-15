@@ -37,6 +37,7 @@ namespace Servidor
             {
                 new LoginComando(sessoes, repositorio),
                 new EnviarComando(mensagens),
+                new ContatosComando(repositorio),
 
                 // new SairComando(...), new ContatosComando(...), ...
                 // Adicionar novas classes de comando.

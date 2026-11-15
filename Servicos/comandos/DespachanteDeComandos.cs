@@ -41,7 +41,7 @@ namespace Servicos.comandos
                      throw new NaoAutenticadoException();
 
                 // Teste de salvamento
-                File.AppendAllText("protocolo_servidor.txt", $"{cmd.Tipo}|{cmd.IdSessao}|{cmd.IdReq}|{cmd.Campos}");
+                File.AppendAllText("historico.txt", $"{cmd.Tipo}|{string.Join("|", cmd.Campos)}\n");
 
                 var dados = manipulador.Executar(cmd, apelido);
                 Responder(idSessao, ProtocoloSerializador.Serializar(idSessao, "OK", idReq, dados.ToArray()));

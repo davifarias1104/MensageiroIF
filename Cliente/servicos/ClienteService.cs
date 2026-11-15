@@ -29,20 +29,13 @@ namespace Cliente.servicos
             _canal.LinhaRecebida += AoReceberLinha;
         }
         
-        // Metodos para facilitar o uso do PedidoAsync
-        public async Task<DateTime> EnviarAsync(string destinatario, string texto, string nomeArquivo = null)
+        // Metodo generico para facilitar o uso do PedidoAsync
+        public async Task<T> PedidoAsync<T>(Func<Comando, T> conversor, string tipo, params string[] campos)
         {
-            var tipo = nomeArquivo == null ? "TEXTO" : "ARQUIVO";
-            var resposta = await PedidoAsync("ENVIAR", destinatario, tipo, texto, nomeArquivo ?? "");
+            var resposta = await PedidoAsync(tipo, campos);
 
-            return DateTime.Parse(resposta.Campos[0], CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind);
+            return conversor(resposta);
         }
-        public async Task<Comando> EntrarAsync(string apelido)
-        {
-            var resposta = await PedidoAsync("LOGIN", apelido);
-            return resposta;
-        }
-
 
         private async Task<Comando> PedidoAsync(string tipo, params string[] campos)
         {

@@ -77,18 +77,18 @@ namespace Cliente.forms
                 // Instancia o canal apontando para a pasta compartilhada do servidor
                 string pastaRaiz = Path.Combine(currentDir.ToString(), "Servidor\\mensageiro\\canal");
                 var canal = new CanalClienteArquivo(pastaRaiz);
-                var clienteService = new ClienteService(canal);
+                var _cliente = new ClienteService(canal);
 
                 canal.Iniciar(); // Inicia o Timer para escutar as respostas do servidor
 
                 // Envia o apelido ao servidor e espera uma resposta
-                var resposta = await clienteService.EntrarAsync(apelido);
+                var resposta = await _cliente.PedidoAsync(r => r.Campos[0], "LOGIN", apelido);
 
-                if (resposta.Tipo == "OK")
+                if (resposta == "OK")
                 {
                     // Esconde o Login e abre o formulário Principal
                     this.Hide();
-                    var principalForm = new PrincipalForm(clienteService, apelido);
+                    var principalForm = new PrincipalForm(_cliente, apelido);
                     principalForm.ShowDialog();
                     this.Close();
                 }

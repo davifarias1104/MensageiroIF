@@ -11,5 +11,6 @@ namespace Nucleo.interfaces
     {
         bool Existe(string apelido);
         void Salvar(Usuario usuario);
+        IReadOnlyList<string> ListarTodos();
     }
 }

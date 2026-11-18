@@ -4,6 +4,7 @@ using Nucleo.protocolo;
 using System;
 using System.Collections.Generic;
 using System.IO;
+//using System.Linq;
 using System.Text;
 
 namespace Infraestrutura.persistencia
@@ -42,6 +43,16 @@ namespace Infraestrutura.persistencia
         {
             var caminho = Path.Combine(_pastaConversas, conversa.Chave + ".txt");
             File.AppendAllText(caminho, ProtocoloSerializador.SerializarMensagem(mensagem) + Environment.NewLine, UTF8);
+        }
+
+        public IReadOnlyList<string> ListarTodos()
+        {
+            List<string> lista = new List<string>();
+            foreach (string usuario in _usuarios)
+            {
+                lista.Add(usuario);
+            }
+            return lista;
         }
 
         public IReadOnlyList<Mensagem> ObterHistorico(Conversa conversa)

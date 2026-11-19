@@ -2,7 +2,6 @@
 using System;
 using System.IO;
 using System.Threading;
-using System.Windows.Forms;
 
 namespace Infraestrutura.comunicacao {
 
@@ -10,7 +9,7 @@ namespace Infraestrutura.comunicacao {
     {
         private readonly string _entrada;
         private readonly string _saida;
-        private System.Threading.Timer _timer;
+        private Timer _timer;
         private int _lendo;
         public event Action<string> LinhaRecebida;
 
@@ -25,10 +24,21 @@ namespace Infraestrutura.comunicacao {
             Directory.CreateDirectory(_entrada);
             Directory.CreateDirectory(_saida);
 
-            _timer = new System.Threading.Timer(_ => Ler(), null, 0, 300);
+            _timer = new Timer(_ => Ler(), null, 0, 300);
         }
 
-        public void Parar() => _timer?.Dispose();
+        public void Parar()
+        {
+            _timer?.Dispose();
+            _timer = null;
+
+            try
+            {
+                foreach (var pasta in _saida)
+                    Directory.Delete(pasta.ToString());
+            }
+            catch { }
+        }
 
         private void Ler()
         {

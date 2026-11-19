@@ -1,1 +1,0 @@
-MSG1|a0d3fcd6-4344-42fd-b01e-9e9cf81044ba|ERRO|1|NAO_AUTENTICADO|É preciso entrar no sistema antes.

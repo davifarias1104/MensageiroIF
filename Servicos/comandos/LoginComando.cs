@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Nucleo.entidades;
 using Nucleo.excecoes;
 using Nucleo.interfaces;
@@ -32,6 +33,8 @@ namespace Servicos.comandos
 
             if (!_usuarios.Existe(_apelido))
                 _usuarios.Salvar(new Usuario(_apelido));
+
+            _sessao.Registrar(c.IdSessao, _apelido);
 
             return new[] { apelido };
         }

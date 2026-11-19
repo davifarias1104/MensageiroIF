@@ -1,1 +1,0 @@
-MSG1|4af1415c-b00b-410a-96f6-bcdad260d96a|ERRO|1|FORMATO_INVALIDO|Comando desconhecido: ENTRAR

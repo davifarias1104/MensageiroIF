@@ -1,1 +1,0 @@
-MSG1|39c4f0c4-0273-4ed3-8d17-8a2e053f6724|ERRO|1|FORMATO_INVALIDO|Comando desconhecido: ssasd

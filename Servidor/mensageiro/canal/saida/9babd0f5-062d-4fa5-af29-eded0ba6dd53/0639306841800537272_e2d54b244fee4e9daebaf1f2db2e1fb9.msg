@@ -1,0 +1,1 @@
+MSG1|9babd0f5-062d-4fa5-af29-eded0ba6dd53|ERRO|1|ERRO_INTERNO|Erro interno do servidor.

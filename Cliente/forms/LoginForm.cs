@@ -82,7 +82,7 @@ namespace Cliente.forms
                 canal.Iniciar(); // Inicia o Timer para escutar as respostas do servidor
 
                 // Envia o apelido ao servidor e espera uma resposta
-                var resposta = await _cliente.PedidoAsync(r => r.Campos[0], "LOGIN", apelido);
+                var resposta = await _cliente.PedidoAsync(r => r.Tipo, "LOGIN", apelido);
 
                 if (resposta == "OK")
                 {
@@ -100,6 +100,10 @@ namespace Cliente.forms
             catch (TimeoutException)
             {
                 MessageBox.Show("O servidor não respondeu.", "Timeout");
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show($"Erro inesperado: {ex.Message}", "Erro");
             }
             finally
             {

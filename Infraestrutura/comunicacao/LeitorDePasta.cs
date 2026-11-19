@@ -20,6 +20,7 @@ namespace Infraestrutura.comunicacao {
                 {
                     linha = File.ReadAllText(arquivo, Utf8);
                     File.Delete(arquivo);
+                    //File.Delete(pasta);
                 }
                 catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
                 {

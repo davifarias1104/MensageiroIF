@@ -3,7 +3,6 @@ using Nucleo.excecoes;
 using Nucleo.interfaces;
 using Nucleo.protocolo;
 using System.Collections.Concurrent;
-using System.Globalization;
 
 namespace Cliente.servicos
 {
@@ -58,7 +57,8 @@ namespace Cliente.servicos
                 using var _ = cts.Token.Register(() => tcs.TrySetException(new TimeoutException("Servidor não respondeu.")));
 
                 // Espera
-                var resposta = await tcs.Task;
+                Comando resposta = await tcs.Task;
+
                 if (resposta.Tipo == "ERRO")
                     throw new ErroDoServidorException(resposta.Campos[0], resposta.Campos[1]);
 

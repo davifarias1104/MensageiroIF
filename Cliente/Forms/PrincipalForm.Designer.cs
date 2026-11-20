@@ -31,10 +31,10 @@ partial class PrincipalForm
         lstContatos = new ListBox();
         panel1 = new Panel();
         groupBox2 = new GroupBox();
+        lstOnLine = new ListBox();
         groupBox1 = new GroupBox();
         listBox2 = new ListBox();
         listBox1 = new ListBox();
-        lstOnLine = new ListBox();
         panel2.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)dgvHistorico).BeginInit();
         panel3.SuspendLayout();
@@ -128,6 +128,7 @@ partial class PrincipalForm
         lstContatos.Size = new Size(195, 221);
         lstContatos.Sorted = true;
         lstContatos.TabIndex = 9;
+        lstContatos.SelectedIndexChanged += lstContatos_SelectedIndexChanged;
         // 
         // panel1
         // 
@@ -154,6 +155,19 @@ partial class PrincipalForm
         groupBox2.TabIndex = 9;
         groupBox2.TabStop = false;
         groupBox2.Text = "On-Line";
+        // 
+        // lstOnLine
+        // 
+        lstOnLine.BackColor = SystemColors.Control;
+        lstOnLine.BorderStyle = BorderStyle.None;
+        lstOnLine.Font = new Font("Segoe UI", 10F);
+        lstOnLine.FormattingEnabled = true;
+        lstOnLine.ItemHeight = 17;
+        lstOnLine.Location = new Point(17, 20);
+        lstOnLine.Name = "lstOnLine";
+        lstOnLine.Size = new Size(195, 119);
+        lstOnLine.Sorted = true;
+        lstOnLine.TabIndex = 10;
         // 
         // groupBox1
         // 
@@ -191,19 +205,6 @@ partial class PrincipalForm
         listBox1.Name = "listBox1";
         listBox1.Size = new Size(263, 302);
         listBox1.TabIndex = 0;
-        // 
-        // lstOnLine
-        // 
-        lstOnLine.BackColor = SystemColors.Control;
-        lstOnLine.BorderStyle = BorderStyle.None;
-        lstOnLine.Font = new Font("Segoe UI", 10F);
-        lstOnLine.FormattingEnabled = true;
-        lstOnLine.ItemHeight = 17;
-        lstOnLine.Location = new Point(17, 20);
-        lstOnLine.Name = "lstOnLine";
-        lstOnLine.Size = new Size(195, 119);
-        lstOnLine.Sorted = true;
-        lstOnLine.TabIndex = 10;
         // 
         // PrincipalForm
         // 

@@ -98,9 +98,9 @@
             panel1.BackColor = Color.White;
             panel1.Controls.Add(txtApelido);
             panel1.Controls.Add(btnEntrar);
-            panel1.Location = new Point(6, 24);
+            panel1.Location = new Point(4, 24);
             panel1.Name = "panel1";
-            panel1.Size = new Size(270, 194);
+            panel1.Size = new Size(275, 196);
             panel1.TabIndex = 4;
             // 
             // LoginForm
@@ -114,7 +114,7 @@
             FormBorderStyle = FormBorderStyle.None;
             MaximumSize = new Size(947, 547);
             Name = "LoginForm";
-            Padding = new Padding(3, 0, 3, 3);
+            Padding = new Padding(1, 0, 1, 1);
             Text = "Login";
             TitleBar.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)Minimize).EndInit();

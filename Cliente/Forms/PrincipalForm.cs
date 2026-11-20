@@ -2,6 +2,7 @@ using Nucleo.entidades;
 using Cliente.servicos;
 using System.ComponentModel;
 using System.Globalization;
+using Nucleo.protocolo;
 
 namespace Cliente.forms;
 
@@ -26,8 +27,13 @@ public partial class PrincipalForm : Form
 
     private async void PrincipalForm_Load(object? sender, EventArgs e)
     {
+        // Esse Pedido Async é complicado de explicar, mas vou tentar.
         try
         {
+            // "CONTATOS" é um tipo de Comando que vai ser mandado lá pro servidor
+            // executar, sendo a resposta do PedidoAsync convertida de Comando para "T"
+            // ("Func<Comando, T> conversor" e "return conversor(resposta);"),
+            // sendo o tipo "T" o tipo de r.Campos.
             var contatos = await _cliente.PedidoAsync(r => r.Campos, "CONTATOS");
 
             lstContatos.Items.Clear();
@@ -52,7 +58,7 @@ public partial class PrincipalForm : Form
         // Teste, mudar ao adicionar envio de arquivos
         string nomeArquivo = null;
         string tipo = nomeArquivo == null ? "TEXTO" : "ARQUIVO";
-        
+
 
         if (lstContatos.SelectedItem is not string destinatario)
         {
@@ -66,6 +72,8 @@ public partial class PrincipalForm : Form
         btnEnviar.Enabled = false;
         try
         {
+            // Aqui é outro PedidoAsync, só que bem mais completo.
+            // DateTime.Parse(r.Campos[0], ...) => r.Campos[0] para DateTime.
             DateTime dataUtc = await _cliente.PedidoAsync(r => DateTime.Parse(r.Campos[0],
                 CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind),
                 "ENVIAR", destinatario, tipo, texto, nomeArquivo ?? "");
@@ -96,5 +104,34 @@ public partial class PrincipalForm : Form
         }
 
         _linhas.Add(new LinhaHistorico(m.DataHora.ToLocalTime(), m.Remetente, m.Conteudo));
+    }
+
+    private async void lstContatos_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (lstContatos.SelectedItem is not string contatoSelecionado)
+            return;
+
+        try
+        {
+            var resposta = await _cliente.PedidoAsync(r => r.Campos, "HISTORICO", contatoSelecionado);
+
+            _linhas.Clear();
+
+            foreach (string linhamsg in resposta)
+            {
+                Comando cmdMsg = ProtocoloParser.Interpretar(linhamsg);
+                Mensagem msg = ProtocoloParser.InterpretarMensagem(cmdMsg.Campos);
+
+                _linhas.Add(new LinhaHistorico(msg.DataHora.ToLocalTime(), msg.Remetente, msg.Conteudo));
+            }
+        }
+        catch (ErroDoServidorException ex)
+        {
+            MessageBox.Show(ex.Message, ex.Codigo);
+        }
+        catch (TimeoutException ex)
+        {
+            MessageBox.Show(ex.Message, "Sem resposta");
+        }
     }
 }

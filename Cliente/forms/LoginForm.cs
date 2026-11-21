@@ -17,8 +17,6 @@ namespace Cliente.forms
         {
             InitializeComponent();
 
-            this.ResizeRedraw = true;
-
             TitleBar.Paint += new PaintEventHandler(TitleBar_Draw);
         }
 
@@ -65,7 +63,7 @@ namespace Cliente.forms
 
             btnEntrar.Enabled = false;
             try
-            {   
+            {
                 DirectoryInfo currentDir = new DirectoryInfo(AppContext.BaseDirectory);
 
                 // Sobe a árvore de pastas até achar a pasta raiz do projeto
@@ -101,7 +99,7 @@ namespace Cliente.forms
             {
                 MessageBox.Show("O servidor não respondeu.", "Timeout");
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 MessageBox.Show($"Erro inesperado: {ex.Message}", "Erro");
             }
@@ -109,6 +107,11 @@ namespace Cliente.forms
             {
                 btnEntrar.Enabled = true;
             }
+        }
+
+        private void Close_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
         }
     }
 }

@@ -56,7 +56,17 @@ namespace Infraestrutura.persistencia
 
         public IReadOnlyList<Mensagem> ObterHistorico(Conversa conversa)
         {
-            throw new NotImplementedException();
+            var caminho = Path.Combine(_pastaConversas, conversa.Chave + ".txt");
+            List<Mensagem> mensagens = new List<Mensagem>();
+
+            try
+            {
+                foreach (string linha in File.ReadAllLines(caminho, UTF8))
+                    if (!string.IsNullOrWhiteSpace(linha))
+                        mensagens.Add(ProtocoloParser.InterpretarMensagem(ProtocoloParser.Interpretar(linha).Campos));
+            } catch { }
+
+            return mensagens;
         }
     }
 }

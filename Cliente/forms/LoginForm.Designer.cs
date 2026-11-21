@@ -92,15 +92,16 @@
             Close.SizeMode = PictureBoxSizeMode.StretchImage;
             Close.TabIndex = 0;
             Close.TabStop = false;
+            Close.Click += Close_Click;
             // 
             // panel1
             // 
             panel1.BackColor = Color.White;
             panel1.Controls.Add(txtApelido);
             panel1.Controls.Add(btnEntrar);
-            panel1.Location = new Point(4, 24);
+            panel1.Location = new Point(1, 27);
             panel1.Name = "panel1";
-            panel1.Size = new Size(275, 196);
+            panel1.Size = new Size(280, 196);
             panel1.TabIndex = 4;
             // 
             // LoginForm

@@ -2,6 +2,8 @@ using Nucleo.entidades;
 using Cliente.servicos;
 using System.Globalization;
 using Nucleo.protocolo;
+using System.Runtime.InteropServices;
+using System.Drawing.Drawing2D;
 
 namespace Cliente.forms;
 
@@ -9,6 +11,9 @@ public sealed record LinhaHistorico(DateTime DataHora, string Autor, string Cont
 
 public partial class PrincipalForm : Form
 {
+    public const int WM_NCLBUTTONDOWN = 0xA1;
+    public const int HTCAPTION = 0x2;
+
     private readonly ClienteService _cliente;
     private readonly string _apelido;
 
@@ -19,7 +24,39 @@ public partial class PrincipalForm : Form
         _apelido = apelido;
         _cliente.MensagemRecebida += AoReceberMensagem;
 
+        TitleBar.Paint += new PaintEventHandler(TitleBar_Draw);
         this.Load += PrincipalForm_Load;
+    }
+
+    [DllImport("user32.dll")]
+    public static extern bool ReleaseCapture();
+
+    [DllImport("user32.dll")]
+    public static extern int SendMessage(IntPtr hWnd, int Msg, IntPtr wParam, IntPtr lParam);
+
+    private void TitleBar_MouseDown(object sender, MouseEventArgs e)
+    {
+        if (e.Button == MouseButtons.Left)
+        {
+            ReleaseCapture();
+            SendMessage(this.Handle, WM_NCLBUTTONDOWN, HTCAPTION, 0);
+        }
+    }
+
+    private void TitleBar_Draw(object sender, PaintEventArgs e)
+    {
+        // Form minimizado
+        if (this.ClientRectangle.Width == 0 || this.ClientRectangle.Height == 0)
+            return;
+
+        using (LinearGradientBrush brush = new LinearGradientBrush(
+            this.ClientRectangle,
+            Color.FromArgb(0, 88, 238),
+            Color.FromArgb(53, 147, 255),
+            LinearGradientMode.Vertical))
+        {
+            e.Graphics.FillRectangle(brush, this.ClientRectangle);
+        }
     }
 
     private async void PrincipalForm_Load(object? sender, EventArgs e)
@@ -189,5 +226,10 @@ public partial class PrincipalForm : Form
         {
             MessageBox.Show(ex.Message, "Sem resposta");
         }
+    }
+
+    private void Close_Click(object sender, EventArgs e)
+    {
+        Application.Exit();
     }
 }

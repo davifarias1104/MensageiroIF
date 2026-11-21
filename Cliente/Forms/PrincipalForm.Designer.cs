@@ -24,7 +24,6 @@ partial class PrincipalForm
         panel2 = new Panel();
         dgvHistorico = new DataGridView();
         txtEnviado = new TextBox();
-        nome1 = new Label();
         panel3 = new Panel();
         textoRecebido1 = new RichTextBox();
         btnEnviar = new Button();
@@ -35,6 +34,7 @@ partial class PrincipalForm
         groupBox1 = new GroupBox();
         listBox2 = new ListBox();
         listBox1 = new ListBox();
+        flpHistorico = new FlowLayoutPanel();
         panel2.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)dgvHistorico).BeginInit();
         panel3.SuspendLayout();
@@ -46,9 +46,9 @@ partial class PrincipalForm
         // panel2
         // 
         panel2.BorderStyle = BorderStyle.FixedSingle;
+        panel2.Controls.Add(flpHistorico);
         panel2.Controls.Add(dgvHistorico);
         panel2.Controls.Add(txtEnviado);
-        panel2.Controls.Add(nome1);
         panel2.Controls.Add(panel3);
         panel2.Controls.Add(btnEnviar);
         panel2.Location = new Point(284, 9);
@@ -60,7 +60,7 @@ partial class PrincipalForm
         // dgvHistorico
         // 
         dgvHistorico.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        dgvHistorico.Location = new Point(360, 64);
+        dgvHistorico.Location = new Point(42, 287);
         dgvHistorico.Name = "dgvHistorico";
         dgvHistorico.Size = new Size(233, 116);
         dgvHistorico.TabIndex = 8;
@@ -72,16 +72,6 @@ partial class PrincipalForm
         txtEnviado.Name = "txtEnviado";
         txtEnviado.Size = new Size(233, 23);
         txtEnviado.TabIndex = 0;
-        // 
-        // nome1
-        // 
-        nome1.AutoSize = true;
-        nome1.Location = new Point(42, 35);
-        nome1.Margin = new Padding(4, 0, 4, 0);
-        nome1.Name = "nome1";
-        nome1.Size = new Size(38, 15);
-        nome1.TabIndex = 5;
-        nome1.Text = "label1";
         // 
         // panel3
         // 
@@ -206,6 +196,17 @@ partial class PrincipalForm
         listBox1.Size = new Size(263, 302);
         listBox1.TabIndex = 0;
         // 
+        // flpHistorico
+        // 
+        flpHistorico.AutoScroll = true;
+        flpHistorico.BackColor = Color.White;
+        flpHistorico.FlowDirection = FlowDirection.TopDown;
+        flpHistorico.Location = new Point(301, 65);
+        flpHistorico.Name = "flpHistorico";
+        flpHistorico.Size = new Size(305, 338);
+        flpHistorico.TabIndex = 9;
+        flpHistorico.WrapContents = false;
+        // 
         // PrincipalForm
         // 
         AutoScaleDimensions = new SizeF(7F, 15F);
@@ -233,7 +234,6 @@ partial class PrincipalForm
     private Panel panel2;
     private TextBox txtEnviado;
     private RichTextBox textoRecebido2;
-    private Label nome1;
     private Panel panel3;
     private RichTextBox textoRecebido1;
     private Button btnEnviar;
@@ -245,4 +245,5 @@ partial class PrincipalForm
     private DataGridView dgvHistorico;
     private ListBox lstContatos;
     private ListBox lstOnLine;
+    private FlowLayoutPanel flpHistorico;
 }

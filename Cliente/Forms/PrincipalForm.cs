@@ -1,6 +1,5 @@
 using Nucleo.entidades;
 using Cliente.servicos;
-using System.ComponentModel;
 using System.Globalization;
 using Nucleo.protocolo;
 
@@ -12,14 +11,12 @@ public partial class PrincipalForm : Form
 {
     private readonly ClienteService _cliente;
     private readonly string _apelido;
-    private readonly BindingList<LinhaHistorico> _linhas = new BindingList<LinhaHistorico>();
 
     public PrincipalForm(ClienteService cliente, string apelido)
     {
         InitializeComponent();
         _cliente = cliente;
         _apelido = apelido;
-        dgvHistorico.DataSource = _linhas;
         _cliente.MensagemRecebida += AoReceberMensagem;
 
         this.Load += PrincipalForm_Load;
@@ -78,7 +75,7 @@ public partial class PrincipalForm : Form
                 CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind),
                 "ENVIAR", destinatario, tipo, texto, nomeArquivo ?? "");
 
-            _linhas.Add(new LinhaHistorico(dataUtc.ToLocalTime(), _apelido, texto));
+            BalaoMensagem(dataUtc.ToLocalTime(), _apelido, texto);
             txtEnviado.Clear();
         }
         catch (ErroDoServidorException ex)
@@ -103,7 +100,66 @@ public partial class PrincipalForm : Form
             return;
         }
 
-        _linhas.Add(new LinhaHistorico(m.DataHora.ToLocalTime(), m.Remetente, m.Conteudo));
+        if (lstContatos.SelectedItem is string selecionado && selecionado.Equals(m.Remetente, StringComparison.OrdinalIgnoreCase))
+            BalaoMensagem(m.DataHora.ToLocalTime(), m.Remetente, m.Conteudo);
+    }
+
+    private void BalaoMensagem(DateTime dataHora, string remetente, string conteudo)
+    {
+        bool msgPropria = remetente.Equals(_apelido, StringComparison.OrdinalIgnoreCase);
+
+        Panel linhaContainer = new Panel
+        {
+            Width = flpHistorico.ClientSize.Width - 25,
+            AutoSize = true,
+            Padding = new Padding(5)
+        };
+
+        Panel balao = new Panel
+        {
+            BackColor = msgPropria ? Color.FromArgb(0, 120, 215) : Color.FromArgb(230, 235, 240),
+            AutoSize = true,
+            Padding = new Padding(10),
+            MaximumSize = new Size((int)(linhaContainer.Width * 0.70), 0)
+        };
+
+        Label flpTexto = new Label
+        {
+            Text = conteudo,
+            ForeColor = msgPropria ? Color.White : Color.Black,
+            Font = new Font("Segoe UI", 9.5f),
+            AutoSize = true,
+            MaximumSize = new Size(balao.MaximumSize.Width - 20, 0)
+        };
+
+        Label flpHora = new Label
+        {
+            Text = $"{remetente} || {dataHora:HH:mm}",
+            ForeColor = Color.Gray,
+            Font = new Font("Segoe UI", 7.5f),
+            AutoSize = true
+        };
+
+        balao.Controls.Add(flpTexto);
+        linhaContainer.Controls.Add(balao);
+        linhaContainer.Controls.Add(flpHora);
+
+        flpHistorico.Controls.Add(linhaContainer);
+        linhaContainer.PerformLayout();
+
+        if (msgPropria)
+        {
+            balao.Left = linhaContainer.Width - balao.Width - 5;
+            flpHora.Left = linhaContainer.Width - flpHora.Width - 5;
+        }
+        else
+        {
+            balao.Left = 5;
+            flpHora.Left = 5;
+        }
+        flpHora.Top = balao.Bottom + 2;
+
+        flpHistorico.ScrollControlIntoView(linhaContainer);
     }
 
     private async void lstContatos_SelectedIndexChanged(object sender, EventArgs e)
@@ -115,14 +171,14 @@ public partial class PrincipalForm : Form
         {
             var resposta = await _cliente.PedidoAsync(r => r.Campos, "HISTORICO", contatoSelecionado);
 
-            _linhas.Clear();
+            flpHistorico.Controls.Clear();
 
             foreach (string linhamsg in resposta)
             {
                 Comando cmdMsg = ProtocoloParser.Interpretar(linhamsg);
                 Mensagem msg = ProtocoloParser.InterpretarMensagem(cmdMsg.Campos);
 
-                _linhas.Add(new LinhaHistorico(msg.DataHora.ToLocalTime(), msg.Remetente, msg.Conteudo));
+                BalaoMensagem(msg.DataHora.ToLocalTime(), msg.Remetente, msg.Conteudo);
             }
         }
         catch (ErroDoServidorException ex)

@@ -186,8 +186,8 @@ public partial class PrincipalForm : Form
 
         if (msgPropria)
         {
-            balao.Left = linhaContainer.Width - balao.Width - 5;
-            flpHora.Left = linhaContainer.Width - flpHora.Width - 5;
+            balao.Left = flpHistorico.Width - balao.Width - 35;
+            flpHora.Left = flpHistorico.Width - flpHora.Width - 35;
         }
         else
         {
@@ -231,5 +231,10 @@ public partial class PrincipalForm : Form
     private void Close_Click(object sender, EventArgs e)
     {
         Application.Exit();
+    }
+
+    private void Minimize_Click(object sender, EventArgs e)
+    {
+        this.WindowState = FormWindowState.Minimized;
     }
 }

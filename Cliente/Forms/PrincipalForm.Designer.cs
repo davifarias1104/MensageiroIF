@@ -22,6 +22,7 @@ partial class PrincipalForm
     private void InitializeComponent()
     {
         TitleBar = new Panel();
+        label1 = new Label();
         Minimize = new PictureBox();
         Maximize = new PictureBox();
         Close = new PictureBox();
@@ -30,12 +31,13 @@ partial class PrincipalForm
         btnEnviar = new Button();
         txtEnviado = new TextBox();
         panel1 = new Panel();
-        label1 = new Label();
+        pictureBox1 = new PictureBox();
         TitleBar.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)Minimize).BeginInit();
         ((System.ComponentModel.ISupportInitialize)Maximize).BeginInit();
         ((System.ComponentModel.ISupportInitialize)Close).BeginInit();
         panel1.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
         SuspendLayout();
         // 
         // TitleBar
@@ -48,6 +50,18 @@ partial class PrincipalForm
         TitleBar.Name = "TitleBar";
         TitleBar.Size = new Size(947, 28);
         TitleBar.TabIndex = 10;
+        TitleBar.MouseDown += TitleBar_MouseDown;
+        // 
+        // label1
+        // 
+        label1.AutoSize = true;
+        label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+        label1.ForeColor = Color.White;
+        label1.Location = new Point(3, 3);
+        label1.Name = "label1";
+        label1.Size = new Size(113, 21);
+        label1.TabIndex = 3;
+        label1.Text = "MensageiroIF";
         // 
         // Minimize
         // 
@@ -58,6 +72,7 @@ partial class PrincipalForm
         Minimize.SizeMode = PictureBoxSizeMode.StretchImage;
         Minimize.TabIndex = 2;
         Minimize.TabStop = false;
+        Minimize.Click += Minimize_Click;
         // 
         // Maximize
         // 
@@ -87,7 +102,7 @@ partial class PrincipalForm
         flpHistorico.AutoScroll = true;
         flpHistorico.BackColor = Color.White;
         flpHistorico.FlowDirection = FlowDirection.TopDown;
-        flpHistorico.Location = new Point(176, 22);
+        flpHistorico.Location = new Point(171, 24);
         flpHistorico.Name = "flpHistorico";
         flpHistorico.Size = new Size(764, 459);
         flpHistorico.TabIndex = 9;
@@ -121,7 +136,7 @@ partial class PrincipalForm
         // txtEnviado
         // 
         txtEnviado.ImeMode = ImeMode.NoControl;
-        txtEnviado.Location = new Point(176, 496);
+        txtEnviado.Location = new Point(176, 499);
         txtEnviado.Margin = new Padding(4, 3, 4, 3);
         txtEnviado.Name = "txtEnviado";
         txtEnviado.Size = new Size(661, 23);
@@ -130,6 +145,7 @@ partial class PrincipalForm
         // panel1
         // 
         panel1.BackColor = SystemColors.Control;
+        panel1.Controls.Add(pictureBox1);
         panel1.Controls.Add(lstContatos);
         panel1.Controls.Add(txtEnviado);
         panel1.Controls.Add(flpHistorico);
@@ -139,16 +155,15 @@ partial class PrincipalForm
         panel1.Size = new Size(945, 534);
         panel1.TabIndex = 11;
         // 
-        // label1
+        // pictureBox1
         // 
-        label1.AutoSize = true;
-        label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        label1.ForeColor = Color.White;
-        label1.Location = new Point(3, 3);
-        label1.Name = "label1";
-        label1.Size = new Size(113, 21);
-        label1.TabIndex = 3;
-        label1.Text = "MensageiroIF";
+        pictureBox1.Image = Properties.Resources.Anexar;
+        pictureBox1.Location = new Point(177, 501);
+        pictureBox1.Name = "pictureBox1";
+        pictureBox1.Size = new Size(20, 20);
+        pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
+        pictureBox1.TabIndex = 4;
+        pictureBox1.TabStop = false;
         // 
         // PrincipalForm
         // 
@@ -171,6 +186,7 @@ partial class PrincipalForm
         ((System.ComponentModel.ISupportInitialize)Close).EndInit();
         panel1.ResumeLayout(false);
         panel1.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
         ResumeLayout(false);
     }
 
@@ -186,4 +202,5 @@ partial class PrincipalForm
     private ListBox lstContatos;
     private Panel panel1;
     private Label label1;
+    private PictureBox pictureBox1;
 }

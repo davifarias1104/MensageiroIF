@@ -24,6 +24,7 @@
             Maximize = new PictureBox();
             Close = new PictureBox();
             panel1 = new Panel();
+            label1 = new Label();
             TitleBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)Minimize).BeginInit();
             ((System.ComponentModel.ISupportInitialize)Maximize).BeginInit();
@@ -33,7 +34,7 @@
             // 
             // btnEntrar
             // 
-            btnEntrar.Location = new Point(178, 164);
+            btnEntrar.Location = new Point(187, 164);
             btnEntrar.Margin = new Padding(4, 3, 4, 3);
             btnEntrar.Name = "btnEntrar";
             btnEntrar.Size = new Size(88, 27);
@@ -47,11 +48,12 @@
             txtApelido.Location = new Point(4, 135);
             txtApelido.Margin = new Padding(4, 3, 4, 3);
             txtApelido.Name = "txtApelido";
-            txtApelido.Size = new Size(262, 23);
+            txtApelido.Size = new Size(271, 23);
             txtApelido.TabIndex = 0;
             // 
             // TitleBar
             // 
+            TitleBar.Controls.Add(label1);
             TitleBar.Controls.Add(Minimize);
             TitleBar.Controls.Add(Maximize);
             TitleBar.Controls.Add(Close);
@@ -70,6 +72,7 @@
             Minimize.SizeMode = PictureBoxSizeMode.StretchImage;
             Minimize.TabIndex = 2;
             Minimize.TabStop = false;
+            Minimize.Click += Minimize_Click;
             // 
             // Maximize
             // 
@@ -104,6 +107,17 @@
             panel1.Size = new Size(280, 196);
             panel1.TabIndex = 4;
             // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.ForeColor = Color.White;
+            label1.Location = new Point(3, 3);
+            label1.Name = "label1";
+            label1.Size = new Size(66, 21);
+            label1.TabIndex = 5;
+            label1.Text = "LoginIF";
+            // 
             // LoginForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -118,6 +132,7 @@
             Padding = new Padding(1, 0, 1, 1);
             Text = "Login";
             TitleBar.ResumeLayout(false);
+            TitleBar.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)Minimize).EndInit();
             ((System.ComponentModel.ISupportInitialize)Maximize).EndInit();
             ((System.ComponentModel.ISupportInitialize)Close).EndInit();
@@ -135,5 +150,6 @@
         private PictureBox Maximize;
         private PictureBox Close;
         private Panel panel1;
+        private Label label1;
     }
 }

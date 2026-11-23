@@ -4,7 +4,9 @@ using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using Cliente.servicos;
 using Infraestrutura.comunicacao;
+using Infraestrutura.comunicacao.tcp;
 using Nucleo.entidades;
+using Nucleo.interfaces;
 
 namespace Cliente.forms
 {
@@ -74,7 +76,9 @@ namespace Cliente.forms
 
                 // Instancia o canal apontando para a pasta compartilhada do servidor
                 string pastaRaiz = Path.Combine(currentDir.ToString(), "Servidor\\mensageiro\\canal");
-                var canal = new CanalClienteArquivo(pastaRaiz);
+                //var canal = new CanalClienteArquivo(pastaRaiz);
+                ICanalCliente canal = new CanalClienteTcp("127.0.0.1", 5000); // Canal TCP
+
                 var _cliente = new ClienteService(canal);
 
                 canal.Iniciar(); // Inicia o Timer para escutar as respostas do servidor
@@ -112,6 +116,11 @@ namespace Cliente.forms
         private void Close_Click(object sender, EventArgs e)
         {
             Application.Exit();
+        }
+
+        private void Minimize_Click(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Minimized;
         }
     }
 }

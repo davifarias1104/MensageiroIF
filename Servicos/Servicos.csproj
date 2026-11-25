@@ -54,6 +54,7 @@
     <Compile Include="comandos\LoginComando.cs" />
     <Compile Include="comandos\EnviarComando.cs" />
     <Compile Include="comandos\IManipuladorComando.cs" />
+    <Compile Include="comandos\SairComando.cs" />
     <Compile Include="ConversaService.cs" />
     <Compile Include="MensagemService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

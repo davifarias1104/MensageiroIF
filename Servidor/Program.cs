@@ -37,12 +37,10 @@ namespace Servidor
             var despachante = new DespachanteDeComandos(sessoes, canal, new IManipuladorComando[]
             {
                 new LoginComando(sessoes, repositorio),
+                new SairComando(),
                 new EnviarComando(mensagens),
                 new ContatosComando(repositorio),
                 new HistoricoComando(repositorio, repositorio)
-
-                // new SairComando(...), ...
-                // Adicionar novas classes de comando.
             });
 
             var servidor = new ServidorGerenciador(canal, despachante);

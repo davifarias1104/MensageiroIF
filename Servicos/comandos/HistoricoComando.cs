@@ -24,12 +24,9 @@ namespace Servicos.comandos
         public IReadOnlyList<string> Executar(Comando comando, string apelido)
         {
             if (comando.Campos.Count != 1)
-                throw new FormatoInvalidoException("HISTORICO exige 1 campo (contato).");
+                throw new FormatoInvalidoException("'HISTORICO' exige 1 campo.");
 
             string contato = comando.Campos[0];
-
-            if (!Usuario.EhValido(contato))
-                throw new FormatoInvalidoException("Apelido do contato inválido.");
 
             if (!_usuarios.Existe(contato))
                 throw new UsuarioInexistenteException(contato);

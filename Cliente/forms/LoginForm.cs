@@ -115,7 +115,7 @@ namespace Cliente.forms
 
         private void Close_Click(object sender, EventArgs e)
         {
-            Application.Exit();
+            this.Close();
         }
 
         private void Minimize_Click(object sender, EventArgs e)

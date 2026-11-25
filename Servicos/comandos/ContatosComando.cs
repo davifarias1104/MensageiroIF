@@ -12,7 +12,7 @@ namespace Servicos.comandos
         public string Tipo => "CONTATOS";
         public bool AutenticacaoNecessaria => true;
 
-        public IReadOnlyList<string> Executar(Comando c, string apelido = null)
+        public IReadOnlyList<string> Executar(Comando comando, string apelido = null)
         {
             return _usuarios.ListarTodos();
         }

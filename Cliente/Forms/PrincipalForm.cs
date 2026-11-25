@@ -4,6 +4,7 @@ using System.Globalization;
 using Nucleo.protocolo;
 using System.Runtime.InteropServices;
 using System.Drawing.Drawing2D;
+using System.Configuration;
 
 namespace Cliente.forms;
 
@@ -16,6 +17,7 @@ public partial class PrincipalForm : Form
 
     private readonly ClienteService _cliente;
     private readonly string _apelido;
+    private bool _saindo;
 
     public PrincipalForm(ClienteService cliente, string apelido)
     {
@@ -228,9 +230,37 @@ public partial class PrincipalForm : Form
         }
     }
 
-    private void Close_Click(object sender, EventArgs e)
+    protected override async void OnFormClosing(FormClosingEventArgs e)
     {
-        Application.Exit();
+        if (!_saindo)
+        {
+            e.Cancel = true;
+            await EncerrarSessaoAsync();
+            this.Close();
+            return;
+        }
+        base.OnFormClosing(e);
+    }
+
+    private  async Task EncerrarSessaoAsync()
+    {
+        if (!_saindo)
+            return;
+
+        _saindo = true;
+
+        try
+        {
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(2));
+            await _cliente.PedidoAsync(r => r.Tipo, "SAIR").WaitAsync(cts.Token);
+        }
+        catch { }
+    }
+
+    private async void Close_Click(object sender, EventArgs e)
+    {
+        await EncerrarSessaoAsync();
+        this.Close();
     }
 
     private void Minimize_Click(object sender, EventArgs e)

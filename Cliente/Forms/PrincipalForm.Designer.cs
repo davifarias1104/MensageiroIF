@@ -157,11 +157,12 @@ partial class PrincipalForm
         // 
         // pictureBox1
         // 
+        pictureBox1.BackColor = SystemColors.Control;
         pictureBox1.Image = Properties.Resources.Anexar;
-        pictureBox1.Location = new Point(177, 501);
+        pictureBox1.Location = new Point(146, 497);
         pictureBox1.Name = "pictureBox1";
-        pictureBox1.Size = new Size(20, 20);
-        pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
+        pictureBox1.Size = new Size(27, 27);
+        pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
         pictureBox1.TabIndex = 4;
         pictureBox1.TabStop = false;
         // 

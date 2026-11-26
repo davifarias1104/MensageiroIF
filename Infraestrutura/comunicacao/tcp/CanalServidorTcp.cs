@@ -72,6 +72,8 @@ namespace Infraestrutura.comunicacao.tcp
                         {
                             idSessaoVinculada = partes[1];
                             _clientes[idSessaoVinculada] = escritor;
+
+LinhaRecebida?.Invoke($"MSG1|{idSessaoVinculada}|SAIR|0");
                         }
 
                         LinhaRecebida?.Invoke(linha);

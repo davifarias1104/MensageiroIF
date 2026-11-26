@@ -17,6 +17,7 @@ public partial class PrincipalForm : Form
 
     private readonly ClienteService _cliente;
     private readonly string _apelido;
+    private string _nomeArquivo;
     private bool _saindo;
 
     public PrincipalForm(ClienteService cliente, string apelido)
@@ -91,10 +92,7 @@ public partial class PrincipalForm : Form
     // Async permite o uso do operador "await", o que impede que o programa trave enquanto espera uma resposta.
     private async void btnEnviar_Click(object sender, EventArgs e)
     {
-        // Teste, mudar ao adicionar envio de arquivos
-        string nomeArquivo = null;
-        string tipo = nomeArquivo == null ? "TEXTO" : "ARQUIVO";
-
+        string tipo = _nomeArquivo == null ? "TEXTO" : "ARQUIVO";
 
         if (lstContatos.SelectedItem is not string destinatario)
         {
@@ -112,7 +110,7 @@ public partial class PrincipalForm : Form
             // DateTime.Parse(r.Campos[0], ...) => r.Campos[0] para DateTime.
             DateTime dataUtc = await _cliente.PedidoAsync(r => DateTime.Parse(r.Campos[0],
                 CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind),
-                "ENVIAR", destinatario, tipo, texto, nomeArquivo ?? "");
+                "ENVIAR", destinatario, tipo, texto, _nomeArquivo ?? "");
 
             BalaoMensagem(dataUtc.ToLocalTime(), _apelido, texto);
             txtEnviado.Clear();
@@ -129,6 +127,13 @@ public partial class PrincipalForm : Form
         {
             btnEnviar.Enabled = true;
         }
+    }
+
+    private void btnArquivo_Click(object sender, EventArgs e)
+    {
+        _nomeArquivo = txtEnviado.Text;
+
+
     }
 
     private void AoReceberMensagem(Mensagem m)
@@ -242,7 +247,7 @@ public partial class PrincipalForm : Form
         base.OnFormClosing(e);
     }
 
-    private  async Task EncerrarSessaoAsync()
+    private async Task EncerrarSessaoAsync()
     {
         if (!_saindo)
             return;

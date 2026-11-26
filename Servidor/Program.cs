@@ -37,8 +37,9 @@ namespace Servidor
             var despachante = new DespachanteDeComandos(sessoes, canal, new IManipuladorComando[]
             {
                 new LoginComando(sessoes, repositorio),
-                new SairComando(),
+                new SairComando(sessoes),
                 new EnviarComando(mensagens),
+                new ArquivoComando(),
                 new ContatosComando(repositorio),
                 new HistoricoComando(repositorio, repositorio)
             });

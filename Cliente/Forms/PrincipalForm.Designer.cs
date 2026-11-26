@@ -31,13 +31,13 @@ partial class PrincipalForm
         btnEnviar = new Button();
         txtEnviado = new TextBox();
         panel1 = new Panel();
-        pictureBox1 = new PictureBox();
+        btnArquivo = new PictureBox();
         TitleBar.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)Minimize).BeginInit();
         ((System.ComponentModel.ISupportInitialize)Maximize).BeginInit();
         ((System.ComponentModel.ISupportInitialize)Close).BeginInit();
         panel1.SuspendLayout();
-        ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)btnArquivo).BeginInit();
         SuspendLayout();
         // 
         // TitleBar
@@ -145,26 +145,27 @@ partial class PrincipalForm
         // panel1
         // 
         panel1.BackColor = SystemColors.Control;
-        panel1.Controls.Add(pictureBox1);
+        panel1.Controls.Add(btnArquivo);
         panel1.Controls.Add(lstContatos);
         panel1.Controls.Add(txtEnviado);
         panel1.Controls.Add(flpHistorico);
         panel1.Controls.Add(btnEnviar);
-        panel1.Location = new Point(1, 12);
+        panel1.Location = new Point(2, 11);
         panel1.Name = "panel1";
-        panel1.Size = new Size(945, 534);
+        panel1.Size = new Size(943, 534);
         panel1.TabIndex = 11;
         // 
-        // pictureBox1
+        // btnArquivo
         // 
-        pictureBox1.BackColor = SystemColors.Control;
-        pictureBox1.Image = Properties.Resources.Anexar;
-        pictureBox1.Location = new Point(146, 497);
-        pictureBox1.Name = "pictureBox1";
-        pictureBox1.Size = new Size(27, 27);
-        pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-        pictureBox1.TabIndex = 4;
-        pictureBox1.TabStop = false;
+        btnArquivo.BackColor = SystemColors.Control;
+        btnArquivo.Image = Properties.Resources.Anexar;
+        btnArquivo.Location = new Point(146, 497);
+        btnArquivo.Name = "btnArquivo";
+        btnArquivo.Size = new Size(27, 27);
+        btnArquivo.SizeMode = PictureBoxSizeMode.Zoom;
+        btnArquivo.TabIndex = 4;
+        btnArquivo.TabStop = false;
+        btnArquivo.Click += btnArquivo_Click;
         // 
         // PrincipalForm
         // 
@@ -187,7 +188,7 @@ partial class PrincipalForm
         ((System.ComponentModel.ISupportInitialize)Close).EndInit();
         panel1.ResumeLayout(false);
         panel1.PerformLayout();
-        ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+        ((System.ComponentModel.ISupportInitialize)btnArquivo).EndInit();
         ResumeLayout(false);
     }
 
@@ -203,5 +204,5 @@ partial class PrincipalForm
     private ListBox lstContatos;
     private Panel panel1;
     private Label label1;
-    private PictureBox pictureBox1;
+    private PictureBox btnArquivo;
 }

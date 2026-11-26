@@ -20,11 +20,11 @@
             btnEntrar = new Button();
             txtApelido = new TextBox();
             TitleBar = new Panel();
+            label1 = new Label();
             Minimize = new PictureBox();
             Maximize = new PictureBox();
             Close = new PictureBox();
             panel1 = new Panel();
-            label1 = new Label();
             TitleBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)Minimize).BeginInit();
             ((System.ComponentModel.ISupportInitialize)Maximize).BeginInit();
@@ -62,6 +62,17 @@
             TitleBar.Size = new Size(282, 28);
             TitleBar.TabIndex = 3;
             TitleBar.MouseDown += TitleBar_MouseDown;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.ForeColor = Color.White;
+            label1.Location = new Point(3, 3);
+            label1.Name = "label1";
+            label1.Size = new Size(66, 21);
+            label1.TabIndex = 5;
+            label1.Text = "LoginIF";
             // 
             // Minimize
             // 
@@ -102,21 +113,10 @@
             panel1.BackColor = Color.White;
             panel1.Controls.Add(txtApelido);
             panel1.Controls.Add(btnEntrar);
-            panel1.Location = new Point(1, 27);
+            panel1.Location = new Point(2, 26);
             panel1.Name = "panel1";
-            panel1.Size = new Size(280, 196);
+            panel1.Size = new Size(279, 196);
             panel1.TabIndex = 4;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.ForeColor = Color.White;
-            label1.Location = new Point(3, 3);
-            label1.Name = "label1";
-            label1.Size = new Size(66, 21);
-            label1.TabIndex = 5;
-            label1.Text = "LoginIF";
             // 
             // LoginForm
             // 

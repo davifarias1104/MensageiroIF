@@ -31,12 +31,16 @@ partial class PrincipalForm
         btnEnviar = new Button();
         txtEnviado = new TextBox();
         panel1 = new Panel();
+        pnlAnexo = new Panel();
+        btnRmvAnexo = new Button();
+        lblAnexo = new Label();
         btnAnexar = new PictureBox();
         TitleBar.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)Minimize).BeginInit();
         ((System.ComponentModel.ISupportInitialize)Maximize).BeginInit();
         ((System.ComponentModel.ISupportInitialize)Close).BeginInit();
         panel1.SuspendLayout();
+        pnlAnexo.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)btnAnexar).BeginInit();
         SuspendLayout();
         // 
@@ -55,11 +59,12 @@ partial class PrincipalForm
         // label1
         // 
         label1.AutoSize = true;
-        label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+        label1.BackColor = Color.Transparent;
+        label1.Font = new Font("Trebuchet MS", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
         label1.ForeColor = Color.White;
         label1.Location = new Point(3, 3);
         label1.Name = "label1";
-        label1.Size = new Size(113, 21);
+        label1.Size = new Size(109, 22);
         label1.TabIndex = 3;
         label1.Text = "MensageiroIF";
         // 
@@ -104,7 +109,7 @@ partial class PrincipalForm
         flpHistorico.FlowDirection = FlowDirection.TopDown;
         flpHistorico.Location = new Point(171, 24);
         flpHistorico.Name = "flpHistorico";
-        flpHistorico.Size = new Size(764, 459);
+        flpHistorico.Size = new Size(764, 462);
         flpHistorico.TabIndex = 9;
         flpHistorico.WrapContents = false;
         // 
@@ -112,18 +117,19 @@ partial class PrincipalForm
         // 
         lstContatos.BackColor = Color.White;
         lstContatos.BorderStyle = BorderStyle.None;
-        lstContatos.Font = new Font("Segoe UI", 10F);
+        lstContatos.Font = new Font("Tahoma", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
         lstContatos.FormattingEnabled = true;
-        lstContatos.ItemHeight = 17;
         lstContatos.Location = new Point(7, 22);
         lstContatos.Name = "lstContatos";
-        lstContatos.Size = new Size(159, 459);
+        lstContatos.Size = new Size(159, 464);
         lstContatos.Sorted = true;
         lstContatos.TabIndex = 9;
         lstContatos.SelectedIndexChanged += lstContatos_SelectedIndexChanged;
         // 
         // btnEnviar
         // 
+        btnEnviar.FlatStyle = FlatStyle.System;
+        btnEnviar.Font = new Font("Tahoma", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
         btnEnviar.Location = new Point(845, 496);
         btnEnviar.Margin = new Padding(4, 3, 4, 3);
         btnEnviar.Name = "btnEnviar";
@@ -135,6 +141,7 @@ partial class PrincipalForm
         // 
         // txtEnviado
         // 
+        txtEnviado.BorderStyle = BorderStyle.FixedSingle;
         txtEnviado.ImeMode = ImeMode.NoControl;
         txtEnviado.Location = new Point(176, 499);
         txtEnviado.Margin = new Padding(4, 3, 4, 3);
@@ -144,10 +151,11 @@ partial class PrincipalForm
         // 
         // panel1
         // 
-        panel1.BackColor = SystemColors.Control;
+        panel1.BackColor = Color.FromArgb(236, 233, 216);
+        panel1.Controls.Add(txtEnviado);
+        panel1.Controls.Add(pnlAnexo);
         panel1.Controls.Add(btnAnexar);
         panel1.Controls.Add(lstContatos);
-        panel1.Controls.Add(txtEnviado);
         panel1.Controls.Add(flpHistorico);
         panel1.Controls.Add(btnEnviar);
         panel1.Location = new Point(2, 11);
@@ -155,9 +163,42 @@ partial class PrincipalForm
         panel1.Size = new Size(943, 534);
         panel1.TabIndex = 11;
         // 
+        // pnlAnexo
+        // 
+        pnlAnexo.BackColor = Color.FromArgb(225, 238, 250);
+        pnlAnexo.Controls.Add(btnRmvAnexo);
+        pnlAnexo.Controls.Add(lblAnexo);
+        pnlAnexo.Location = new Point(171, 456);
+        pnlAnexo.Name = "pnlAnexo";
+        pnlAnexo.Size = new Size(219, 30);
+        pnlAnexo.TabIndex = 10;
+        pnlAnexo.Visible = false;
+        // 
+        // btnRmvAnexo
+        // 
+        btnRmvAnexo.BackColor = Color.IndianRed;
+        btnRmvAnexo.FlatStyle = FlatStyle.Flat;
+        btnRmvAnexo.Location = new Point(198, -5);
+        btnRmvAnexo.Name = "btnRmvAnexo";
+        btnRmvAnexo.Size = new Size(25, 25);
+        btnRmvAnexo.TabIndex = 1;
+        btnRmvAnexo.Text = "x";
+        btnRmvAnexo.UseVisualStyleBackColor = false;
+        btnRmvAnexo.Click += btnRmvAnexo_Click;
+        // 
+        // lblAnexo
+        // 
+        lblAnexo.AutoSize = true;
+        lblAnexo.Font = new Font("Tahoma", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        lblAnexo.Location = new Point(3, 3);
+        lblAnexo.Name = "lblAnexo";
+        lblAnexo.Size = new Size(44, 18);
+        lblAnexo.TabIndex = 0;
+        lblAnexo.Text = "label2";
+        // 
         // btnAnexar
         // 
-        btnAnexar.BackColor = SystemColors.Control;
+        btnAnexar.BackColor = Color.FromArgb(236, 233, 216);
         btnAnexar.Image = Properties.Resources.Anexar;
         btnAnexar.Location = new Point(146, 497);
         btnAnexar.Name = "btnAnexar";
@@ -188,6 +229,8 @@ partial class PrincipalForm
         ((System.ComponentModel.ISupportInitialize)Close).EndInit();
         panel1.ResumeLayout(false);
         panel1.PerformLayout();
+        pnlAnexo.ResumeLayout(false);
+        pnlAnexo.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)btnAnexar).EndInit();
         ResumeLayout(false);
     }
@@ -205,4 +248,7 @@ partial class PrincipalForm
     private Panel panel1;
     private Label label1;
     private PictureBox btnAnexar;
+    private Panel pnlAnexo;
+    private Label lblAnexo;
+    private Button btnRmvAnexo;
 }

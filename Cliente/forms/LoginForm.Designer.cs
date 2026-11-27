@@ -25,6 +25,8 @@
             Maximize = new PictureBox();
             Close = new PictureBox();
             panel1 = new Panel();
+            label3 = new Label();
+            label2 = new Label();
             TitleBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)Minimize).BeginInit();
             ((System.ComponentModel.ISupportInitialize)Maximize).BeginInit();
@@ -34,10 +36,12 @@
             // 
             // btnEntrar
             // 
-            btnEntrar.Location = new Point(187, 164);
+            btnEntrar.FlatStyle = FlatStyle.System;
+            btnEntrar.Font = new Font("Tahoma", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnEntrar.Location = new Point(4, 69);
             btnEntrar.Margin = new Padding(4, 3, 4, 3);
             btnEntrar.Name = "btnEntrar";
-            btnEntrar.Size = new Size(88, 27);
+            btnEntrar.Size = new Size(271, 27);
             btnEntrar.TabIndex = 1;
             btnEntrar.Text = "Entrar";
             btnEntrar.UseVisualStyleBackColor = true;
@@ -45,10 +49,12 @@
             // 
             // txtApelido
             // 
-            txtApelido.Location = new Point(4, 135);
+            txtApelido.BorderStyle = BorderStyle.FixedSingle;
+            txtApelido.Font = new Font("Tahoma", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtApelido.Location = new Point(58, 41);
             txtApelido.Margin = new Padding(4, 3, 4, 3);
             txtApelido.Name = "txtApelido";
-            txtApelido.Size = new Size(271, 23);
+            txtApelido.Size = new Size(216, 22);
             txtApelido.TabIndex = 0;
             // 
             // TitleBar
@@ -66,11 +72,12 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.BackColor = Color.Transparent;
+            label1.Font = new Font("Trebuchet MS", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.White;
             label1.Location = new Point(3, 3);
             label1.Name = "label1";
-            label1.Size = new Size(66, 21);
+            label1.Size = new Size(65, 22);
             label1.TabIndex = 5;
             label1.Text = "LoginIF";
             // 
@@ -110,20 +117,42 @@
             // 
             // panel1
             // 
-            panel1.BackColor = Color.White;
+            panel1.BackColor = Color.FromArgb(236, 233, 216);
+            panel1.Controls.Add(label3);
+            panel1.Controls.Add(label2);
             panel1.Controls.Add(txtApelido);
             panel1.Controls.Add(btnEntrar);
-            panel1.Location = new Point(2, 26);
+            panel1.Location = new Point(2, 27);
             panel1.Name = "panel1";
-            panel1.Size = new Size(279, 196);
+            panel1.Size = new Size(279, 113);
             panel1.TabIndex = 4;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Tahoma", 11F);
+            label3.Location = new Point(4, 41);
+            label3.Name = "label3";
+            label3.Size = new Size(47, 18);
+            label3.TabIndex = 3;
+            label3.Text = "Nome";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Tahoma", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label2.Location = new Point(4, 5);
+            label2.Name = "label2";
+            label2.Size = new Size(135, 18);
+            label2.TabIndex = 2;
+            label2.Text = "Acesse sua conta";
             // 
             // LoginForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(0, 84, 227);
-            ClientSize = new Size(282, 224);
+            ClientSize = new Size(282, 142);
             Controls.Add(TitleBar);
             Controls.Add(panel1);
             FormBorderStyle = FormBorderStyle.None;
@@ -151,5 +180,7 @@
         private PictureBox Close;
         private Panel panel1;
         private Label label1;
+        private Label label2;
+        private Label label3;
     }
 }

@@ -19,8 +19,7 @@ public partial class PrincipalForm : Form
 
     private readonly ClienteService _cliente;
     private readonly string _apelido;
-    private string _nomeArquivo = "";
-    private string _base64 = "";
+    private string _arquivoSelecionado;
     private bool _saindo;
 
     public PrincipalForm(ClienteService cliente, string apelido)
@@ -79,34 +78,39 @@ public partial class PrincipalForm : Form
             return;
         }
 
-        string tipo = _nomeArquivo == "" ? "ENVIAR" : "ARQUIVO";
-        string texto;
+        string texto = txtEnviado.Text.Trim();
 
-        if (tipo == "ENVIAR")
-        {
-            texto = txtEnviado.Text.Trim();
-            if (texto.Length == 0)
-                return;
-        }
-        else
-        {
-            texto = txtEnviado.Text.Trim() == "" ? $"@ {_nomeArquivo}" : $"@ {_nomeArquivo}: {txtEnviado.Text.Trim()}";
-        }
-
-        MessageBox.Show(tipo + texto + _nomeArquivo + _base64);
+        if (texto.Length == 0 && _arquivoSelecionado is null)
+            return;
 
         btnEnviar.Enabled = false;
+        btnAnexar.Enabled = false;
         try
         {
             // Aqui é outro PedidoAsync, só que bem mais completo.
             // DateTime.Parse(r.Campos[0], ...) => r.Campos[0] para DateTime.
-            DateTime dataUtc = await _cliente.PedidoAsync(r => DateTime.Parse(r.Campos[0],
-                CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind),
-                tipo : tipo, destinatario, texto, _nomeArquivo, _base64);
+            if (_arquivoSelecionado is not null)
+            {
+                FileInfo info = new FileInfo(_arquivoSelecionado);
+                byte[] bytes = await File.ReadAllBytesAsync(_arquivoSelecionado);
+                string base64 = Convert.ToBase64String(bytes);
 
-            BalaoMensagem(dataUtc.ToLocalTime(), _apelido, texto);
-            _nomeArquivo = "";
-            _base64 = "";
+                DateTime dataUtc = await _cliente.PedidoAsync(r => DateTime.Parse(r.Campos[0],
+                    CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind),
+                    "ARQUIVO", destinatario, texto, info.Name, base64);
+
+                string txtExibir = string.IsNullOrEmpty(texto) ? $"@ {info.Name}" : $"@ {info.Name}: {texto}";
+                BalaoMensagem(dataUtc, _apelido, txtExibir);
+                limparAnexo();
+            }
+            else
+            {
+                DateTime dataUtc = await _cliente.PedidoAsync(r => DateTime.Parse(r.Campos[0],
+                    CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind),
+                    "ENVIAR", destinatario, "TEXTO", texto, "");
+
+                BalaoMensagem(dataUtc, _apelido, texto);
+            }
             txtEnviado.Clear();
         }
         catch (ErroDoServidorException ex)
@@ -117,7 +121,11 @@ public partial class PrincipalForm : Form
         {
             MessageBox.Show(ex.Message, "Sem resposta");
         }
-        finally { btnEnviar.Enabled = true; }
+        finally
+        {
+            btnEnviar.Enabled = true;
+            btnAnexar.Enabled = true;
+        }
     }
 
     private async void btnAnexar_Click(object? sender, EventArgs e)
@@ -135,22 +143,10 @@ public partial class PrincipalForm : Form
             return;
         }
 
-        btnAnexar.Enabled = false;
-        try
-        {
-            byte[] bytes = await File.ReadAllBytesAsync(dialog.FileName);
-            _base64 = Convert.ToBase64String(bytes);
-            _nomeArquivo = info.Name;
-        }
-        catch (ErroDoServidorException ex)
-        {
-            MessageBox.Show(ex.Message, ex.Codigo);
-        }
-        catch (TimeoutException ex)
-        {
-            MessageBox.Show(ex.Message, "Sem resposta");
-        }
-        finally { btnAnexar.Enabled = true; }
+        _arquivoSelecionado = dialog.FileName;
+        lblAnexo.Text = $"@ {info.Name}";
+        pnlAnexo.Visible = true;
+        txtEnviado.Focus();
     }
 
     private void AoReceberMensagem(Mensagem m)
@@ -190,7 +186,7 @@ public partial class PrincipalForm : Form
         {
             Text = conteudo,
             ForeColor = msgPropria ? Color.White : Color.Black,
-            Font = new Font("Segoe UI", 9.5f),
+            Font = new Font("Tahoma", 9.5f),
             AutoSize = true,
             MaximumSize = new Size(balao.MaximumSize.Width - 20, 0)
         };
@@ -199,7 +195,7 @@ public partial class PrincipalForm : Form
         {
             Text = $"{remetente} || {dataHora:HH:mm}",
             ForeColor = Color.Gray,
-            Font = new Font("Segoe UI", 7.5f),
+            Font = new Font("Tahoma", 7.5f),
             AutoSize = true
         };
 
@@ -306,6 +302,18 @@ public partial class PrincipalForm : Form
             await _cliente.PedidoAsync(r => r.Tipo, "SAIR").WaitAsync(cts.Token);
         }
         catch { }
+    }
+
+    private void btnRmvAnexo_Click(object sender, EventArgs e)
+    {
+        limparAnexo();
+    }
+
+    private void limparAnexo()
+    {
+        _arquivoSelecionado = null;
+        lblAnexo.Text = string.Empty;
+        pnlAnexo.Visible = false;
     }
 
     private async void Close_Click(object sender, EventArgs e)

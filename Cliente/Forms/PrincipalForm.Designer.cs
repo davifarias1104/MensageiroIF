@@ -31,13 +31,13 @@ partial class PrincipalForm
         btnEnviar = new Button();
         txtEnviado = new TextBox();
         panel1 = new Panel();
-        btnArquivo = new PictureBox();
+        btnAnexar = new PictureBox();
         TitleBar.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)Minimize).BeginInit();
         ((System.ComponentModel.ISupportInitialize)Maximize).BeginInit();
         ((System.ComponentModel.ISupportInitialize)Close).BeginInit();
         panel1.SuspendLayout();
-        ((System.ComponentModel.ISupportInitialize)btnArquivo).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)btnAnexar).BeginInit();
         SuspendLayout();
         // 
         // TitleBar
@@ -145,7 +145,7 @@ partial class PrincipalForm
         // panel1
         // 
         panel1.BackColor = SystemColors.Control;
-        panel1.Controls.Add(btnArquivo);
+        panel1.Controls.Add(btnAnexar);
         panel1.Controls.Add(lstContatos);
         panel1.Controls.Add(txtEnviado);
         panel1.Controls.Add(flpHistorico);
@@ -155,17 +155,17 @@ partial class PrincipalForm
         panel1.Size = new Size(943, 534);
         panel1.TabIndex = 11;
         // 
-        // btnArquivo
+        // btnAnexar
         // 
-        btnArquivo.BackColor = SystemColors.Control;
-        btnArquivo.Image = Properties.Resources.Anexar;
-        btnArquivo.Location = new Point(146, 497);
-        btnArquivo.Name = "btnArquivo";
-        btnArquivo.Size = new Size(27, 27);
-        btnArquivo.SizeMode = PictureBoxSizeMode.Zoom;
-        btnArquivo.TabIndex = 4;
-        btnArquivo.TabStop = false;
-        btnArquivo.Click += btnArquivo_Click;
+        btnAnexar.BackColor = SystemColors.Control;
+        btnAnexar.Image = Properties.Resources.Anexar;
+        btnAnexar.Location = new Point(146, 497);
+        btnAnexar.Name = "btnAnexar";
+        btnAnexar.Size = new Size(27, 27);
+        btnAnexar.SizeMode = PictureBoxSizeMode.Zoom;
+        btnAnexar.TabIndex = 4;
+        btnAnexar.TabStop = false;
+        btnAnexar.Click += btnAnexar_Click;
         // 
         // PrincipalForm
         // 
@@ -188,7 +188,7 @@ partial class PrincipalForm
         ((System.ComponentModel.ISupportInitialize)Close).EndInit();
         panel1.ResumeLayout(false);
         panel1.PerformLayout();
-        ((System.ComponentModel.ISupportInitialize)btnArquivo).EndInit();
+        ((System.ComponentModel.ISupportInitialize)btnAnexar).EndInit();
         ResumeLayout(false);
     }
 
@@ -204,5 +204,5 @@ partial class PrincipalForm
     private ListBox lstContatos;
     private Panel panel1;
     private Label label1;
-    private PictureBox btnArquivo;
+    private PictureBox btnAnexar;
 }

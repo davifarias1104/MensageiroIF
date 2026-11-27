@@ -5,6 +5,8 @@ using Nucleo.protocolo;
 using System.Runtime.InteropServices;
 using System.Drawing.Drawing2D;
 using System.Configuration;
+using System.Buffers.Text;
+using System.ComponentModel.DataAnnotations;
 
 namespace Cliente.forms;
 
@@ -17,7 +19,8 @@ public partial class PrincipalForm : Form
 
     private readonly ClienteService _cliente;
     private readonly string _apelido;
-    private string _nomeArquivo;
+    private string _nomeArquivo = "";
+    private string _base64 = "";
     private bool _saindo;
 
     public PrincipalForm(ClienteService cliente, string apelido)
@@ -62,46 +65,35 @@ public partial class PrincipalForm : Form
         }
     }
 
-    private async void PrincipalForm_Load(object? sender, EventArgs e)
+    private void PrincipalForm_Load(object? sender, EventArgs e)
     {
-        // Esse Pedido Async é complicado de explicar, mas vou tentar.
-        try
-        {
-            // "CONTATOS" é um tipo de Comando que vai ser mandado lá pro servidor
-            // executar, sendo a resposta do PedidoAsync convertida de Comando para "T"
-            // ("Func<Comando, T> conversor" e "return conversor(resposta);"),
-            // sendo o tipo "T" o tipo de r.Campos.
-            var contatos = await _cliente.PedidoAsync(r => r.Campos, "CONTATOS");
-
-            lstContatos.Items.Clear();
-
-            var outrosContatos = contatos.Where(c => !c.Equals(_apelido, StringComparison.OrdinalIgnoreCase)).ToArray();
-
-            lstContatos.Items.AddRange(outrosContatos);
-        }
-        catch (ErroDoServidorException ex)
-        {
-            MessageBox.Show(ex.Message, ex.Codigo);
-        }
-        catch (TimeoutException ex)
-        {
-            MessageBox.Show(ex.Message, "Sem resposta");
-        }
+        atualizarContatos();
     }
 
     // Async permite o uso do operador "await", o que impede que o programa trave enquanto espera uma resposta.
     private async void btnEnviar_Click(object sender, EventArgs e)
     {
-        string tipo = _nomeArquivo == null ? "TEXTO" : "ARQUIVO";
-
         if (lstContatos.SelectedItem is not string destinatario)
         {
             MessageBox.Show("Selecione um contato.");
             return;
         }
-        var texto = txtEnviado.Text.Trim();
-        if (texto.Length == 0)
-            return;
+
+        string tipo = _nomeArquivo == "" ? "ENVIAR" : "ARQUIVO";
+        string texto;
+
+        if (tipo == "ENVIAR")
+        {
+            texto = txtEnviado.Text.Trim();
+            if (texto.Length == 0)
+                return;
+        }
+        else
+        {
+            texto = txtEnviado.Text.Trim() == "" ? $"@ {_nomeArquivo}" : $"@ {_nomeArquivo}: {txtEnviado.Text.Trim()}";
+        }
+
+        MessageBox.Show(tipo + texto + _nomeArquivo + _base64);
 
         btnEnviar.Enabled = false;
         try
@@ -110,9 +102,11 @@ public partial class PrincipalForm : Form
             // DateTime.Parse(r.Campos[0], ...) => r.Campos[0] para DateTime.
             DateTime dataUtc = await _cliente.PedidoAsync(r => DateTime.Parse(r.Campos[0],
                 CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind),
-                "ENVIAR", destinatario, tipo, texto, _nomeArquivo ?? "");
+                tipo : tipo, destinatario, texto, _nomeArquivo, _base64);
 
             BalaoMensagem(dataUtc.ToLocalTime(), _apelido, texto);
+            _nomeArquivo = "";
+            _base64 = "";
             txtEnviado.Clear();
         }
         catch (ErroDoServidorException ex)
@@ -123,21 +117,46 @@ public partial class PrincipalForm : Form
         {
             MessageBox.Show(ex.Message, "Sem resposta");
         }
-        finally
-        {
-            btnEnviar.Enabled = true;
-        }
+        finally { btnEnviar.Enabled = true; }
     }
 
-    private void btnArquivo_Click(object sender, EventArgs e)
+    private async void btnAnexar_Click(object? sender, EventArgs e)
     {
-        _nomeArquivo = txtEnviado.Text;
+        using var dialog = new OpenFileDialog { Title = "Selecione um arquivo para enviar" };
 
+        if (dialog.ShowDialog() != DialogResult.OK)
+            return;
 
+        var info = new FileInfo(dialog.FileName);
+
+        if (info.Length > 5 * 1024 * 1024)
+        {
+            MessageBox.Show("O arquivo deve ter no máximo 5 MB.");
+            return;
+        }
+
+        btnAnexar.Enabled = false;
+        try
+        {
+            byte[] bytes = await File.ReadAllBytesAsync(dialog.FileName);
+            _base64 = Convert.ToBase64String(bytes);
+            _nomeArquivo = info.Name;
+        }
+        catch (ErroDoServidorException ex)
+        {
+            MessageBox.Show(ex.Message, ex.Codigo);
+        }
+        catch (TimeoutException ex)
+        {
+            MessageBox.Show(ex.Message, "Sem resposta");
+        }
+        finally { btnAnexar.Enabled = true; }
     }
 
     private void AoReceberMensagem(Mensagem m)
     {
+        atualizarContatos();
+
         if (InvokeRequired)
         {
             BeginInvoke(() => AoReceberMensagem(m));
@@ -204,6 +223,33 @@ public partial class PrincipalForm : Form
         flpHora.Top = balao.Bottom + 2;
 
         flpHistorico.ScrollControlIntoView(linhaContainer);
+    }
+
+    private async void atualizarContatos()
+    {
+        // Esse Pedido Async é complicado de explicar, mas vou tentar.
+        try
+        {
+            // "CONTATOS" é um tipo de Comando que vai ser mandado lá pro servidor
+            // executar, sendo a resposta do PedidoAsync convertida de Comando para "T"
+            // ("Func<Comando, T> conversor" e "return conversor(resposta);"),
+            // sendo o tipo "T" o tipo de r.Campos.
+            var contatos = await _cliente.PedidoAsync(r => r.Campos, "CONTATOS");
+
+            lstContatos.Items.Clear();
+
+            var outrosContatos = contatos.Where(c => !c.Equals(_apelido, StringComparison.OrdinalIgnoreCase)).ToArray();
+
+            lstContatos.Items.AddRange(outrosContatos);
+        }
+        catch (ErroDoServidorException ex)
+        {
+            MessageBox.Show(ex.Message, ex.Codigo);
+        }
+        catch (TimeoutException ex)
+        {
+            MessageBox.Show(ex.Message, "Sem resposta");
+        }
     }
 
     private async void lstContatos_SelectedIndexChanged(object sender, EventArgs e)

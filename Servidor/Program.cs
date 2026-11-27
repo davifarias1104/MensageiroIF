@@ -39,7 +39,7 @@ namespace Servidor
                 new LoginComando(sessoes, repositorio),
                 new SairComando(sessoes),
                 new EnviarComando(mensagens),
-                new ArquivoComando(),
+                new ArquivoComando(mensagens, pastaDados),
                 new ContatosComando(repositorio),
                 new HistoricoComando(repositorio, repositorio)
             });

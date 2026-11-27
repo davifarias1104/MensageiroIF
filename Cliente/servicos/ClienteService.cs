@@ -94,6 +94,10 @@ namespace Cliente.servicos
                         // Interpreta a mensagem no ProtocoloParser e dispara o evento MensagemRecebida para atualizar a tela
                         MensagemRecebida?.Invoke(ProtocoloParser.InterpretarMensagem(cmd.Campos));
                         break;
+
+                    case "ARQUIVO":
+
+                        break;
                 }
             }
             catch (FormatoInvalidoException)

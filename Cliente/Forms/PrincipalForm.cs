@@ -7,6 +7,7 @@ using System.Drawing.Drawing2D;
 using System.Configuration;
 using System.Buffers.Text;
 using System.ComponentModel.DataAnnotations;
+using System.Diagnostics;
 
 namespace Cliente.forms;
 
@@ -87,20 +88,20 @@ public partial class PrincipalForm : Form
         btnAnexar.Enabled = false;
         try
         {
-            // Aqui é outro PedidoAsync, só que bem mais completo.
-            // DateTime.Parse(r.Campos[0], ...) => r.Campos[0] para DateTime.
             if (_arquivoSelecionado is not null)
             {
                 FileInfo info = new FileInfo(_arquivoSelecionado);
                 byte[] bytes = await File.ReadAllBytesAsync(_arquivoSelecionado);
                 string base64 = Convert.ToBase64String(bytes);
 
+                // Aqui é outro PedidoAsync, só que bem mais completo.
+                // DateTime.Parse(r.Campos[0], ...) => r.Campos[0] para DateTime.
                 DateTime dataUtc = await _cliente.PedidoAsync(r => DateTime.Parse(r.Campos[0],
                     CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind),
                     "ARQUIVO", destinatario, texto, info.Name, base64);
 
                 string txtExibir = string.IsNullOrEmpty(texto) ? $"@ {info.Name}" : $"@ {info.Name}: {texto}";
-                BalaoMensagem(dataUtc, _apelido, txtExibir);
+                BalaoMensagem(dataUtc, _apelido, txtExibir, info.Name);
                 limparAnexo();
             }
             else
@@ -128,14 +129,14 @@ public partial class PrincipalForm : Form
         }
     }
 
-    private async void btnAnexar_Click(object? sender, EventArgs e)
+    private void btnAnexar_Click(object? sender, EventArgs e)
     {
-        using var dialog = new OpenFileDialog { Title = "Selecione um arquivo para enviar" };
+        using OpenFileDialog dialog = new OpenFileDialog { Title = "Selecione um arquivo para enviar" };
 
         if (dialog.ShowDialog() != DialogResult.OK)
             return;
 
-        var info = new FileInfo(dialog.FileName);
+        FileInfo info = new FileInfo(dialog.FileName);
 
         if (info.Length > 5 * 1024 * 1024)
         {
@@ -160,10 +161,10 @@ public partial class PrincipalForm : Form
         }
 
         if (lstContatos.SelectedItem is string selecionado && selecionado.Equals(m.Remetente, StringComparison.OrdinalIgnoreCase))
-            BalaoMensagem(m.DataHora.ToLocalTime(), m.Remetente, m.Conteudo);
+            BalaoMensagem(m.DataHora.ToLocalTime(), m.Remetente, m.Conteudo, m.NomeArquivo);
     }
 
-    private void BalaoMensagem(DateTime dataHora, string remetente, string conteudo)
+    private void BalaoMensagem(DateTime dataHora, string remetente, string conteudo, string? nomeArquivo = null)
     {
         bool msgPropria = remetente.Equals(_apelido, StringComparison.OrdinalIgnoreCase);
 
@@ -182,14 +183,20 @@ public partial class PrincipalForm : Form
             MaximumSize = new Size((int)(linhaContainer.Width * 0.70), 0)
         };
 
+        bool arquivo = !string.IsNullOrEmpty(nomeArquivo);
+
         Label flpTexto = new Label
         {
             Text = conteudo,
-            ForeColor = msgPropria ? Color.White : Color.Black,
+            ForeColor = arquivo ? Color.Blue : msgPropria ? Color.White : Color.Black,
             Font = new Font("Tahoma", 9.5f),
+            Cursor = arquivo ? Cursors.Hand : Cursors.Default,
             AutoSize = true,
             MaximumSize = new Size(balao.MaximumSize.Width - 20, 0)
         };
+
+        if (arquivo)
+            flpTexto.Click += async (_, _) => await BaixarArquivoAsync(nomeArquivo!);
 
         Label flpHora = new Label
         {
@@ -264,7 +271,7 @@ public partial class PrincipalForm : Form
                 Comando cmdMsg = ProtocoloParser.Interpretar(linhamsg);
                 Mensagem msg = ProtocoloParser.InterpretarMensagem(cmdMsg.Campos);
 
-                BalaoMensagem(msg.DataHora.ToLocalTime(), msg.Remetente, msg.Conteudo);
+                BalaoMensagem(msg.DataHora.ToLocalTime(), msg.Remetente, msg.Conteudo, msg.NomeArquivo);
             }
         }
         catch (ErroDoServidorException ex)
@@ -277,16 +284,38 @@ public partial class PrincipalForm : Form
         }
     }
 
-    protected override async void OnFormClosing(FormClosingEventArgs e)
+    private async Task BaixarArquivoAsync(string nomeU)
     {
-        if (!_saindo)
+        try
         {
-            e.Cancel = true;
-            await EncerrarSessaoAsync();
-            this.Close();
-            return;
+            Cursor = Cursors.WaitCursor;
+
+            IReadOnlyList<string> resp = await _cliente.PedidoAsync(r => r.Campos, "BAIXAR", nomeU);
+            byte[] bytes = Convert.FromBase64String(resp[1]);
+
+            string pastaDestino = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
+                "Downloads", "MensageiroIF");
+            Directory.CreateDirectory(pastaDestino);
+
+            // resp[0] == Nome Original
+            string caminhoLocal = Path.Combine(pastaDestino, resp[0]);
+            await File.WriteAllBytesAsync(caminhoLocal, bytes);
+
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = caminhoLocal,
+                UseShellExecute = true,
+            });
         }
-        base.OnFormClosing(e);
+        catch (ErroDoServidorException ex)
+        {
+            MessageBox.Show(ex.Message, ex.Codigo);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Não foi possível abrir o arquivo: {ex.Message}", "Erro");
+        }
+        finally { Cursor = Cursors.Default; }
     }
 
     private async Task EncerrarSessaoAsync()
@@ -302,6 +331,18 @@ public partial class PrincipalForm : Form
             await _cliente.PedidoAsync(r => r.Tipo, "SAIR").WaitAsync(cts.Token);
         }
         catch { }
+    }
+
+    protected override async void OnFormClosing(FormClosingEventArgs e)
+    {
+        if (!_saindo)
+        {
+            e.Cancel = true;
+            await EncerrarSessaoAsync();
+            this.Close();
+            return;
+        }
+        base.OnFormClosing(e);
     }
 
     private void btnRmvAnexo_Click(object sender, EventArgs e)

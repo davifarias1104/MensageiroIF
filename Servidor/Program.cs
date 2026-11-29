@@ -40,6 +40,7 @@ namespace Servidor
                 new SairComando(sessoes),
                 new EnviarComando(mensagens),
                 new ArquivoComando(mensagens, pastaDados),
+                new BaixarComando(pastaDados),
                 new ContatosComando(repositorio),
                 new HistoricoComando(repositorio, repositorio)
             });

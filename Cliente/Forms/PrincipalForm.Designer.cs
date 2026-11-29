@@ -31,6 +31,17 @@ partial class PrincipalForm
         btnEnviar = new Button();
         txtEnviado = new TextBox();
         panel1 = new Panel();
+        pnlAba = new Panel();
+        lblStatus = new Label();
+        lblNome = new Label();
+        panel6 = new Panel();
+        label2 = new Label();
+        panel5 = new Panel();
+        label3 = new Label();
+        panel4 = new Panel();
+        panel3 = new Panel();
+        panel2 = new Panel();
+        lstOnline = new ListBox();
         pnlAnexo = new Panel();
         btnRmvAnexo = new Button();
         lblAnexo = new Label();
@@ -40,6 +51,12 @@ partial class PrincipalForm
         ((System.ComponentModel.ISupportInitialize)Maximize).BeginInit();
         ((System.ComponentModel.ISupportInitialize)Close).BeginInit();
         panel1.SuspendLayout();
+        pnlAba.SuspendLayout();
+        panel6.SuspendLayout();
+        panel5.SuspendLayout();
+        panel4.SuspendLayout();
+        panel3.SuspendLayout();
+        panel2.SuspendLayout();
         pnlAnexo.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)btnAnexar).BeginInit();
         SuspendLayout();
@@ -107,9 +124,9 @@ partial class PrincipalForm
         flpHistorico.AutoScroll = true;
         flpHistorico.BackColor = Color.White;
         flpHistorico.FlowDirection = FlowDirection.TopDown;
-        flpHistorico.Location = new Point(171, 24);
+        flpHistorico.Location = new Point(2, 10);
         flpHistorico.Name = "flpHistorico";
-        flpHistorico.Size = new Size(764, 462);
+        flpHistorico.Size = new Size(760, 436);
         flpHistorico.TabIndex = 9;
         flpHistorico.WrapContents = false;
         // 
@@ -119,9 +136,9 @@ partial class PrincipalForm
         lstContatos.BorderStyle = BorderStyle.None;
         lstContatos.Font = new Font("Tahoma", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
         lstContatos.FormattingEnabled = true;
-        lstContatos.Location = new Point(7, 22);
+        lstContatos.Location = new Point(2, 8);
         lstContatos.Name = "lstContatos";
-        lstContatos.Size = new Size(159, 464);
+        lstContatos.Size = new Size(155, 272);
         lstContatos.Sorted = true;
         lstContatos.TabIndex = 9;
         lstContatos.SelectedIndexChanged += lstContatos_SelectedIndexChanged;
@@ -152,16 +169,132 @@ partial class PrincipalForm
         // panel1
         // 
         panel1.BackColor = Color.FromArgb(236, 233, 216);
-        panel1.Controls.Add(txtEnviado);
         panel1.Controls.Add(pnlAnexo);
+        panel1.Controls.Add(pnlAba);
+        panel1.Controls.Add(panel6);
+        panel1.Controls.Add(panel5);
+        panel1.Controls.Add(panel4);
+        panel1.Controls.Add(panel3);
+        panel1.Controls.Add(panel2);
+        panel1.Controls.Add(txtEnviado);
         panel1.Controls.Add(btnAnexar);
-        panel1.Controls.Add(lstContatos);
-        panel1.Controls.Add(flpHistorico);
         panel1.Controls.Add(btnEnviar);
         panel1.Location = new Point(2, 11);
         panel1.Name = "panel1";
         panel1.Size = new Size(943, 534);
         panel1.TabIndex = 11;
+        // 
+        // pnlAba
+        // 
+        pnlAba.BackColor = Color.FromArgb(0, 84, 227);
+        pnlAba.Controls.Add(lblStatus);
+        pnlAba.Controls.Add(lblNome);
+        pnlAba.Location = new Point(171, 27);
+        pnlAba.Name = "pnlAba";
+        pnlAba.Size = new Size(327, 18);
+        pnlAba.TabIndex = 16;
+        pnlAba.Visible = false;
+        // 
+        // lblStatus
+        // 
+        lblStatus.AutoSize = true;
+        lblStatus.Font = new Font("Tahoma", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        lblStatus.ForeColor = Color.White;
+        lblStatus.Location = new Point(282, 5);
+        lblStatus.Name = "lblStatus";
+        lblStatus.Size = new Size(42, 14);
+        lblStatus.TabIndex = 1;
+        lblStatus.Text = "Status";
+        // 
+        // lblNome
+        // 
+        lblNome.AutoSize = true;
+        lblNome.Font = new Font("Tahoma", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+        lblNome.ForeColor = Color.White;
+        lblNome.Location = new Point(0, 0);
+        lblNome.Name = "lblNome";
+        lblNome.Size = new Size(51, 18);
+        lblNome.TabIndex = 0;
+        lblNome.Text = "Nome";
+        // 
+        // panel6
+        // 
+        panel6.BackColor = Color.FromArgb(0, 84, 227);
+        panel6.Controls.Add(label2);
+        panel6.Location = new Point(7, 27);
+        panel6.Name = "panel6";
+        panel6.Size = new Size(87, 18);
+        panel6.TabIndex = 15;
+        // 
+        // label2
+        // 
+        label2.AutoSize = true;
+        label2.Font = new Font("Tahoma", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+        label2.ForeColor = Color.White;
+        label2.Location = new Point(0, 0);
+        label2.Name = "label2";
+        label2.Size = new Size(74, 18);
+        label2.TabIndex = 0;
+        label2.Text = "Contatos";
+        // 
+        // panel5
+        // 
+        panel5.BackColor = Color.FromArgb(0, 84, 227);
+        panel5.Controls.Add(label3);
+        panel5.Location = new Point(7, 321);
+        panel5.Name = "panel5";
+        panel5.Size = new Size(87, 18);
+        panel5.TabIndex = 14;
+        // 
+        // label3
+        // 
+        label3.AutoSize = true;
+        label3.Font = new Font("Tahoma", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+        label3.ForeColor = Color.White;
+        label3.Location = new Point(3, 0);
+        label3.Name = "label3";
+        label3.Size = new Size(63, 18);
+        label3.TabIndex = 11;
+        label3.Text = "On-line";
+        // 
+        // panel4
+        // 
+        panel4.BackColor = Color.FromArgb(0, 84, 227);
+        panel4.Controls.Add(lstOnline);
+        panel4.Location = new Point(7, 332);
+        panel4.Name = "panel4";
+        panel4.Size = new Size(159, 154);
+        panel4.TabIndex = 13;
+        // 
+        // panel3
+        // 
+        panel3.BackColor = Color.FromArgb(0, 84, 227);
+        panel3.Controls.Add(lstContatos);
+        panel3.Location = new Point(7, 38);
+        panel3.Name = "panel3";
+        panel3.Size = new Size(159, 282);
+        panel3.TabIndex = 12;
+        // 
+        // panel2
+        // 
+        panel2.BackColor = Color.FromArgb(0, 84, 227);
+        panel2.Controls.Add(flpHistorico);
+        panel2.Location = new Point(171, 38);
+        panel2.Name = "panel2";
+        panel2.Size = new Size(764, 448);
+        panel2.TabIndex = 11;
+        // 
+        // lstOnline
+        // 
+        lstOnline.BackColor = Color.White;
+        lstOnline.BorderStyle = BorderStyle.None;
+        lstOnline.Font = new Font("Tahoma", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        lstOnline.FormattingEnabled = true;
+        lstOnline.Location = new Point(2, 8);
+        lstOnline.Name = "lstOnline";
+        lstOnline.Size = new Size(155, 144);
+        lstOnline.Sorted = true;
+        lstOnline.TabIndex = 12;
         // 
         // pnlAnexo
         // 
@@ -229,6 +362,15 @@ partial class PrincipalForm
         ((System.ComponentModel.ISupportInitialize)Close).EndInit();
         panel1.ResumeLayout(false);
         panel1.PerformLayout();
+        pnlAba.ResumeLayout(false);
+        pnlAba.PerformLayout();
+        panel6.ResumeLayout(false);
+        panel6.PerformLayout();
+        panel5.ResumeLayout(false);
+        panel5.PerformLayout();
+        panel4.ResumeLayout(false);
+        panel3.ResumeLayout(false);
+        panel2.ResumeLayout(false);
         pnlAnexo.ResumeLayout(false);
         pnlAnexo.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)btnAnexar).EndInit();
@@ -251,4 +393,15 @@ partial class PrincipalForm
     private Panel pnlAnexo;
     private Label lblAnexo;
     private Button btnRmvAnexo;
+    private Label label2;
+    private ListBox lstOnline;
+    private Label label3;
+    private Panel panel2;
+    private Panel panel3;
+    private Panel panel4;
+    private Panel panel6;
+    private Panel panel5;
+    private Panel pnlAba;
+    private Label lblStatus;
+    private Label lblNome;
 }

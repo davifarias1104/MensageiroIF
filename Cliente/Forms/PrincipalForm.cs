@@ -4,9 +4,6 @@ using System.Globalization;
 using Nucleo.protocolo;
 using System.Runtime.InteropServices;
 using System.Drawing.Drawing2D;
-using System.Configuration;
-using System.Buffers.Text;
-using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
 
 namespace Cliente.forms;
@@ -237,13 +234,15 @@ public partial class PrincipalForm : Form
             // executar, sendo a resposta do PedidoAsync convertida de Comando para "T"
             // ("Func<Comando, T> conversor" e "return conversor(resposta);"),
             // sendo o tipo "T" o tipo de r.Campos.
-            var contatos = await _cliente.PedidoAsync(r => r.Campos, "CONTATOS");
 
-            lstContatos.Items.Clear();
 
-            var outrosContatos = contatos.Where(c => !c.Equals(_apelido, StringComparison.OrdinalIgnoreCase)).ToArray();
+            IReadOnlyList<string> contatos = await _cliente.PedidoAsync(r => r.Campos, "CONTATOS");
 
-            lstContatos.Items.AddRange(outrosContatos);
+            var naLista = lstContatos.Items.Cast<string>();
+            string[] outrosContatos = contatos.Where(c => !c.Equals(_apelido, StringComparison.OrdinalIgnoreCase)).Except(naLista, StringComparer.OrdinalIgnoreCase).ToArray();
+
+            if (outrosContatos.Length > 0)
+                lstContatos.Items.AddRange(outrosContatos);
         }
         catch (ErroDoServidorException ex)
         {
@@ -262,11 +261,14 @@ public partial class PrincipalForm : Form
 
         try
         {
-            var resposta = await _cliente.PedidoAsync(r => r.Campos, "HISTORICO", contatoSelecionado);
+            IReadOnlyList<string> resp = await _cliente.PedidoAsync(r => r.Campos, "HISTORICO", contatoSelecionado);
 
             flpHistorico.Controls.Clear();
 
-            foreach (string linhamsg in resposta)
+            pnlAba.Visible = true;
+            lblNome.Text = contatoSelecionado.ToString();
+
+            foreach (string linhamsg in resp)
             {
                 Comando cmdMsg = ProtocoloParser.Interpretar(linhamsg);
                 Mensagem msg = ProtocoloParser.InterpretarMensagem(cmdMsg.Campos);

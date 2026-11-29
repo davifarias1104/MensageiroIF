@@ -18,6 +18,7 @@ namespace Cliente.servicos
         private readonly ConcurrentDictionary<string, TaskCompletionSource<Comando>> _pendentes = new ConcurrentDictionary<string, TaskCompletionSource<Comando>>();
         private int _proximoId;
 
+        public event Action<string, bool> PresencaAlterada;
         public event Action<Mensagem> MensagemRecebida;
 
         public ClienteService(ICanalCliente canal)
@@ -93,6 +94,15 @@ namespace Cliente.servicos
                     case "MENSAGEM":
                         // Interpreta a mensagem no ProtocoloParser e dispara o evento MensagemRecebida para atualizar a tela
                         MensagemRecebida?.Invoke(ProtocoloParser.InterpretarMensagem(cmd.Campos));
+                        break;
+
+                    case "PRESENCA":
+                        if (cmd.Campos.Count >= 2)
+                        {
+                            string apelido = cmd.Campos[0];
+                            bool online = cmd.Campos[1] == "ONLINE";
+                            PresencaAlterada?.Invoke(apelido, online);
+                        }
                         break;
                 }
             }

@@ -25,7 +25,11 @@ public partial class PrincipalForm : Form
         InitializeComponent();
         _cliente = cliente;
         _apelido = apelido;
+        
+        this.AcceptButton = btnEnviar;
+
         _cliente.MensagemRecebida += AoReceberMensagem;
+        //_cliente.PresencaAlterada += AoAlterarPresenca;
 
         TitleBar.Paint += new PaintEventHandler(TitleBar_Draw);
         this.Load += PrincipalForm_Load;
@@ -49,17 +53,16 @@ public partial class PrincipalForm : Form
     private void TitleBar_Draw(object sender, PaintEventArgs e)
     {
         // Form minimizado
-        if (this.ClientRectangle.Width == 0 || this.ClientRectangle.Height == 0)
+        if (TitleBar.ClientRectangle.Width == 0 || TitleBar.ClientRectangle.Height == 0)
             return;
 
-        using (LinearGradientBrush brush = new LinearGradientBrush(
-            this.ClientRectangle,
+        using LinearGradientBrush brush = new LinearGradientBrush(
+            TitleBar.ClientRectangle,
             Color.FromArgb(0, 88, 238),
             Color.FromArgb(53, 147, 255),
-            LinearGradientMode.Vertical))
-        {
-            e.Graphics.FillRectangle(brush, this.ClientRectangle);
-        }
+            LinearGradientMode.Vertical);
+
+        e.Graphics.FillRectangle(brush, TitleBar.ClientRectangle);
     }
 
     private void PrincipalForm_Load(object? sender, EventArgs e)
@@ -94,7 +97,7 @@ public partial class PrincipalForm : Form
                 // Aqui é outro PedidoAsync, só que bem mais completo.
                 // DateTime.Parse(r.Campos[0], ...) => r.Campos[0] para DateTime.
                 DateTime dataUtc = await _cliente.PedidoAsync(r => DateTime.Parse(r.Campos[0],
-                    CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind),
+                    CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind).ToLocalTime(),
                     "ARQUIVO", destinatario, texto, info.Name, base64);
 
                 string txtExibir = string.IsNullOrEmpty(texto) ? $"@ {info.Name}" : $"@ {info.Name}: {texto}";
@@ -104,7 +107,7 @@ public partial class PrincipalForm : Form
             else
             {
                 DateTime dataUtc = await _cliente.PedidoAsync(r => DateTime.Parse(r.Campos[0],
-                    CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind),
+                    CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind).ToLocalTime(),
                     "ENVIAR", destinatario, "TEXTO", texto, "");
 
                 BalaoMensagem(dataUtc, _apelido, texto);
@@ -149,16 +152,45 @@ public partial class PrincipalForm : Form
 
     private void AoReceberMensagem(Mensagem m)
     {
-        atualizarContatos();
-
         if (InvokeRequired)
         {
             BeginInvoke(() => AoReceberMensagem(m));
             return;
         }
 
+        atualizarContatos();
+
         if (lstContatos.SelectedItem is string selecionado && selecionado.Equals(m.Remetente, StringComparison.OrdinalIgnoreCase))
             BalaoMensagem(m.DataHora.ToLocalTime(), m.Remetente, m.Conteudo, m.NomeArquivo);
+    }
+
+    private void AoAlterarPresenca(string apelido, bool online)
+    {
+        if (InvokeRequired)
+        {
+            BeginInvoke(() => AoAlterarPresenca(apelido, online));
+            return;
+        }
+
+        var itemOnline = lstOnline.Items.Cast<string>().FirstOrDefault(c => c.Equals(apelido, StringComparison.OrdinalIgnoreCase));
+
+        if (online && itemOnline == null)
+            lstOnline.Items.Add(apelido);
+        else if (!online && itemOnline != null)
+            lstOnline.Items.Remove(itemOnline);
+
+        // Usuário novo
+        bool Existe = lstContatos.Items.Cast<string>().Any(c => c.Equals(apelido, StringComparison.OrdinalIgnoreCase));
+
+        if (!Existe && !apelido.Equals(_apelido, StringComparison.OrdinalIgnoreCase))
+            lstContatos.Items.Add(apelido);
+
+        // Caso selecionado
+        if (lstContatos.SelectedItem is string selecionado && selecionado.Equals(apelido, StringComparison.OrdinalIgnoreCase))
+        {
+            lblStatus.Text = online ? $"{apelido} • Online" : $"{apelido} • Offline";
+            lblStatus.ForeColor = online ? Color.Green : Color.Gray;
+        }
     }
 
     private void BalaoMensagem(DateTime dataHora, string remetente, string conteudo, string? nomeArquivo = null)
@@ -212,13 +244,13 @@ public partial class PrincipalForm : Form
 
         if (msgPropria)
         {
-            balao.Left = flpHistorico.Width - balao.Width - 35;
-            flpHora.Left = flpHistorico.Width - flpHora.Width - 35;
+            balao.Left = flpHistorico.ClientSize.Width - balao.Width - 35;
+            flpHora.Left = flpHistorico.ClientSize.Width - flpHora.Width - 35;
         }
         else
         {
-            balao.Left = 5;
-            flpHora.Left = 5;
+            balao.Left = 10;
+            flpHora.Left = 10;
         }
         flpHora.Top = balao.Bottom + 2;
 
@@ -234,8 +266,6 @@ public partial class PrincipalForm : Form
             // executar, sendo a resposta do PedidoAsync convertida de Comando para "T"
             // ("Func<Comando, T> conversor" e "return conversor(resposta);"),
             // sendo o tipo "T" o tipo de r.Campos.
-
-
             IReadOnlyList<string> contatos = await _cliente.PedidoAsync(r => r.Campos, "CONTATOS");
 
             var naLista = lstContatos.Items.Cast<string>();
@@ -333,7 +363,7 @@ public partial class PrincipalForm : Form
         try
         {
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(2));
-            await _cliente.PedidoAsync(r => r.Campos, "SAIR", _apelido).WaitAsync(cts.Token);//
+            await _cliente.PedidoAsync(r => r, "SAIR").WaitAsync(cts.Token);
         }
         catch { }
     }
@@ -347,6 +377,8 @@ public partial class PrincipalForm : Form
             this.Close();
             return;
         }
+        _cliente.MensagemRecebida -= AoReceberMensagem;
+        _cliente.PresencaAlterada -= AoAlterarPresenca;
         base.OnFormClosing(e);
     }
 

@@ -5,34 +5,44 @@ namespace Servicos
 {
     public sealed class SessaoService
     {
-        private readonly Dictionary<string, string> _idSessao = new Dictionary<string, string>();
-        private readonly Dictionary<string, string> _apelido = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, string> _porSessao = new Dictionary<string, string>();
+        private readonly Dictionary<string, string> _porApelido = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
         public void Registrar(string idSessao, string apelido)
         {
-            _idSessao[idSessao] = apelido;
-            _apelido[apelido] = idSessao;
+            _porSessao[idSessao] = apelido;
+            _porApelido[apelido] = idSessao;
         }
 
         public void Remover(string idSessao)
         {
-            if (_idSessao.TryGetValue(idSessao, out var apelido))
+            if (_porSessao.TryGetValue(idSessao, out var apelido))
             {
-                _idSessao.Remove(idSessao);
-                _apelido.Remove(apelido);
+                _porSessao.Remove(idSessao);
+                _porApelido.Remove(apelido);
             }
         }
 
         // null = off-line
         public string ApelidoDe(string idSessao)
         {
-            return _idSessao.TryGetValue(idSessao, out var apelido) ? apelido : null;
+            return _porSessao.TryGetValue(idSessao, out string apelido) ? apelido : null;
         }
 
         public string SessaoDe(string apelido)
         {
-            return _apelido.TryGetValue(apelido, out var idSessao) ? idSessao : null;
+            return _porApelido.TryGetValue(apelido, out string idSessao) ? idSessao : null;
         }
 
+        public IReadOnlyList<string> TodasExceto(string idSessao)
+        {
+            List<string> sessoes = new List<string>();
+            foreach (string id in _porSessao.Keys)
+            {
+                if (id != idSessao)
+                    sessoes.Add(id);
+            }
+            return sessoes;
+        }
     }
 }

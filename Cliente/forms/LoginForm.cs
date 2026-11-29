@@ -19,6 +19,7 @@ namespace Cliente.forms
         {
             InitializeComponent();
 
+            this.AcceptButton = btnEntrar;
             TitleBar.Paint += new PaintEventHandler(TitleBar_Draw);
         }
 
@@ -40,17 +41,16 @@ namespace Cliente.forms
         private void TitleBar_Draw(object sender, PaintEventArgs e)
         {
             // Form minimizado
-            if (this.ClientRectangle.Width == 0 || this.ClientRectangle.Height == 0)
+            if (TitleBar.ClientRectangle.Width == 0 || TitleBar.ClientRectangle.Height == 0)
                 return;
 
-            using (LinearGradientBrush brush = new LinearGradientBrush(
-                this.ClientRectangle,
+            using LinearGradientBrush brush = new LinearGradientBrush(
+                TitleBar.ClientRectangle,
                 Color.FromArgb(0, 88, 238),
                 Color.FromArgb(53, 147, 255),
-                LinearGradientMode.Vertical))
-            {
-                e.Graphics.FillRectangle(brush, this.ClientRectangle);
-            }
+                LinearGradientMode.Vertical);
+
+            e.Graphics.FillRectangle(brush, TitleBar.ClientRectangle);
         }
 
         private async void btnEntrar_Click(object sender, EventArgs e)
@@ -93,6 +93,7 @@ namespace Cliente.forms
                     var principalForm = new PrincipalForm(_cliente, apelido);
                     principalForm.ShowDialog();
                     this.Close();
+                    return;
                 }
             }
             catch (ErroDoServidorException ex)

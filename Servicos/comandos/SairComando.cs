@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Windows.Forms;
 using Nucleo.entidades;
 using Nucleo.excecoes;
 using Nucleo.interfaces;

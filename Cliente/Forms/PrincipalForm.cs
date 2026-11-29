@@ -325,7 +325,7 @@ public partial class PrincipalForm : Form
 
     private async Task EncerrarSessaoAsync()
     {
-        if (!_saindo)
+        if (_saindo)
             return;
 
         _saindo = true;
@@ -333,7 +333,7 @@ public partial class PrincipalForm : Form
         try
         {
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(2));
-            await _cliente.PedidoAsync(r => r.Tipo, "SAIR").WaitAsync(cts.Token);
+            await _cliente.PedidoAsync(r => r.Campos, "SAIR", _apelido).WaitAsync(cts.Token);//
         }
         catch { }
     }

@@ -21,16 +21,19 @@ namespace Servicos.comandos
 
         public string Tipo => "SAIR";
 
-        public bool AutenticacaoNecessaria => true;
+        public bool AutenticacaoNecessaria => false;
 
         public IReadOnlyList<string> Executar(Comando comando, string apelido)
         {
-            if (comando.Campos.Count != 1)
-                throw new FormatoInvalidoException("'SAIR' exige 1 campo.");
+            var apelidoSaindo = _sessao.ApelidoDe(comando.IdSessao);
+
+            if (apelidoSaindo is null)
+                return Array.Empty<string>();
 
             _sessao.Remover(comando.IdSessao);
+            _roteador.Presenca(comando.IdSessao, apelidoSaindo, online: false);
 
-            return Array.Empty<string> ();
+            return Array.Empty<string>();
         }
     }
 }

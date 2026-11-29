@@ -1,5 +1,6 @@
 ﻿using Nucleo.interfaces;
 using Servicos.comandos;
+using System;
 using System.Collections.Concurrent;
 using System.Threading.Tasks;
 

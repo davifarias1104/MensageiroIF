@@ -19,6 +19,7 @@ public partial class PrincipalForm : Form
     private readonly string _apelido;
     private string _arquivoSelecionado;
     private bool _saindo;
+    private int spc;
 
     public PrincipalForm(ClienteService cliente, string apelido)
     {
@@ -27,7 +28,9 @@ public partial class PrincipalForm : Form
         _apelido = apelido;
         this.Text = "MensageiroIF - " + _apelido;
         lblTitulo.Text = "MensageiroIF - " + _apelido;
-        
+
+        spc = flpHistorico.ClientSize.Width - 35;
+
         this.AcceptButton = btnEnviar;
 
         _cliente.MensagemRecebida += AoReceberMensagem;
@@ -163,7 +166,10 @@ public partial class PrincipalForm : Form
         atualizarContatos();
 
         if (lstContatos.SelectedItem is string selecionado && selecionado.Equals(m.Remetente, StringComparison.OrdinalIgnoreCase))
+        {
+            lblStatus.Text = "ONLINE";
             BalaoMensagem(m.DataHora.ToLocalTime(), m.Remetente, m.Conteudo, m.NomeArquivo);
+        }
     }
 
     private void AoAlterarPresenca(string apelido, bool online)
@@ -173,6 +179,9 @@ public partial class PrincipalForm : Form
             BeginInvoke(() => AoAlterarPresenca(apelido, online));
             return;
         }
+
+        if (string.IsNullOrWhiteSpace(apelido))
+            return;
 
         var itemOnline = lstOnline.Items.Cast<string>().FirstOrDefault(c => c.Equals(apelido, StringComparison.OrdinalIgnoreCase));
 
@@ -190,8 +199,7 @@ public partial class PrincipalForm : Form
         // Caso selecionado
         if (lstContatos.SelectedItem is string selecionado && selecionado.Equals(apelido, StringComparison.OrdinalIgnoreCase))
         {
-            lblStatus.Text = online ? $"Online" : $"Offline";
-            lblStatus.ForeColor = online ? Color.Green : Color.Gray;
+            lblStatus.Text = online ? "ONLINE" : "OFFLINE";
         }
     }
 
@@ -246,8 +254,8 @@ public partial class PrincipalForm : Form
 
         if (msgPropria)
         {
-            balao.Left = flpHistorico.ClientSize.Width - balao.Width - 35;
-            flpHora.Left = flpHistorico.ClientSize.Width - flpHora.Width - 35;
+            balao.Left = spc - balao.Width;
+            flpHora.Left = spc - flpHora.Width;
         }
         else
         {
@@ -271,7 +279,8 @@ public partial class PrincipalForm : Form
             IReadOnlyList<string> contatos = await _cliente.PedidoAsync(r => r.Campos, "CONTATOS");
 
             var naLista = lstContatos.Items.Cast<string>();
-            string[] outrosContatos = contatos.Where(c => !c.Equals(_apelido, StringComparison.OrdinalIgnoreCase)).Except(naLista, StringComparer.OrdinalIgnoreCase).ToArray();
+            string[] outrosContatos = contatos.Where(c => !string.IsNullOrWhiteSpace(c) && !c.Equals(_apelido, StringComparison.OrdinalIgnoreCase))
+            .Except(naLista, StringComparer.OrdinalIgnoreCase).ToArray();
 
             if (outrosContatos.Length > 0)
                 lstContatos.Items.AddRange(outrosContatos);
@@ -330,8 +339,7 @@ public partial class PrincipalForm : Form
             IReadOnlyList<string> resp = await _cliente.PedidoAsync(r => r.Campos, "BAIXAR", nomeU);
             byte[] bytes = Convert.FromBase64String(resp[1]);
 
-            string pastaDestino = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-                "Downloads", "MensageiroIF");
+            string pastaDestino = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "MensageiroIF");
             Directory.CreateDirectory(pastaDestino);
 
             // resp[0] == Nome Original

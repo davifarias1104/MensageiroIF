@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Windows.Forms;
 
 namespace Servicos
 {
@@ -16,7 +18,7 @@ namespace Servicos
 
         public void Remover(string idSessao)
         {
-            if (_porSessao.TryGetValue(idSessao, out var apelido))
+            if (_porSessao.TryGetValue(idSessao, out string apelido))
             {
                 _porSessao.Remove(idSessao);
                 _porApelido.Remove(apelido);

@@ -99,9 +99,9 @@ namespace Cliente.servicos
                     case "PRESENCA":
                         if (cmd.Campos.Count >= 2)
                         {
-                            string apelido = cmd.Campos[0];
-                            bool online = cmd.Campos[1] == "ONLINE";
-                            PresencaAlterada?.Invoke(apelido, online);
+                            string apelidoContato = cmd.Campos[0];
+                            bool estaOnline = cmd.Campos[1].Equals("ONLINE", StringComparison.OrdinalIgnoreCase);
+                            PresencaAlterada?.Invoke(apelidoContato, estaOnline);
                         }
                         break;
                 }

@@ -21,25 +21,23 @@ namespace Servicos.comandos
         public string Tipo => "LOGIN";
         public bool AutenticacaoNecessaria => false;
 
-        public IReadOnlyList<string> Executar(Comando comando, string apelido)
+        public IReadOnlyList<string> Executar(Comando comando, string apelidoAtual)
         {
-            // Apelido
-            if (comando.Campos.Count != 1)
+            if (comando.Campos.Count != 1 || string.IsNullOrWhiteSpace(comando.Campos[0]))
                 throw new FormatoInvalidoException("'LOGIN' exige 1 campo.");
 
-            var _apelido = comando.Campos[0].Trim();
+            string novoApelido = comando.Campos[0].Trim();
 
-            if (!Usuario.EhValido(_apelido))
-                throw new FormatoInvalidoException($"Apelido inválido: '{_apelido}'.");
+            if (!Usuario.EhValido(novoApelido))
+                throw new FormatoInvalidoException("Apelido inválido.");
 
-            if (!_usuarios.Existe(_apelido))
-                _usuarios.Salvar(new Usuario(_apelido));
+            if (!_usuarios.Existe(novoApelido))
+                _usuarios.Salvar(new Usuario(novoApelido));
 
-            _sessao.Registrar(comando.IdSessao, _apelido);
+            _sessao.Registrar(comando.IdSessao, novoApelido);
+            _roteador.Presenca(comando.IdSessao, novoApelido, online: true);
 
-            _roteador.Presenca(comando.IdSessao, apelido, online: true);
-
-            return new[] { apelido };
+            return new[] { novoApelido };
         }
     }
 }

@@ -25,8 +25,8 @@ namespace Infraestrutura.persistencia
             if (!File.Exists(_arquivoUsuarios))
                 File.WriteAllText(_arquivoUsuarios, string.Empty, UTF8);
 
-            foreach (var apelido in File.ReadAllLines(_arquivoUsuarios, UTF8))
-                if (Usuario.EhValido(apelido))
+            foreach (string apelido in File.ReadAllLines(_arquivoUsuarios, UTF8))
+                if (Usuario.EhValido(apelido.Trim()) && !string.IsNullOrWhiteSpace(apelido.Trim()))
                     _usuarios.Add(apelido);
         }
 

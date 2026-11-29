@@ -53,6 +53,7 @@ namespace Infraestrutura.comunicacao.tcp
         {
             string idSessaoVinculada = null;
             var utf8SemBom = new UTF8Encoding(false);
+            bool sair = false;
 
             using (tcpClient)
             using (var stream = tcpClient.GetStream())
@@ -66,14 +67,15 @@ namespace Infraestrutura.comunicacao.tcp
                         var linha = await leitor.ReadLineAsync();
                         if (linha is null) break; // Cliente desconectou
 
+                        if (linha.Contains("|SAIR|"))
+                            sair = true;
+
                         // Extrai o IdSessao do cabeçalho (MSG1|<IdSessao>|...) para registrar o socket
                         var partes = linha.Split('|');
                         if (partes.Length >= 2 && Guid.TryParse(partes[1], out _))
                         {
                             idSessaoVinculada = partes[1];
                             _clientes[idSessaoVinculada] = escritor;
-
-LinhaRecebida?.Invoke($"MSG1|{idSessaoVinculada}|SAIR|0");
                         }
 
                         LinhaRecebida?.Invoke(linha);
@@ -83,7 +85,11 @@ LinhaRecebida?.Invoke($"MSG1|{idSessaoVinculada}|SAIR|0");
                 finally
                 {
                     if (idSessaoVinculada != null)
+                    {
                         _clientes.TryRemove(idSessaoVinculada, out _);
+                        if (!sair)
+                            LinhaRecebida?.Invoke($"MSG1|{idSessaoVinculada}|SAIR|0");
+                    }
                 }
             }
         }

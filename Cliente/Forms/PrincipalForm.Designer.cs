@@ -31,6 +31,9 @@ partial class PrincipalForm
         btnEnviar = new Button();
         txtEnviado = new TextBox();
         panel1 = new Panel();
+        pnlAnexo = new Panel();
+        btnRmvAnexo = new Button();
+        lblAnexo = new Label();
         pnlAba = new Panel();
         lblStatus = new Label();
         lblNome = new Label();
@@ -39,25 +42,22 @@ partial class PrincipalForm
         panel5 = new Panel();
         label3 = new Label();
         panel4 = new Panel();
+        lstOnline = new ListBox();
         panel3 = new Panel();
         panel2 = new Panel();
-        lstOnline = new ListBox();
-        pnlAnexo = new Panel();
-        btnRmvAnexo = new Button();
-        lblAnexo = new Label();
         btnAnexar = new PictureBox();
         TitleBar.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)Minimize).BeginInit();
         ((System.ComponentModel.ISupportInitialize)Maximize).BeginInit();
         ((System.ComponentModel.ISupportInitialize)Close).BeginInit();
         panel1.SuspendLayout();
+        pnlAnexo.SuspendLayout();
         pnlAba.SuspendLayout();
         panel6.SuspendLayout();
         panel5.SuspendLayout();
         panel4.SuspendLayout();
         panel3.SuspendLayout();
         panel2.SuspendLayout();
-        pnlAnexo.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)btnAnexar).BeginInit();
         SuspendLayout();
         // 
@@ -184,6 +184,39 @@ partial class PrincipalForm
         panel1.Size = new Size(943, 534);
         panel1.TabIndex = 11;
         // 
+        // pnlAnexo
+        // 
+        pnlAnexo.BackColor = Color.FromArgb(225, 238, 250);
+        pnlAnexo.Controls.Add(btnRmvAnexo);
+        pnlAnexo.Controls.Add(lblAnexo);
+        pnlAnexo.Location = new Point(173, 454);
+        pnlAnexo.Name = "pnlAnexo";
+        pnlAnexo.Size = new Size(219, 30);
+        pnlAnexo.TabIndex = 10;
+        pnlAnexo.Visible = false;
+        // 
+        // btnRmvAnexo
+        // 
+        btnRmvAnexo.BackColor = Color.IndianRed;
+        btnRmvAnexo.FlatStyle = FlatStyle.Flat;
+        btnRmvAnexo.Location = new Point(198, -5);
+        btnRmvAnexo.Name = "btnRmvAnexo";
+        btnRmvAnexo.Size = new Size(25, 25);
+        btnRmvAnexo.TabIndex = 1;
+        btnRmvAnexo.Text = "x";
+        btnRmvAnexo.UseVisualStyleBackColor = false;
+        btnRmvAnexo.Click += btnRmvAnexo_Click;
+        // 
+        // lblAnexo
+        // 
+        lblAnexo.AutoSize = true;
+        lblAnexo.Font = new Font("Tahoma", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        lblAnexo.Location = new Point(3, 3);
+        lblAnexo.Name = "lblAnexo";
+        lblAnexo.Size = new Size(44, 18);
+        lblAnexo.TabIndex = 0;
+        lblAnexo.Text = "label2";
+        // 
         // pnlAba
         // 
         pnlAba.BackColor = Color.FromArgb(0, 84, 227);
@@ -200,7 +233,7 @@ partial class PrincipalForm
         lblStatus.AutoSize = true;
         lblStatus.Font = new Font("Tahoma", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
         lblStatus.ForeColor = Color.White;
-        lblStatus.Location = new Point(282, 5);
+        lblStatus.Location = new Point(272, 5);
         lblStatus.Name = "lblStatus";
         lblStatus.Size = new Size(42, 14);
         lblStatus.TabIndex = 1;
@@ -266,6 +299,18 @@ partial class PrincipalForm
         panel4.Size = new Size(159, 154);
         panel4.TabIndex = 13;
         // 
+        // lstOnline
+        // 
+        lstOnline.BackColor = Color.White;
+        lstOnline.BorderStyle = BorderStyle.None;
+        lstOnline.Font = new Font("Tahoma", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        lstOnline.FormattingEnabled = true;
+        lstOnline.Location = new Point(2, 8);
+        lstOnline.Name = "lstOnline";
+        lstOnline.Size = new Size(155, 144);
+        lstOnline.Sorted = true;
+        lstOnline.TabIndex = 12;
+        // 
         // panel3
         // 
         panel3.BackColor = Color.FromArgb(0, 84, 227);
@@ -283,51 +328,6 @@ partial class PrincipalForm
         panel2.Name = "panel2";
         panel2.Size = new Size(764, 448);
         panel2.TabIndex = 11;
-        // 
-        // lstOnline
-        // 
-        lstOnline.BackColor = Color.White;
-        lstOnline.BorderStyle = BorderStyle.None;
-        lstOnline.Font = new Font("Tahoma", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        lstOnline.FormattingEnabled = true;
-        lstOnline.Location = new Point(2, 8);
-        lstOnline.Name = "lstOnline";
-        lstOnline.Size = new Size(155, 144);
-        lstOnline.Sorted = true;
-        lstOnline.TabIndex = 12;
-        // 
-        // pnlAnexo
-        // 
-        pnlAnexo.BackColor = Color.FromArgb(225, 238, 250);
-        pnlAnexo.Controls.Add(btnRmvAnexo);
-        pnlAnexo.Controls.Add(lblAnexo);
-        pnlAnexo.Location = new Point(171, 456);
-        pnlAnexo.Name = "pnlAnexo";
-        pnlAnexo.Size = new Size(219, 30);
-        pnlAnexo.TabIndex = 10;
-        pnlAnexo.Visible = false;
-        // 
-        // btnRmvAnexo
-        // 
-        btnRmvAnexo.BackColor = Color.IndianRed;
-        btnRmvAnexo.FlatStyle = FlatStyle.Flat;
-        btnRmvAnexo.Location = new Point(198, -5);
-        btnRmvAnexo.Name = "btnRmvAnexo";
-        btnRmvAnexo.Size = new Size(25, 25);
-        btnRmvAnexo.TabIndex = 1;
-        btnRmvAnexo.Text = "x";
-        btnRmvAnexo.UseVisualStyleBackColor = false;
-        btnRmvAnexo.Click += btnRmvAnexo_Click;
-        // 
-        // lblAnexo
-        // 
-        lblAnexo.AutoSize = true;
-        lblAnexo.Font = new Font("Tahoma", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        lblAnexo.Location = new Point(3, 3);
-        lblAnexo.Name = "lblAnexo";
-        lblAnexo.Size = new Size(44, 18);
-        lblAnexo.TabIndex = 0;
-        lblAnexo.Text = "label2";
         // 
         // btnAnexar
         // 
@@ -362,6 +362,8 @@ partial class PrincipalForm
         ((System.ComponentModel.ISupportInitialize)Close).EndInit();
         panel1.ResumeLayout(false);
         panel1.PerformLayout();
+        pnlAnexo.ResumeLayout(false);
+        pnlAnexo.PerformLayout();
         pnlAba.ResumeLayout(false);
         pnlAba.PerformLayout();
         panel6.ResumeLayout(false);
@@ -371,8 +373,6 @@ partial class PrincipalForm
         panel4.ResumeLayout(false);
         panel3.ResumeLayout(false);
         panel2.ResumeLayout(false);
-        pnlAnexo.ResumeLayout(false);
-        pnlAnexo.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)btnAnexar).EndInit();
         ResumeLayout(false);
     }

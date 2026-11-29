@@ -261,6 +261,9 @@ public partial class PrincipalForm : Form
 
         try
         {
+            string status = await _cliente.PedidoAsync(r => r.Campos[0], "STATUS", contatoSelecionado);
+            lblStatus.Text = status;
+
             IReadOnlyList<string> resp = await _cliente.PedidoAsync(r => r.Campos, "HISTORICO", contatoSelecionado);
 
             flpHistorico.Controls.Clear();

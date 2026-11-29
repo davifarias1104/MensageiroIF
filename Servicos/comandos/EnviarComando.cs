@@ -12,13 +12,13 @@ namespace Servicos.comandos
         public string Tipo => "ENVIAR";
         public bool AutenticacaoNecessaria => true;
 
-        public IReadOnlyList<string> Executar(Comando c, string apelido)
+        public IReadOnlyList<string> Executar(Comando comando, string apelido)
         {
             // Destinatario | TipoMensagem | Texto | NomeArquivo
-            if (c.Campos.Count != 4)
+            if (comando.Campos.Count != 4)
                 throw new FormatoInvalidoException("'ENVIAR' exige 4 campos.");
 
-            var mensagem = _mensagens.Enviar(autor: apelido, destinatario: c.Campos[0], tipo: c.Campos[1], texto: c.Campos[2], nomeArquivo: c.Campos[3]);
+            var mensagem = _mensagens.Enviar(autor: apelido, destinatario: comando.Campos[0], tipo: comando.Campos[1], texto: comando.Campos[2], nomeArquivo: comando.Campos[3]);
 
             return new[] { mensagem.DataHora.ToString("O") };
         }

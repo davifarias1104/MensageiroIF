@@ -38,6 +38,7 @@ namespace Servidor
             {
                 new LoginComando(sessoes, repositorio),
                 new SairComando(sessoes),
+                new StatusComando(sessoes),
                 new EnviarComando(mensagens),
                 new ArquivoComando(mensagens, pastaDados),
                 new BaixarComando(pastaDados),

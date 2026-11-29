@@ -25,11 +25,13 @@ public partial class PrincipalForm : Form
         InitializeComponent();
         _cliente = cliente;
         _apelido = apelido;
+        this.Text = "MensageiroIF - " + _apelido;
+        lblTitulo.Text = "MensageiroIF - " + _apelido;
         
         this.AcceptButton = btnEnviar;
 
         _cliente.MensagemRecebida += AoReceberMensagem;
-        //_cliente.PresencaAlterada += AoAlterarPresenca;
+        _cliente.PresencaAlterada += AoAlterarPresenca;
 
         TitleBar.Paint += new PaintEventHandler(TitleBar_Draw);
         this.Load += PrincipalForm_Load;
@@ -188,7 +190,7 @@ public partial class PrincipalForm : Form
         // Caso selecionado
         if (lstContatos.SelectedItem is string selecionado && selecionado.Equals(apelido, StringComparison.OrdinalIgnoreCase))
         {
-            lblStatus.Text = online ? $"{apelido} • Online" : $"{apelido} • Offline";
+            lblStatus.Text = online ? $"Online" : $"Offline";
             lblStatus.ForeColor = online ? Color.Green : Color.Gray;
         }
     }

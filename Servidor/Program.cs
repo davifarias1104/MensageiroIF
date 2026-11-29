@@ -21,23 +21,23 @@ namespace Servidor
                 currentDir = currentDir.Parent;
             }
 
-            var raizCanal = Path.Combine(currentDir.FullName.ToString(), "Servidor\\mensageiro\\canal");
-            var pastaDados = Path.Combine(currentDir.FullName.ToString(), "dados");
+            string raizCanal = Path.Combine(currentDir.FullName.ToString(), "Servidor\\mensageiro\\canal");
+            string pastaDados = Path.Combine(currentDir.FullName.ToString(), "dados");
 
-            var repositorio = new RepositorioEmArquivo(pastaDados);
-            var sessoes = new SessaoService();
+            RepositorioEmArquivo repositorio = new RepositorioEmArquivo(pastaDados);
+            SessaoService sessoes = new SessaoService();
 
             ICanalServidor canal = new CanalServidorTcp(5000); // Canal TCP
             //ICanalServidor canal = new CanalServidorArquivo(raizCanal);
 
-            var roteador = new Roteador(sessoes, canal);
-            var conversas = new ConversaService(repositorio);
-            var mensagens = new MensagemService(repositorio, conversas, roteador);
+            Roteador roteador = new Roteador(sessoes, canal);
+            ConversaService conversas = new ConversaService(repositorio);
+            MensagemService mensagens = new MensagemService(repositorio, conversas, roteador);
 
-            var despachante = new DespachanteDeComandos(sessoes, canal, new IManipuladorComando[]
+            DespachanteDeComandos despachante = new DespachanteDeComandos(sessoes, canal, new IManipuladorComando[]
             {
-                new LoginComando(sessoes, repositorio),
-                new SairComando(sessoes),
+                new LoginComando(sessoes, repositorio, roteador),
+                new SairComando(sessoes, roteador),
                 new StatusComando(sessoes),
                 new EnviarComando(mensagens),
                 new ArquivoComando(mensagens, pastaDados),
@@ -46,7 +46,7 @@ namespace Servidor
                 new HistoricoComando(repositorio, repositorio)
             });
 
-            var servidor = new ServidorGerenciador(canal, despachante);
+            ServidorGerenciador servidor = new ServidorGerenciador(canal, despachante);
             servidor.Iniciar();
 
             Console.WriteLine("Servidor ativo. Pressione Enter para encerrar.");

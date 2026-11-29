@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Nucleo.entidades;
 using Nucleo.excecoes;
 using Nucleo.interfaces;
@@ -11,22 +10,24 @@ namespace Servicos.comandos
     {
         private readonly SessaoService _sessao;
         private readonly IRepositorioDeUsuarios _usuarios;
-        public LoginComando(SessaoService sessao, IRepositorioDeUsuarios usuarios)
+        private readonly Roteador _roteador;
+        public LoginComando(SessaoService sessao, IRepositorioDeUsuarios usuarios, Roteador roteador)
         {
             _sessao = sessao;
             _usuarios = usuarios;
+            _roteador = roteador;
         }
 
         public string Tipo => "LOGIN";
         public bool AutenticacaoNecessaria => false;
 
-        public IReadOnlyList<string> Executar(Comando c, string apelido)
+        public IReadOnlyList<string> Executar(Comando comando, string apelido)
         {
             // Apelido
-            if (c.Campos.Count != 1)
+            if (comando.Campos.Count != 1)
                 throw new FormatoInvalidoException("'LOGIN' exige 1 campo.");
 
-            var _apelido = c.Campos[0].Trim();
+            var _apelido = comando.Campos[0].Trim();
 
             if (!Usuario.EhValido(_apelido))
                 throw new FormatoInvalidoException($"Apelido inválido: '{_apelido}'.");
@@ -34,7 +35,9 @@ namespace Servicos.comandos
             if (!_usuarios.Existe(_apelido))
                 _usuarios.Salvar(new Usuario(_apelido));
 
-            _sessao.Registrar(c.IdSessao, _apelido);
+            _sessao.Registrar(comando.IdSessao, _apelido);
+
+            _roteador.Presenca(comando.IdSessao, apelido, online: true);
 
             return new[] { apelido };
         }

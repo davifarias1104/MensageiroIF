@@ -11,8 +11,13 @@ namespace Servicos.comandos
     public sealed class SairComando : IManipuladorComando
     {
         SessaoService _sessao;
+        private readonly Roteador _roteador;
 
-        public SairComando(SessaoService sessao) => _sessao = sessao;
+        public SairComando(SessaoService sessao, Roteador roteador)
+        {
+            _sessao = sessao;
+            _roteador = roteador;
+        }
 
         public string Tipo => "SAIR";
 

@@ -22,7 +22,7 @@ partial class PrincipalForm
     private void InitializeComponent()
     {
         TitleBar = new Panel();
-        label1 = new Label();
+        lblTitulo = new Label();
         Minimize = new PictureBox();
         Maximize = new PictureBox();
         Close = new PictureBox();
@@ -63,7 +63,7 @@ partial class PrincipalForm
         // 
         // TitleBar
         // 
-        TitleBar.Controls.Add(label1);
+        TitleBar.Controls.Add(lblTitulo);
         TitleBar.Controls.Add(Minimize);
         TitleBar.Controls.Add(Maximize);
         TitleBar.Controls.Add(Close);
@@ -73,17 +73,17 @@ partial class PrincipalForm
         TitleBar.TabIndex = 10;
         TitleBar.MouseDown += TitleBar_MouseDown;
         // 
-        // label1
+        // lblTitulo
         // 
-        label1.AutoSize = true;
-        label1.BackColor = Color.Transparent;
-        label1.Font = new Font("Trebuchet MS", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        label1.ForeColor = Color.White;
-        label1.Location = new Point(3, 3);
-        label1.Name = "label1";
-        label1.Size = new Size(109, 22);
-        label1.TabIndex = 3;
-        label1.Text = "MensageiroIF";
+        lblTitulo.AutoSize = true;
+        lblTitulo.BackColor = Color.Transparent;
+        lblTitulo.Font = new Font("Trebuchet MS", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+        lblTitulo.ForeColor = Color.White;
+        lblTitulo.Location = new Point(3, 3);
+        lblTitulo.Name = "lblTitulo";
+        lblTitulo.Size = new Size(109, 22);
+        lblTitulo.TabIndex = 3;
+        lblTitulo.Text = "MensageiroIF";
         // 
         // Minimize
         // 
@@ -286,9 +286,9 @@ partial class PrincipalForm
         label3.ForeColor = Color.White;
         label3.Location = new Point(3, 0);
         label3.Name = "label3";
-        label3.Size = new Size(63, 18);
+        label3.Size = new Size(57, 18);
         label3.TabIndex = 11;
-        label3.Text = "On-line";
+        label3.Text = "Online";
         // 
         // panel4
         // 
@@ -388,7 +388,7 @@ partial class PrincipalForm
     private Button btnEnviar;
     private ListBox lstContatos;
     private Panel panel1;
-    private Label label1;
+    private Label lblTitulo;
     private PictureBox btnAnexar;
     private Panel pnlAnexo;
     private Label lblAnexo;

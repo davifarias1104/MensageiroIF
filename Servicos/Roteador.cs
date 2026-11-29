@@ -25,5 +25,22 @@ namespace Servicos
             _canal.Enviar(sessao, linha);
             return true;
         }
+
+        public void Presenca(string idSessaoOrigem, string apelido, bool online)
+        {
+            var estado = online ? "ONLINE" : "OFFLINE";
+
+            foreach (var sessaoDestino in _sessoes.TodasExceto(idSessaoOrigem))
+            {
+                var linha = ProtocoloSerializador.Serializar(
+                    sessaoDestino,
+                    "PRESENCA",
+                    "0",
+                    apelido,
+                    estado);
+
+                _canal.Enviar(sessaoDestino, linha);
+            }
+        }
     }
 }

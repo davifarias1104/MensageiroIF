@@ -6,13 +6,12 @@ O **Mensageiro IF** é um sistema de mensagens desenvolvido para uso interno nos
 
 * **Autenticação de usuários:** entrada e saída do sistema por meio de apelidos únicos.
 * **Mensagens privadas:** envio de mensagens de texto entre usuários.
-* **Anexos:** envio de mensagens acompanhadas do nome de um arquivo.
+* **Anexos:** envio de mensagens acompanhadas de um arquivo.
 * **Status on-line:** visualização dos usuários conectados.
-* **Avisos automáticos:** notificações de entrada e saída de usuários geradas pelo servidor.
 * **Conversas e histórico:** organização das mensagens por conversa, com consulta às mensagens anteriores.
 * **Persistência de dados:** armazenamento das mensagens para preservar o histórico após o encerramento dos programas.
 * **Validação e tratamento de erros:** verificação das mensagens recebidas e tratamento de operações inválidas.
-* **Comunicação modular:** utilização de um canal de comunicação substituível, permitindo futuras adaptações para outros meios de transporte de dados.
+* **Comunicação modular:** utilização de um canal de comunicação substituível, em arquivo e TCP.
 
 ## Objetivo
 

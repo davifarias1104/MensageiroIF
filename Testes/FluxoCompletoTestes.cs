@@ -24,16 +24,18 @@ namespace Testes
             var sessoes = new SessaoService();
             _canalServidor = new BarramentoEmMemoria();
             var roteador = new Roteador(sessoes, _canalServidor);
+            var avisos = new AvisoService(sessoes, roteador);
             var conversas = new ConversaService(repositorio);
             var mensagens = new MensagemService(repositorio, conversas, roteador);
 
             var despachante = new DespachanteDeComandos(sessoes, _canalServidor, new IManipuladorComando[]
             {
-                new LoginComando(sessoes, repositorio, roteador),
-                new SairComando(sessoes, roteador),
+                new LoginComando(sessoes, repositorio, roteador, avisos),
+                new SairComando(sessoes, roteador, avisos),
                 new EnviarComando(mensagens),
                 new ArquivoComando(mensagens, _pastaTemporaria),
                 new BaixarComando(_pastaTemporaria),
+                new ConversasComando(repositorio),
                 new ContatosComando(repositorio),
                 new HistoricoComando(repositorio, repositorio),
                 new StatusComando(sessoes)
@@ -137,6 +139,48 @@ namespace Testes
             Assert.Equal(bytesOriginais, bytesBaixados);
         }
 
+
+        [Fact]
+        public async Task Login_com_apelido_em_uso_deve_ser_recusado()
+        {
+            await _clienteTkacz.PedidoAsync(r => r, "LOGIN", "Tkacz");
+
+            var erro = await Assert.ThrowsAsync<ErroDoServidorException>(
+                () => _clienteVitao.PedidoAsync(r => r, "LOGIN", "tkacz"));
+
+            Assert.Equal("APELIDO_EM_USO", erro.Codigo);
+        }
+
+        [Fact]
+        public async Task Entrada_e_saida_geram_aviso_do_sistema()
+        {
+            var avisos = new List<Mensagem>();
+            _clienteTkacz.MensagemRecebida += m => avisos.Add(m);
+
+            await _clienteTkacz.PedidoAsync(r => r, "LOGIN", "Tkacz");
+            await _clienteVitao.PedidoAsync(r => r, "LOGIN", "Vitao");
+            await _clienteVitao.PedidoAsync(r => r, "SAIR");
+
+            Assert.Equal(2, avisos.Count);
+            Assert.All(avisos, a => Assert.Equal(Mensagem.TipoMensagem.Sistema, a.Tipo));
+            Assert.Contains("entrou", avisos[0].Conteudo);
+            Assert.Contains("saiu", avisos[1].Conteudo);
+        }
+
+        [Fact]
+        public async Task Conversas_listam_quem_trocou_mensagens()
+        {
+            await _clienteTkacz.PedidoAsync(r => r, "LOGIN", "Tkacz");
+            await _clienteVitao.PedidoAsync(r => r, "LOGIN", "Vitao");
+
+            Assert.Empty(await _clienteTkacz.PedidoAsync(r => r.Campos, "CONVERSAS"));
+
+            await _clienteVitao.PedidoAsync(r => r, "ENVIAR", "Tkacz", "TEXTO", "oi", "");
+
+            var conversas = await _clienteTkacz.PedidoAsync(r => r.Campos, "CONVERSAS");
+            Assert.Single(conversas);
+            Assert.Equal("Vitao", conversas[0]);
+        }
 
         public void Dispose()
         {

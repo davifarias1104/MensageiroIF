@@ -13,6 +13,10 @@ O **Mensageiro IF** é um sistema de mensagens desenvolvido para uso interno nos
 * **Validação e tratamento de erros:** verificação das mensagens recebidas e tratamento de operações inválidas.
 * **Comunicação modular:** utilização de um canal de comunicação substituível, em arquivo e TCP.
 
+<img width="281" height="140" alt="image" src="https://github.com/user-attachments/assets/795dbca2-6d7d-4e6e-aabf-1cbba7e704ac" />
+
+<img width="947" height="547" alt="image" src="https://github.com/user-attachments/assets/af3501d9-e5b2-4578-a6b2-5b44488af10f" />
+
 ## Objetivo
 
 Desenvolver uma aplicação de comunicação interna que aplique conceitos de programação, arquitetura cliente-servidor, persistência de dados, modularidade e tratamento de erros.

@@ -307,6 +307,7 @@ partial class PrincipalForm
         lstOnline.FormattingEnabled = true;
         lstOnline.Location = new Point(2, 8);
         lstOnline.Name = "lstOnline";
+        lstOnline.SelectionMode = SelectionMode.None;
         lstOnline.Size = new Size(155, 144);
         lstOnline.Sorted = true;
         lstOnline.TabIndex = 12;

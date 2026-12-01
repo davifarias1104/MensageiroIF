@@ -8,8 +8,6 @@ using System.Diagnostics;
 
 namespace Cliente.forms;
 
-public sealed record LinhaHistorico(DateTime DataHora, string Autor, string Conteudo);
-
 public partial class PrincipalForm : Form
 {
     public const int WM_NCLBUTTONDOWN = 0xA1;
@@ -17,7 +15,7 @@ public partial class PrincipalForm : Form
 
     private readonly ClienteService _cliente;
     private readonly string _apelido;
-    private string _arquivoSelecionado;
+    private string? _arquivoSelecionado;
     private bool _saindo;
     private int spc;
 
@@ -26,6 +24,7 @@ public partial class PrincipalForm : Form
         InitializeComponent();
         _cliente = cliente;
         _apelido = apelido;
+
         this.Text = "MensageiroIF - " + _apelido;
         lblTitulo.Text = "MensageiroIF - " + _apelido;
 
@@ -70,9 +69,9 @@ public partial class PrincipalForm : Form
         e.Graphics.FillRectangle(brush, TitleBar.ClientRectangle);
     }
 
-    private void PrincipalForm_Load(object? sender, EventArgs e)
+    private async void PrincipalForm_Load(object? sender, EventArgs e)
     {
-        atualizarContatos();
+        await AtualizarContatos();
     }
 
     // Async permite o uso do operador "await", o que impede que o programa trave enquanto espera uma resposta.
@@ -163,7 +162,9 @@ public partial class PrincipalForm : Form
             return;
         }
 
-        atualizarContatos();
+        if (!lstContatos.Items.Cast<string>().Any(c => c.Equals(m.Remetente, StringComparison.OrdinalIgnoreCase))
+            && !m.Remetente.Equals(_apelido, StringComparison.OrdinalIgnoreCase))
+            lstContatos.Items.Add(m.Remetente);
 
         if (lstContatos.SelectedItem is string selecionado && selecionado.Equals(m.Remetente, StringComparison.OrdinalIgnoreCase))
         {
@@ -267,7 +268,7 @@ public partial class PrincipalForm : Form
         flpHistorico.ScrollControlIntoView(linhaContainer);
     }
 
-    private async void atualizarContatos()
+    private async Task AtualizarContatos()
     {
         // Esse Pedido Async é complicado de explicar, mas vou tentar.
         try
@@ -279,11 +280,21 @@ public partial class PrincipalForm : Form
             IReadOnlyList<string> contatos = await _cliente.PedidoAsync(r => r.Campos, "CONTATOS");
 
             var naLista = lstContatos.Items.Cast<string>();
-            string[] outrosContatos = contatos.Where(c => !string.IsNullOrWhiteSpace(c) && !c.Equals(_apelido, StringComparison.OrdinalIgnoreCase))
-            .Except(naLista, StringComparer.OrdinalIgnoreCase).ToArray();
+            string[] outrosContatos = contatos
+                .Where(c => !string.IsNullOrWhiteSpace(c) && !c.Equals(_apelido, StringComparison.OrdinalIgnoreCase))
+                .Except(naLista, StringComparer.OrdinalIgnoreCase)
+                .ToArray();
 
             if (outrosContatos.Length > 0)
                 lstContatos.Items.AddRange(outrosContatos);
+
+            // Consulta o status atual de todos os contatos para preencher a lista de online
+            foreach (string contato in lstContatos.Items.Cast<string>().ToList())
+            {
+                string status = await _cliente.PedidoAsync(r => r.Campos[0], "STATUS", contato);
+                bool estaOnline = status.Equals("ONLINE", StringComparison.OrdinalIgnoreCase);
+                AoAlterarPresenca(contato, estaOnline);
+            }
         }
         catch (ErroDoServidorException ex)
         {
@@ -306,6 +317,9 @@ public partial class PrincipalForm : Form
             lblStatus.Text = status;
 
             IReadOnlyList<string> resp = await _cliente.PedidoAsync(r => r.Campos, "HISTORICO", contatoSelecionado);
+
+            if ((lstContatos.SelectedItem as string) != contatoSelecionado)
+                return;
 
             flpHistorico.Controls.Clear();
 
@@ -342,8 +356,19 @@ public partial class PrincipalForm : Form
             string pastaDestino = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "MensageiroIF");
             Directory.CreateDirectory(pastaDestino);
 
-            // resp[0] == Nome Original
             string caminhoLocal = Path.Combine(pastaDestino, resp[0]);
+            if (File.Exists(caminhoLocal))
+            {
+                int i = 1;
+                string nomeArquivoSemExtensao = Path.GetFileNameWithoutExtension(resp[0]);
+                string extensao = Path.GetExtension(resp[0]);
+                do
+                {
+                    caminhoLocal = Path.Combine(pastaDestino, $"{nomeArquivoSemExtensao} ({i}){extensao}");
+                    i++;
+                } while (File.Exists(caminhoLocal));
+            }
+
             await File.WriteAllBytesAsync(caminhoLocal, bytes);
 
             Process.Start(new ProcessStartInfo

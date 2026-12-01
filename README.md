@@ -15,7 +15,7 @@ O **Mensageiro IF** é um sistema de mensagens desenvolvido para uso interno nos
 
 <img width="281" height="140" alt="image" src="https://github.com/user-attachments/assets/795dbca2-6d7d-4e6e-aabf-1cbba7e704ac" />
 
-<img width="947" height="547" alt="image" src="https://github.com/user-attachments/assets/af3501d9-e5b2-4578-a6b2-5b44488af10f" />
+<img width="947" height="547" alt="image" src="https://github.com/user-attachments/assets/d1914d4d-1b7e-4d90-917d-df319da43687" />
 
 ## Objetivo
 

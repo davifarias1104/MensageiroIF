@@ -1,7 +1,4 @@
 using Cliente.forms;
-using Cliente.servicos;
-using Nucleo.interfaces;
-using Infraestrutura.comunicacao;
 
 namespace Cliente
 {

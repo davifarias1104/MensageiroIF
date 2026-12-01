@@ -4,7 +4,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{94244E17-5644-4FB9-8F22-6E1E1521523E}</ProjectGuid>
+    <ProjectGuid>{CC0CA378-3BBA-4199-BDB2-F241D3EF8D1F}</ProjectGuid>
     <OutputType>Library</OutputType>
     <RootNamespace>Infraestrutura</RootNamespace>
     <AssemblyName>Infraestrutura</AssemblyName>
@@ -36,7 +36,14 @@
     <StartupObject />
   </PropertyGroup>
   <ItemGroup>
-    <None Include="App.config" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="comunicacao\CanalClienteArquivo.cs" />
@@ -46,17 +53,16 @@
     <Compile Include="comunicacao\tcp\CanalClienteTcp.cs" />
     <Compile Include="comunicacao\tcp\CanalServidorTcp.cs" />
     <Compile Include="persistencia\RepositorioEmArquivo.cs" />
-    <Compile Include="persistencia\RepositorioEmMemoria.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nucleo\Nucleo.csproj">
       <Project>{36597ea3-453a-43d9-9423-027c63ca6032}</Project>
       <Name>Nucleo</Name>
     </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
-    <Reference Include="System" />
-    <Reference Include="System.Windows.Forms" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

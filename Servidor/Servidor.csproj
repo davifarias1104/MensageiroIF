@@ -52,7 +52,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Infraestrutura\Infraestrutura.csproj">
-      <Project>{94244e17-5644-4fb9-8f22-6e1e1521523e}</Project>
+      <Project>{cc0ca378-3bba-4199-bdb2-f241d3ef8d1f}</Project>
       <Name>Infraestrutura</Name>
     </ProjectReference>
     <ProjectReference Include="..\Nucleo\Nucleo.csproj">

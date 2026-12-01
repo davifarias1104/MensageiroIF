@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 
 namespace Nucleo.interfaces
 {
-    internal interface IRepositorioDeConversas
+    public interface IRepositorioDeConversas
     {
+        // Apelidos das pessoas com quem o usuário já trocou mensagens
+        IReadOnlyList<string> ListarConversasDe(string apelido);
     }
 }

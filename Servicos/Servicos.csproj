@@ -51,6 +51,7 @@
     <Compile Include="comandos\ArquivoComando.cs" />
     <Compile Include="comandos\BaixarComando.cs" />
     <Compile Include="comandos\ContatosComando.cs" />
+    <Compile Include="comandos\ConversasComando.cs" />
     <Compile Include="comandos\DespachanteDeComandos.cs" />
     <Compile Include="comandos\HistoricoComando.cs" />
     <Compile Include="comandos\LoginComando.cs" />

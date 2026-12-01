@@ -32,7 +32,7 @@ namespace Infraestrutura.comunicacao
             _timer = new Timer(_ => Ler(), null, 0, 300);
         }
 
-        public void Parar() => _timer.Dispose();
+        public void Parar() => _timer?.Dispose();
 
         // Pede para o EscritorAtomico salvar a string em um arquivo .msg
         public void Enviar(string linha) => EscritorAtomico.Gravar(_entrada, linha);

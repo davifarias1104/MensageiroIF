@@ -162,6 +162,14 @@ public partial class PrincipalForm : Form
             return;
         }
 
+        // Aviso do sistema: aparece só na conversa da pessoa citada
+        if (m.Tipo == Mensagem.TipoMensagem.Sistema)
+        {
+            if (lstContatos.SelectedItem is string alvo && m.Conteudo.StartsWith(alvo + " ", StringComparison.OrdinalIgnoreCase))
+                BalaoMensagem(m.DataHora.ToLocalTime(), m.Remetente, m.Conteudo);
+            return;
+        }
+
         if (!lstContatos.Items.Cast<string>().Any(c => c.Equals(m.Remetente, StringComparison.OrdinalIgnoreCase))
             && !m.Remetente.Equals(_apelido, StringComparison.OrdinalIgnoreCase))
             lstContatos.Items.Add(m.Remetente);

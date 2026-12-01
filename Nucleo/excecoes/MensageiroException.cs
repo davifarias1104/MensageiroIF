@@ -10,7 +10,7 @@ namespace Nucleo.excecoes
 
     public sealed class ApelidoEmUsoException : MensageiroException
     {
-        public ApelidoEmUsoException(string apelido) : base("NOME_INVALIDO", $"O nome '{apelido}' já está em uso.") { }
+        public ApelidoEmUsoException(string apelido) : base(Nucleo.protocolo.CodigosErro.ApelidoEmUso, $"O nome '{apelido}' já está em uso.") { }
     }
 
     public sealed class FormatoInvalidoException : MensageiroException

@@ -2,7 +2,6 @@
 using Nucleo.interfaces;
 using Nucleo.protocolo;
 using System;
-using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -20,7 +19,7 @@ namespace Servicos.comandos
             _canal = canal;
             _manipuladores = manipuladores.ToDictionary(m => m.Tipo, StringComparer.Ordinal);
         }
-        
+
         public void Processar(string linha)
         {
             string idSessao = null;
@@ -38,10 +37,7 @@ namespace Servicos.comandos
                 var apelido = _sessoes.ApelidoDe(cmd.IdSessao);
 
                 if (manipulador.AutenticacaoNecessaria && apelido is null)
-                     throw new NaoAutenticadoException();
-
-                // Teste de salvamento
-                File.AppendAllText("historico.txt", $"{cmd.Tipo}|{string.Join("|", cmd.Campos)}\n");
+                    throw new NaoAutenticadoException();
 
                 var dados = manipulador.Executar(cmd, apelido);
                 Responder(idSessao, ProtocoloSerializador.Serializar(idSessao, "OK", idReq, dados.ToArray()));

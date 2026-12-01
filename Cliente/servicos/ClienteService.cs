@@ -6,7 +6,7 @@ using System.Collections.Concurrent;
 
 namespace Cliente.servicos
 {
-    // Sabe le n?
+    // Erro devolvido pelo servidor (comando ERRO), com código e descrição
     public sealed class ErroDoServidorException(string codigo, string mensagem) : Exception(mensagem)
     {
         public string Codigo { get; } = codigo;
@@ -28,7 +28,7 @@ namespace Cliente.servicos
             // Quando o canal ler uma linha do .msg dispara o metodo
             _canal.LinhaRecebida += AoReceberLinha;
         }
-        
+
         // Metodo generico para facilitar o uso do PedidoAsync
         public async Task<T> PedidoAsync<T>(Func<Comando, T> conversor, string tipo, params string[] campos)
         {
@@ -43,7 +43,7 @@ namespace Cliente.servicos
             var idReq = Interlocked.Increment(ref _proximoId).ToString();
 
             // Usado para saber quando o comando fica pronto
-            var tcs = new TaskCompletionSource<Comando> (TaskCreationOptions.RunContinuationsAsynchronously);
+            var tcs = new TaskCompletionSource<Comando>(TaskCreationOptions.RunContinuationsAsynchronously);
 
             // Salva no _pendentes: ID = comando
             _pendentes[idReq] = tcs;
@@ -108,7 +108,7 @@ namespace Cliente.servicos
             }
             catch (FormatoInvalidoException)
             {
-                // Sla bro
+                // Linha inválida vinda do servidor: ignorada
             }
         }
     }

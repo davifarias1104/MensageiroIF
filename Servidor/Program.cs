@@ -31,17 +31,19 @@ namespace Servidor
             //ICanalServidor canal = new CanalServidorArquivo(raizCanal);
 
             Roteador roteador = new Roteador(sessoes, canal);
+            AvisoService avisos = new AvisoService(sessoes, roteador);
             ConversaService conversas = new ConversaService(repositorio);
             MensagemService mensagens = new MensagemService(repositorio, conversas, roteador);
 
             DespachanteDeComandos despachante = new DespachanteDeComandos(sessoes, canal, new IManipuladorComando[]
             {
-                new LoginComando(sessoes, repositorio, roteador),
-                new SairComando(sessoes, roteador),
+                new LoginComando(sessoes, repositorio, roteador, avisos),
+                new SairComando(sessoes, roteador, avisos),
                 new StatusComando(sessoes),
                 new EnviarComando(mensagens),
                 new ArquivoComando(mensagens, pastaDados),
                 new BaixarComando(pastaDados),
+                new ConversasComando(repositorio),
                 new ContatosComando(repositorio),
                 new HistoricoComando(repositorio, repositorio)
             });

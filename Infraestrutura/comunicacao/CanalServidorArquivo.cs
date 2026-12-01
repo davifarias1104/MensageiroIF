@@ -3,7 +3,8 @@ using System;
 using System.IO;
 using System.Threading;
 
-namespace Infraestrutura.comunicacao {
+namespace Infraestrutura.comunicacao
+{
 
     public sealed class CanalServidorArquivo : ICanalServidor
     {
@@ -34,10 +35,12 @@ namespace Infraestrutura.comunicacao {
 
             try
             {
-                foreach (var pasta in _saida)
-                    Directory.Delete(pasta.ToString());
+                // Remove as pastas de resposta de cada sessão
+                foreach (string pasta in Directory.GetDirectories(_saida))
+                    Directory.Delete(pasta, true);
             }
-            catch { }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
         }
 
         private void Ler()
@@ -45,7 +48,7 @@ namespace Infraestrutura.comunicacao {
             if (Interlocked.Exchange(ref _lendo, 1) == 1) return;
             try
             {
-                LeitorDePasta.LerPendentes(_entrada, l =>  LinhaRecebida?.Invoke(l));
+                LeitorDePasta.LerPendentes(_entrada, l => LinhaRecebida?.Invoke(l));
             }
             catch (Exception ex)
             {

@@ -3,7 +3,8 @@ using System.IO;
 using System.Linq;
 using System.Text;
 
-namespace Infraestrutura.comunicacao {
+namespace Infraestrutura.comunicacao
+{
     public static class LeitorDePasta
     {
         private static readonly UTF8Encoding Utf8 = new UTF8Encoding(false);
@@ -12,7 +13,7 @@ namespace Infraestrutura.comunicacao {
             if (!Directory.Exists(pasta))
                 return;
 
-            // eu preciso explicar isso?
+            // Lê os arquivos .msg de comunicação em ordem alfabética
             foreach (var arquivo in Directory.EnumerateFiles(pasta, "*.msg").OrderBy(Path.GetFileName, StringComparer.Ordinal))
             {
                 string linha;
@@ -20,7 +21,6 @@ namespace Infraestrutura.comunicacao {
                 {
                     linha = File.ReadAllText(arquivo, Utf8);
                     File.Delete(arquivo);
-                    //File.Delete(pasta);
                 }
                 catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
                 {

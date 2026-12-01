@@ -1,9 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Windows.Forms;
-using Nucleo.entidades;
-using Nucleo.excecoes;
-using Nucleo.interfaces;
 using Nucleo.protocolo;
 
 namespace Servicos.comandos
@@ -12,11 +8,13 @@ namespace Servicos.comandos
     {
         SessaoService _sessao;
         private readonly Roteador _roteador;
+        private readonly AvisoService _avisos;
 
-        public SairComando(SessaoService sessao, Roteador roteador)
+        public SairComando(SessaoService sessao, Roteador roteador, AvisoService avisos)
         {
             _sessao = sessao;
             _roteador = roteador;
+            _avisos = avisos;
         }
 
         public string Tipo => "SAIR";
@@ -32,6 +30,7 @@ namespace Servicos.comandos
 
             _sessao.Remover(comando.IdSessao);
             _roteador.Presenca(comando.IdSessao, apelidoSaindo, online: false);
+            _avisos.AvisarSaida(comando.IdSessao, apelidoSaindo);
 
             return Array.Empty<string>();
         }

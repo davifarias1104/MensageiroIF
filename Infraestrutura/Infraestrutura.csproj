@@ -48,8 +48,10 @@
   <ItemGroup>
     <Compile Include="comunicacao\CanalClienteArquivo.cs" />
     <Compile Include="comunicacao\CanalServidorArquivo.cs" />
+    <Compile Include="comunicacao\CanalServidorRegistrado.cs" />
     <Compile Include="comunicacao\EscritorAtomico.cs" />
     <Compile Include="comunicacao\LeitorDePasta.cs" />
+    <Compile Include="comunicacao\RegistradorDeProtocolo.cs" />
     <Compile Include="comunicacao\tcp\CanalClienteTcp.cs" />
     <Compile Include="comunicacao\tcp\CanalServidorTcp.cs" />
     <Compile Include="persistencia\RepositorioEmArquivo.cs" />

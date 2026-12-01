@@ -27,8 +27,11 @@ namespace Servidor
             RepositorioEmArquivo repositorio = new RepositorioEmArquivo(pastaDados);
             SessaoService sessoes = new SessaoService();
 
-            ICanalServidor canal = new CanalServidorTcp(5000); // Canal TCP
-            //ICanalServidor canal = new CanalServidorArquivo(raizCanal);
+            // Registra no historico.txt toda linha recebida e enviada pelo canal
+            RegistradorDeProtocolo registrador = new RegistradorDeProtocolo(Path.Combine(pastaDados, "historico.txt"));
+
+            ICanalServidor canal = new CanalServidorRegistrado(new CanalServidorTcp(5000), registrador); // Canal TCP
+            //ICanalServidor canal = new CanalServidorRegistrado(new CanalServidorArquivo(raizCanal), registrador);
 
             Roteador roteador = new Roteador(sessoes, canal);
             AvisoService avisos = new AvisoService(sessoes, roteador);
@@ -50,11 +53,13 @@ namespace Servidor
 
             ServidorGerenciador servidor = new ServidorGerenciador(canal, despachante);
             servidor.Iniciar();
+            registrador.Evento("servidor iniciado");
 
             Console.WriteLine("Servidor ativo. Pressione Enter para encerrar.");
             Console.ReadLine();
 
             servidor.Parar();
+            registrador.Evento("servidor encerrado");
         }
     }
 }

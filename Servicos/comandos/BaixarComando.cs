@@ -3,6 +3,7 @@ using Nucleo.protocolo;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Windows.Forms;
 
 namespace Servicos.comandos
 {
@@ -23,7 +24,7 @@ namespace Servicos.comandos
             if (comando.Campos.Count != 1)
                 throw new FormatoInvalidoException("'BAIXAR' exige 1 campo.");
 
-            string nomeU = comando.Campos[0];
+            string nomeU = comando.Campos[0].Trim();
 
             string caminho = Path.Combine(_pastaArquivos, nomeU);
 

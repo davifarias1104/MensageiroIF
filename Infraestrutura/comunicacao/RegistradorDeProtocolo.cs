@@ -31,14 +31,14 @@ namespace Infraestrutura.comunicacao
             string tipo = partes.Length > 2 ? partes[2] : "?";
 
             // Campos enormes (conteúdo base64 de arquivos) são abreviados no registro
-            string resumo = string.Join("|", partes.Select(Resumir));
+            string resumo = string.Join("|", partes.Skip(3).Select(Resumir));
 
-            Gravar($"{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss.fff}Z | {direcao,-8} | {sessao} | {tipo,-9} | {resumo}");
+            Gravar($"{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss.fff} | {direcao,-8} | {sessao} | {tipo,-9} | {resumo} ");
         }
 
         public void Evento(string texto)
         {
-            Gravar($"{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss.fff}Z | SISTEMA  | {texto}");
+            Gravar($"{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss.fff} | SISTEMA  | {texto}");
         }
 
         private void Gravar(string registro)

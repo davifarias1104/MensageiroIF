@@ -99,13 +99,13 @@ public partial class PrincipalForm : Form
                 string base64 = Convert.ToBase64String(bytes);
 
                 // Aqui é outro PedidoAsync, só que bem mais completo.
-                // DateTime.Parse(r.Campos[0], ...) => r.Campos[0] para DateTime.
-                DateTime dataUtc = await _cliente.PedidoAsync(r => DateTime.Parse(r.Campos[0],
-                    CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind).ToLocalTime(),
-                    "ARQUIVO", destinatario, texto, info.Name, base64);
+                IReadOnlyList<string> resp = await _cliente.PedidoAsync(r => r.Campos, "ARQUIVO", destinatario, texto, info.Name, base64);
 
-                string txtExibir = string.IsNullOrEmpty(texto) ? $"@ {info.Name}" : $"@ {info.Name}: {texto}";
-                BalaoMensagem(dataUtc, _apelido, txtExibir, info.Name);
+                // resp[0] para DateTime.
+                DateTime dataUtc = DateTime.Parse(resp[0], CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind).ToLocalTime();
+
+                string txtExibir = string.IsNullOrEmpty(texto) ? $"[Arquivo: {info.Name}]" : $"{texto}";
+                BalaoMensagem(dataUtc, _apelido, txtExibir, resp[1]);
                 limparAnexo();
             }
             else
@@ -125,6 +125,10 @@ public partial class PrincipalForm : Form
         catch (TimeoutException ex)
         {
             MessageBox.Show(ex.Message, "Sem resposta");
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Erro desconhecido: {ex.Message}", "Erro");
         }
         finally
         {
@@ -361,29 +365,38 @@ public partial class PrincipalForm : Form
             IReadOnlyList<string> resp = await _cliente.PedidoAsync(r => r.Campos, "BAIXAR", nomeU);
             byte[] bytes = Convert.FromBase64String(resp[1]);
 
-            string pastaDestino = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "MensageiroIF");
-            Directory.CreateDirectory(pastaDestino);
+            Cursor = Cursors.Default;
 
-            string caminhoLocal = Path.Combine(pastaDestino, resp[0]);
-            if (File.Exists(caminhoLocal))
+            string extensao = Path.GetExtension(resp[0]);
+            using SaveFileDialog saveDialog = new SaveFileDialog
             {
-                int i = 1;
-                string nomeArquivoSemExtensao = Path.GetFileNameWithoutExtension(resp[0]);
-                string extensao = Path.GetExtension(resp[0]);
-                do
+                Title = "Salvar arquivo",
+                FileName = resp[0],
+                Filter = string.IsNullOrEmpty(extensao)
+                    ? "Todos os arquivos (*.*)|*.*"
+                    : $"Arquivo (*{extensao})|*{extensao}|Todos os arquivos (*.*)|*.*"
+            };
+
+            if (saveDialog.ShowDialog() != DialogResult.OK)
+                return;
+
+            string caminhoEscolhido = saveDialog.FileName;
+            await File.WriteAllBytesAsync(caminhoEscolhido, bytes);
+
+            var abrir = MessageBox.Show(
+                "Arquivo salvo. Deseja abri-lo?",
+                "Download concluído",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (abrir == DialogResult.Yes)
+            {
+                Process.Start(new ProcessStartInfo
                 {
-                    caminhoLocal = Path.Combine(pastaDestino, $"{nomeArquivoSemExtensao} ({i}){extensao}");
-                    i++;
-                } while (File.Exists(caminhoLocal));
+                    FileName = caminhoEscolhido,
+                    UseShellExecute = true,
+                });
             }
-
-            await File.WriteAllBytesAsync(caminhoLocal, bytes);
-
-            Process.Start(new ProcessStartInfo
-            {
-                FileName = caminhoLocal,
-                UseShellExecute = true,
-            });
         }
         catch (ErroDoServidorException ex)
         {

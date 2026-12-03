@@ -108,8 +108,6 @@ partial class PrincipalForm
         // 
         // Close
         // 
-        Close.BackColor = Color.Black;
-        Close.BackgroundImageLayout = ImageLayout.Center;
         Close.Image = Properties.Resources.Exit;
         Close.Location = new Point(919, 3);
         Close.Name = "Close";
@@ -332,7 +330,6 @@ partial class PrincipalForm
         // 
         // btnAnexar
         // 
-        btnAnexar.BackColor = Color.FromArgb(236, 233, 216);
         btnAnexar.Image = Properties.Resources.Anexar;
         btnAnexar.Location = new Point(146, 497);
         btnAnexar.Name = "btnAnexar";

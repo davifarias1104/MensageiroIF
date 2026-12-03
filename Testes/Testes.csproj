@@ -24,8 +24,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Cliente\Cliente.csproj" />
-    <ProjectReference Include="..\Nucleo\Nucleo.csproj" />
-    <ProjectReference Include="..\Servicos\Servicos.csproj" />
+    <ProjectReference Include="..\Servidor\Servidor.csproj" />
   </ItemGroup>
 
   <ItemGroup>

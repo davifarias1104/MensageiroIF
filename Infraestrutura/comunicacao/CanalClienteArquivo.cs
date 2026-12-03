@@ -1,7 +1,4 @@
 ﻿using Nucleo.interfaces;
-using System;
-using System.IO;
-using System.Threading;
 
 namespace Infraestrutura.comunicacao
 {

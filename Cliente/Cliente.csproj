@@ -9,14 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Services\**" />
-    <EmbeddedResource Remove="Services\**" />
-    <None Remove="Services\**" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\Infraestrutura\Infraestrutura.csproj" />
-    <ProjectReference Include="..\Nucleo\Nucleo.csproj" />
   </ItemGroup>
 
   <ItemGroup>

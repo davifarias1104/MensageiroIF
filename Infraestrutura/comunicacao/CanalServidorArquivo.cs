@@ -5,7 +5,6 @@ using System.Threading;
 
 namespace Infraestrutura.comunicacao
 {
-
     public sealed class CanalServidorArquivo : ICanalServidor
     {
         private readonly string _entrada;

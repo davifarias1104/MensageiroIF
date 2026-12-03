@@ -1,9 +1,5 @@
 ﻿using Nucleo.excecoes;
 using Nucleo.protocolo;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Windows.Forms;
 
 namespace Servicos.comandos
 {

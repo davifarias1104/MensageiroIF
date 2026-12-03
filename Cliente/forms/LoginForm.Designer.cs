@@ -104,8 +104,6 @@
             // 
             // Close
             // 
-            Close.BackColor = Color.Black;
-            Close.BackgroundImageLayout = ImageLayout.Center;
             Close.Image = Properties.Resources.Exit;
             Close.Location = new Point(254, 3);
             Close.Name = "Close";
